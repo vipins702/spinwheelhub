@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { trackEvent } from '../utils/track'
 
 interface Gift {
@@ -42,6 +43,9 @@ const GiftIdeas: React.FC = () => (
                 </li>
             ))}
         </ul>
+        <p className="mt-6 text-center">
+            <Link to="/blog/secret-santa-gift-ideas" className="mono kr-bracket">More gift ideas for coworkers, women and men</Link>
+        </p>
     </section>
 )
 

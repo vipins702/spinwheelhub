@@ -33,6 +33,8 @@ const drawNames = (names: string[], blocked: Set<string>): Pair[] | null => {
 }
 
 const faqs = [
+    { q: 'Is there a Secret Santa generator with no email?', a: 'Yes, this one. You don\'t need anyone\'s email address, phone number or an account. Type the names, press Draw Names, and pass the screen around so each person sees only their own match.' },
+    { q: 'Can we do Secret Santa online if we are not in the same room?', a: 'The private reveal is made for one shared screen. For remote groups, the organizer can press "Show all matches" and send each person their match in a private message. The organizer will see every match, so pick someone who is not taking part or someone everyone trusts.' },
     { q: 'How does the Secret Santa generator work?', a: 'Add everyone\'s name under "Edit players", then press Draw Names. Each person is matched with someone to buy a gift for. Nobody can draw their own name, and everyone gives and receives exactly one gift.' },
     { q: 'Can I stop couples from drawing each other?', a: 'Yes. Open "Edit players", and under "Keep people apart" choose two names and press Add. Those two will never be matched with each other in either direction.' },
     { q: 'How do people see who they got without the organizer seeing?', a: 'After the draw, pass your phone or laptop around. Each person opens their own gift, reads who they are buying for, then presses "Got it, hide immediately" before handing it on. The match fills the screen, away from the player list.' },
@@ -475,9 +477,9 @@ const SecretSantaPage: React.FC = () => {
     return (
         <div ref={rootRef} className="kr" onPointerMove={trackCursor} style={{ '--tint': tintFor(front, count) } as React.CSSProperties}>
             <SEOHead
-                title="Secret Santa Generator: Free Name Draw Online | SpinWheelHub"
-                description="Free Secret Santa generator. Enter names, block couples from drawing each other, then pass the phone around so each person sees only their match. No sign-up."
-                keywords="secret santa generator, secret santa name drawer, secret santa picker, draw names online, gift exchange generator, secret santa"
+                title="Free Online Secret Santa Generator, No Email | SpinWheelHub"
+                description="Free online Secret Santa generator with no email and no sign-up. Add names, keep couples apart, then pass the phone so each person sees only their match."
+                keywords="secret santa generator, secret santa generator no email, secret santa generator without email, online secret santa generator, draw names for secret santa, secret santa name picker"
                 schema={[
                     {
                         "@context": "https://schema.org",
@@ -522,7 +524,7 @@ const SecretSantaPage: React.FC = () => {
             <div className="text-center px-4 pt-3 sm:pt-6">
                 <h1 className="display text-[clamp(46px,11vw,132px)]">Secret Santa<br />Generator</h1>
                 <p className="max-w-md mx-auto mt-2 sm:mt-3 text-xs sm:text-sm opacity-80">
-                    Draw names for your gift exchange. Nobody gets themselves, couples can be kept apart, and everyone sees only their own match.
+                    Draw names for your gift exchange with no email and no sign-up. Nobody gets themselves, couples can be kept apart, and everyone sees only their own match.
                 </p>
             </div>
 
@@ -724,6 +726,13 @@ const SecretSantaPage: React.FC = () => {
                         </div>
                     </section>
                     <section>
+                        <h2 className="display text-4xl md:text-5xl text-[#f4f1ea] mb-4">A Secret Santa generator without email</h2>
+                        <div className="space-y-4 text-[#f4f1ea]/75 leading-relaxed">
+                            <p>Most online Secret Santa sites want every player's email address, then send invites, reminders and sign-up links. That's a lot to ask when you just want to draw names for the office or the family.</p>
+                            <p>This one works on a single screen. No emails, no phone numbers, no accounts. The names stay in your browser and the matches are never uploaded, so it's quick to set up and nobody ends up on a mailing list.</p>
+                        </div>
+                    </section>
+                    <section>
                         <h2 className="display text-4xl md:text-5xl text-[#f4f1ea] mb-4">Why use a Secret Santa name generator?</h2>
                         <div className="space-y-4 text-[#f4f1ea]/75 leading-relaxed">
                             <p>Drawing names out of a hat works, until someone pulls their own name and you have to start again. Or the only name left at the end is the person holding the hat. This generator checks every draw for you, so nobody ever gets themselves.</p>
@@ -734,8 +743,9 @@ const SecretSantaPage: React.FC = () => {
                         <h2 className="display text-4xl md:text-5xl text-[#f4f1ea] mb-4">Tips for a good gift exchange</h2>
                         <div className="space-y-4 text-[#f4f1ea]/75 leading-relaxed">
                             <p>Agree on a budget everyone is comfortable with. Somewhere between $15 and $50 is common for offices and friend groups.</p>
-                            <p>Pick the exchange date before you draw names so people know how long they have to shop. Ask everyone to write a short wish list, even just three ideas, to make shopping easier.</p>
-                            <p>Doing a White Elephant or gift game instead? Try our <Link to="/team-generator" className="text-[#d4a017] font-semibold hover:underline">random team generator</Link> to split the group, or the <Link to="/custom-wheel-of-names" className="text-[#d4a017] font-semibold hover:underline">wheel of names</Link> to decide who opens a gift first.</p>
+                            <p>Pick the exchange date before you draw names so people know how long they have to shop. Ask everyone to fill in a short <Link to="/secret-santa-questionnaire" className="text-[#d4a017] font-semibold hover:underline">Secret Santa questionnaire</Link> so their Santa has real clues.</p>
+                            <p>Running it at the office? Read <Link to="/blog/how-to-do-secret-santa-at-work" className="text-[#d4a017] font-semibold hover:underline">how to do Secret Santa at work</Link>, with rules you can copy. Need more ideas? See our full list of <Link to="/blog/secret-santa-gift-ideas" className="text-[#d4a017] font-semibold hover:underline">Secret Santa gift ideas</Link>.</p>
+                            <p>Doing a White Elephant instead? Here are the <Link to="/blog/white-elephant-gift-exchange-rules" className="text-[#d4a017] font-semibold hover:underline">White Elephant gift exchange rules</Link>. Try our <Link to="/team-generator" className="text-[#d4a017] font-semibold hover:underline">random team generator</Link> to split the group, or the <Link to="/custom-wheel-of-names" className="text-[#d4a017] font-semibold hover:underline">wheel of names</Link> to decide who opens a gift first.</p>
                         </div>
                     </section>
                 </div>

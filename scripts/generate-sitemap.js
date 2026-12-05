@@ -31,6 +31,7 @@ const links = [
     { url: '/number-wheel', changefreq: 'weekly', priority: 0.9 },
     { url: '/team-generator', changefreq: 'weekly', priority: 0.9 },
     { url: '/secret-santa', changefreq: 'weekly', priority: 0.9 },
+    { url: '/secret-santa-questionnaire', changefreq: 'weekly', priority: 0.8 },
     { url: '/rock-paper-scissors', changefreq: 'weekly', priority: 0.8 },
     { url: '/giveaway', changefreq: 'weekly', priority: 0.9 },
     { url: '/hub', changefreq: 'daily', priority: 0.9 },
@@ -54,7 +55,7 @@ wheelCategories.forEach(slug => {
     links.push({ url: `/wheel/${slug}`, changefreq: 'weekly', priority: 0.8 });
 });
 
-const blogPosts = readSlugs('../src/data/blogPosts.ts', 'slug');
+const blogPosts = [...readSlugs('../src/data/santaPosts.ts', 'slug'), ...readSlugs('../src/data/blogPosts.ts', 'slug')];
 
 blogPosts.forEach(slug => {
     links.push({ url: `/blog/${slug}`, changefreq: 'monthly', priority: 0.7 });

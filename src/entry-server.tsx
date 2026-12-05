@@ -9,7 +9,7 @@ import { blogPosts } from './data/blogPosts'
 export const routes = [
   '/', '/about', '/contact', '/blog', '/hub', '/privacy', '/terms',
   '/custom-wheel-of-names', '/wheel-of-names', '/number-wheel', '/team-generator',
-  '/secret-santa', '/rock-paper-scissors', '/giveaway',
+  '/secret-santa', '/secret-santa-questionnaire', '/rock-paper-scissors', '/giveaway',
   ...wheelTemplates.map(t => `/wheel/${t.id}`),
   ...blogPosts.map(p => `/blog/${p.slug}`)
 ]

@@ -153,6 +153,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <li><Link to="/wheel/yes-no" className="text-gray-400 hover:text-neon-pink transition-colors">Yes or No</Link></li>
                 <li><Link to="/team-generator" className="text-gray-400 hover:text-neon-pink transition-colors">Team Generator</Link></li>
                 <li><Link to="/secret-santa" className="text-gray-400 hover:text-neon-pink transition-colors">Secret Santa</Link></li>
+                <li><Link to="/secret-santa-questionnaire" className="text-gray-400 hover:text-neon-pink transition-colors">Secret Santa Questionnaire</Link></li>
                 <li><Link to="/rock-paper-scissors" className="text-gray-400 hover:text-neon-pink transition-colors">Rock Paper Scissors</Link></li>
                 <li><Link to="/wheel/random-letter" className="text-gray-400 hover:text-neon-pink transition-colors">Random Letter</Link></li>
                 <li><Link to="/wheel/pictionary-words" className="text-gray-400 hover:text-neon-pink transition-colors">Pictionary Words</Link></li>

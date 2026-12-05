@@ -14,6 +14,7 @@ import SharedWheelPage from './pages/SharedWheelPage'
 import NumberWheelPage from './pages/NumberWheelPage'
 import TeamGeneratorPage from './pages/TeamGeneratorPage'
 import SecretSantaPage from './pages/SecretSantaPage'
+import SecretSantaQuestionnairePage from './pages/SecretSantaQuestionnairePage'
 import RockPaperScissorsPage from './pages/RockPaperScissorsPage'
 import EmbedWheelPage from './pages/EmbedWheelPage'
 import GiveawayPage from './pages/GiveawayPage'
@@ -44,6 +45,7 @@ function SiteRoutes() {
         <Route path="/number-wheel" element={<NumberWheelPage />} />
         <Route path="/team-generator" element={<TeamGeneratorPage />} />
         <Route path="/secret-santa" element={<SecretSantaPage />} />
+        <Route path="/secret-santa-questionnaire" element={<SecretSantaQuestionnairePage />} />
         <Route path="/rock-paper-scissors" element={<RockPaperScissorsPage />} />
         <Route path="/giveaway" element={<GiveawayPage />} />
         <Route path="/giveaway/:id" element={<GiveawayPage />} />

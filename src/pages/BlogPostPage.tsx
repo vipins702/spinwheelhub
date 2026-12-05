@@ -3,6 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import { Calendar, ArrowLeft, Share2, Clock } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import { blogPosts } from '../data/blogPosts'
+import SantaArticle from '../components/SantaArticle'
 
 // "Jan 28, 2024" -> "2024-01-28". Read as UTC so the day never shifts with the reader's timezone.
 const toIsoDate = (text: string): string | undefined => {
@@ -37,7 +38,7 @@ const BlogPostPage: React.FC = () => {
                         "headline": post.title,
                         "description": post.seoDescription,
                         "image": post.image,
-                        ...(published ? { "datePublished": published } : {}),
+                        ...(published ? { "datePublished": published, "dateModified": toIsoDate(post.updated || post.date) } : {}),
                         "author": { "@type": "Person", "name": post.author },
                         "publisher": { "@type": "Organization", "name": "SpinWheelHub", "url": "https://spinwheelhub.org" },
                         "mainEntityOfPage": url
@@ -50,10 +51,16 @@ const BlogPostPage: React.FC = () => {
                             { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://spinwheelhub.org/blog" },
                             { "@type": "ListItem", "position": 3, "name": post.title, "item": url }
                         ]
-                    }
+                    },
+                    ...(post.faqs ? [{
+                        "@context": "https://schema.org",
+                        "@type": "FAQPage",
+                        "mainEntity": post.faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+                    }] : [])
                 ]}
             />
 
+            {post.theme === 'santa' ? <SantaArticle post={post} /> : (
             <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
                 <article className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
                     {/* Hero Image */}
@@ -146,6 +153,7 @@ const BlogPostPage: React.FC = () => {
                     </div>
                 </article>
             </div>
+            )}
         </>
     )
 }

@@ -1,3 +1,5 @@
+import { santaPosts } from './santaPosts';
+
 export interface BlogPost {
   id: number;
   slug: string;
@@ -14,9 +16,16 @@ export interface BlogPost {
   seoDescription: string;
   relatedWheelTitle?: string;
   relatedWheelOptions?: string[];
+  // Christmas posts use the dark Secret Santa design and carry their own FAQ and call to action
+  theme?: 'santa';
+  imageAlt?: string;
+  updated?: string;
+  faqs?: { q: string; a: string }[];
+  cta?: { title: string; text: string; to: string; label: string };
 }
 
 export const blogPosts: BlogPost[] = [
+  ...santaPosts,
   {
     id: 1,
     slug: "ultimate-name-finder-guide",
