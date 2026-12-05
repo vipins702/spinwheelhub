@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, Copy, Check, Download, Gift, X } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
+import GiftIdeas from '../components/GiftIdeas'
 import NameListInput from '../components/NameListInput'
 import { FairyLights, SantaHat, Sleigh, WinterScene } from '../components/SantaDecor'
 import { csvCell, downloadFile } from '../utils/names'
@@ -711,6 +712,8 @@ const SecretSantaPage: React.FC = () => {
             {toast && createPortal(<div className="kr-toast mono" role="status">{toast}</div>, document.body)}
 
             <div className="relative px-4 pb-16">
+                <GiftIdeas />
+
                 {/* SEO content */}
                 <div className="mt-16 max-w-3xl mx-auto space-y-10">
                     <section>
