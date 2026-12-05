@@ -1,3 +1,4 @@
+import SupportButton from '../components/SupportButton'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Gift, Copy, Trophy, ShieldCheck, Loader2 } from 'lucide-react'
@@ -238,6 +239,7 @@ const GiveawayHost: React.FC = () => {
                                         <Copy className="w-4 h-4" /> Copy Proof Link
                                     </button>
                                 )}
+                                <SupportButton place="giveaway_result" className="mt-3" />
                             </div>
                         )}
                     </div>

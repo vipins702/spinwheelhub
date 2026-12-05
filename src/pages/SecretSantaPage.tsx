@@ -1,3 +1,4 @@
+import SupportButton from '../components/SupportButton'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
@@ -594,6 +595,10 @@ const SecretSantaPage: React.FC = () => {
                         : seen.size === pairs.length ? 'Merry Christmas, everyone!'
                             : seen.size ? 'Pass it on. No peeking!' : 'Open your own gift!'
             } />
+
+            {pairs.length > 0 && (
+                <div className="text-center my-4 px-4"><SupportButton place="santa_result" /></div>
+            )}
 
             {showAll && (
                 <div className="kr-corners max-w-md mx-auto my-4 px-8 py-6">

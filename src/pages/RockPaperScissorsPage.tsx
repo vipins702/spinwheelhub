@@ -1,3 +1,4 @@
+import SupportButton from '../components/SupportButton'
 import React, { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, RotateCcw, Trophy } from 'lucide-react'
@@ -185,6 +186,10 @@ const RockPaperScissorsPage: React.FC = () => {
                         </button>
                     ))}
                 </div>
+
+                {history.length > 0 && (
+                    <div className="mt-5 text-center"><SupportButton place="rps_result" /></div>
+                )}
 
                 {history.length > 0 && (
                     <div className="mt-5 flex flex-wrap items-center gap-1 justify-center">

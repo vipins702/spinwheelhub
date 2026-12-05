@@ -1,3 +1,4 @@
+import SupportButton from '../components/SupportButton'
 import React, { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -266,6 +267,7 @@ const TeamGeneratorPage: React.FC = () => {
                                         </motion.div>
                                     ))}
                                 </div>
+                                <div className="mt-5 text-center"><SupportButton place="team_result" /></div>
                             </>
                         )}
                     </div>

@@ -1,3 +1,4 @@
+import SupportButton from '../components/SupportButton'
 import React, { useEffect, useState } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
@@ -228,6 +229,7 @@ const SecretSantaQuestionnairePage: React.FC = () => {
                         <a className="kr-bracket" href={`https://wa.me/?text=${encodeURIComponent(asText())}`} target="_blank" rel="noopener noreferrer" aria-disabled={!hasAnswers} onClick={e => { if (!hasAnswers) e.preventDefault() }}>Send on WhatsApp</a>
                         <button className="kr-bracket" onClick={clear} disabled={!hasAnswers}>Clear</button>
                     </div>
+                    {hasAnswers && <SupportButton place="questionnaire_result" className="mt-5" />}
                 </div>
             </div>
 

@@ -1,8 +1,9 @@
 
 import React from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
+import SupportButton from './SupportButton'
 import { Home, Shuffle, Info, Mail, Grid, BookOpen } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -11,6 +12,12 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const navigationType = useNavigationType()
+
+  // A new page starts at the top. Back and forward keep the browser's own scroll position.
+  useLayoutEffect(() => {
+    if (navigationType !== 'POP' && !location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [location.pathname])
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -50,7 +57,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex space-x-6">
+            <nav className="hidden lg:flex items-center space-x-2">
               {navigation.map((item) => {
                 const Icon = item.icon
                 return (
@@ -67,6 +74,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   </Link>
                 )
               })}
+              <SupportButton place="header" variant="pill" />
             </nav>
 
             {/* Mobile and tablet menu button */}
@@ -102,6 +110,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 {item.name}
               </Link>
             ))}
+            <SupportButton place="menu" variant="pill" className="self-start mt-6" />
           </nav>
         </div>
       )}
