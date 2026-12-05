@@ -1,8 +1,8 @@
 
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Home, Shuffle, Info, Mail, Menu, X, Grid, BookOpen } from 'lucide-react'
-import { useState } from 'react'
+import { Home, Shuffle, Info, Mail, Grid, BookOpen } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -11,6 +11,17 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileMenuOpen(false) }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [mobileMenuOpen])
 
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
@@ -39,7 +50,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex space-x-6">
+            <nav className="hidden lg:flex space-x-6">
               {navigation.map((item) => {
                 const Icon = item.icon
                 return (
@@ -58,41 +69,42 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               })}
             </nav>
 
-            {/* Mobile menu button */}
+            {/* Mobile and tablet menu button */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden shrink-0 p-2 font-mono text-xs uppercase tracking-[0.14em] text-gray-200 hover:text-white"
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              [ Menu ]
             </button>
           </div>
-
-          {/* Mobile Navigation */}
-          {mobileMenuOpen && (
-            <div className="md:hidden border-t border-white/5 py-4">
-              <nav className="space-y-2">
-                {navigation.map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <Link
-                      key={item.name}
-                      to={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 ${location.pathname === item.href
-                        ? 'bg-white/10 text-neon-blue'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
-                        }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                      <span>{item.name}</span>
-                    </Link>
-                  )
-                })}
-              </nav>
-            </div>
-          )}
         </div>
       </header>
+
+      {/* Outside the header: its backdrop blur would trap a fixed overlay inside it */}
+      {mobileMenuOpen && (
+        <div role="dialog" aria-modal="true" aria-label="Menu" className="lg:hidden fixed inset-0 z-[70] bg-[#06140e] text-[#f4f1ea] overflow-y-auto">
+          <div className="flex justify-end px-4 sm:px-6 h-16 items-center">
+            <button autoFocus onClick={() => setMobileMenuOpen(false)} className="p-2 font-mono text-xs uppercase tracking-[0.14em]">
+              [ Close ]
+            </button>
+          </div>
+          <nav className="px-6 pb-10 flex flex-col gap-3">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                to={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={location.pathname === item.href ? 'page' : undefined}
+                className="uppercase font-black leading-none text-6xl sm:text-8xl hover:text-[#d4a017] aria-[current=page]:text-[#d4a017]"
+                style={{ fontFamily: 'Archivo, system-ui, sans-serif', fontStretch: '62%' }}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="flex-1">

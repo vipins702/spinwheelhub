@@ -1,0 +1,104 @@
+/* Secret Santa: editorial dark theme and the CSS 3D gift ring */
+@property --tint { syntax: '<color>'; inherits: true; initial-value: #0f6b4a; }
+
+.kr { --ink: #06140e; --paper: #f4f1ea; --tint: #0f6b4a; position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: var(--paper); font-family: Archivo, system-ui, sans-serif; transition: --tint 0.7s ease; }
+.display { font-family: Archivo, system-ui, sans-serif; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-weight: 900; text-transform: uppercase; line-height: 0.84; letter-spacing: -0.02em; }
+.mono { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; }
+
+.kr-grain { position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.kr-watermark { position: absolute; left: 50%; top: 90px; transform: translateX(-50%); z-index: -1; font-size: 34vw; opacity: 0.045; pointer-events: none; white-space: nowrap; }
+.kr-glow { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(ellipse 70% 480px at 50% 420px, color-mix(in srgb, var(--tint) 62%, transparent), transparent 100%); }
+.kr-cursor { position: absolute; z-index: -1; left: 0; top: 0; width: 520px; height: 520px; margin: -260px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, rgb(244 241 234 / 0.09), transparent 65%); }
+@media (hover: hover) { .kr:hover .kr-cursor { opacity: 1; } }
+
+.kr-snow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.kr-snow i { position: absolute; top: -12px; border-radius: 50%; background: var(--paper); animation: kr-snow linear infinite; }
+@keyframes kr-snow { to { transform: translate3d(40px, 900px, 0); } }
+
+.kr-bracket { background: none; color: inherit; white-space: nowrap; padding: 8px 2px; }
+.kr-bracket::before { content: '[ '; opacity: 0.55; }
+.kr-bracket::after { content: ' ]'; opacity: 0.55; }
+.kr-bracket:hover::before, .kr-bracket:hover::after { opacity: 1; }
+.kr-live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ee08f; margin-right: 8px; animation: kr-live 1.6s ease-out infinite; }
+@keyframes kr-live { 0% { box-shadow: 0 0 0 0 rgb(62 224 143 / 0.7); } 100% { box-shadow: 0 0 0 9px transparent; } }
+
+.kr-corners { position: relative; }
+.kr-corners::before, .kr-corners::after { content: ''; position: absolute; width: 18px; height: 18px; pointer-events: none; border: 1px solid currentColor; opacity: 0.7; }
+.kr-corners::before { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.kr-corners::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+
+.kr-shine { position: relative; overflow: hidden; border-radius: 999px; background: #f4f1ea; color: #06140e; font-weight: 800; padding: 15px 28px; }
+.kr-shine::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgb(212 160 23 / 0.55), transparent); transition: left 0.6s ease; }
+.kr-shine:hover::after { left: 120%; }
+
+/* Ring */
+.kr-stage { --w: min(250px, 52vw); height: calc(var(--w) * 1.36 + 56px); perspective: 1500px; touch-action: pan-y; cursor: grab; user-select: none; position: relative; }
+.kr-stage:active { cursor: grabbing; }
+.kr-ring { position: absolute; left: 50%; top: 20px; width: var(--w); height: calc(var(--w) * 1.32); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
+.kr-card { position: absolute; inset: 0; --tint-card: #0f6b4a; border-radius: 18px; overflow: hidden; color: #fff; text-align: left; border: 1px solid rgb(255 255 255 / 0.24);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--tint-card) 92%, #fff), var(--tint-card) 42%, color-mix(in srgb, var(--tint-card) 55%, #000));
+    -webkit-box-reflect: below 6px linear-gradient(transparent 68%, rgb(255 255 255 / 0.18)); }
+.kr-ribbon-v, .kr-ribbon-h { position: absolute; background: rgb(255 255 255 / 0.2); }
+.kr-ribbon-v { top: 0; bottom: 0; left: calc(50% - 11px); width: 22px; }
+.kr-ribbon-h { left: 0; right: 0; top: 43%; height: 22px; }
+.kr-emblem { position: absolute; left: 50%; top: calc(43% + 11px); width: 76px; height: 76px; margin: -38px; border-radius: 50%; display: grid; place-items: center; background: #f4f1ea; color: var(--tint-card); box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); }
+.kr-wiggle svg { animation: kr-wiggle 1.8s ease-in-out infinite; }
+@keyframes kr-wiggle { 0%, 55%, 100% { transform: rotate(0); } 62% { transform: rotate(-14deg); } 70% { transform: rotate(12deg); } 78% { transform: rotate(-8deg); } 86% { transform: rotate(4deg); } }
+.kr-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.26) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: var(--sheen, 50%) 0; }
+.kr-shade { position: absolute; inset: 0; pointer-events: none; background: #020806; opacity: 0; }
+.kr-card[data-back='true'] .kr-face { visibility: hidden; }
+
+.kr-pills { display: flex; gap: 8px; overflow-x: auto; padding: 6px 16px 12px; scrollbar-width: thin; }
+.kr-pills > :first-child { margin-left: auto; }
+.kr-pills > :last-child { margin-right: auto; }
+.kr-pill { flex: none; border: 1px solid rgb(244 241 234 / 0.25); border-radius: 999px; padding: 9px 15px; }
+.kr-pill[aria-pressed='true'] { background: #f4f1ea; color: #06140e; }
+.kr :focus-visible, .kr-layer :focus-visible { outline: 2px solid #d4a017; outline-offset: 3px; }
+
+/* Overlays */
+.kr-layer { position: fixed; inset: 0; z-index: 80; overflow-y: auto; display: flex; padding: 20px; font-family: Archivo, system-ui, sans-serif; outline: none; }
+.kr-scrim { background: rgb(6 20 14 / 0.86); }
+.kr-modal { margin: auto; width: 100%; max-width: 560px; background: #f4f1ea; color: #06140e; padding: 32px 24px; }
+.kr-room { --tint: #0f6b4a; flex-direction: column; align-items: center; text-align: center; color: #f4f1ea; background: radial-gradient(circle at 50% 46%, var(--tint), color-mix(in srgb, var(--tint) 25%, #06140e) 45%, #06140e 80%); }
+/* Centres the room's content, and still lets short screens scroll to the top of it */
+.kr-room > :first-child { margin-top: auto; }
+.kr-room > :last-child { margin-bottom: auto; }
+.kr-room > * { flex-shrink: 0; }
+.kr-lid { transform-box: fill-box; transform-origin: center; transition: transform 0.65s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.kr-open .kr-lid { transform: translateY(-76px) rotate(-14deg); }
+.kr-clip { display: inline-block; overflow: hidden; vertical-align: bottom; padding-top: 0.08em; }
+.kr-letter { display: inline-block; white-space: pre; animation: kr-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes kr-rise { from { transform: translateY(108%); } to { transform: translateY(0); } }
+.kr-torch { --x: -400px; --y: -400px; width: min(560px, 100%); min-height: 170px; display: grid; place-items: center; background: #010503; touch-action: none; cursor: crosshair; overflow: hidden; }
+.kr-torch-name { -webkit-mask-image: radial-gradient(circle 76px at var(--x) var(--y), #000 55%, transparent 100%); mask-image: radial-gradient(circle 76px at var(--x) var(--y), #000 55%, transparent 100%); position: absolute; inset: 0; display: grid; place-items: center; padding: 0 12px; }
+.kr-reticle { position: absolute; left: var(--x); top: var(--y); width: 150px; height: 150px; margin: -75px; border-radius: 50%; border: 1px solid rgb(244 241 234 / 0.5); box-shadow: 0 0 34px rgb(212 160 23 / 0.45); pointer-events: none; }
+.kr-bounce { display: inline-block; animation: kr-bounce 0.5s ease; }
+@keyframes kr-bounce { 40% { transform: translateY(-6px) scale(1.15); } }
+.kr-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90; background: #f4f1ea; color: #06140e; padding: 13px 22px; border-radius: 999px; white-space: nowrap; box-shadow: 0 10px 30px rgb(0 0 0 / 0.4); }
+
+@media (prefers-reduced-motion: reduce) {
+    .kr-snow { display: none; }
+    .kr-wiggle svg, .kr-letter, .kr-live, .kr-bounce { animation: none; }
+    .kr-lid { transition: none; }
+}
+
+/* Christmas decorations */
+.kr-lights { display: flex; justify-content: space-between; align-items: flex-start; height: 28px; padding: 0 6px; overflow: hidden; border-top: 2px solid #1f4a36; }
+.kr-lights i { flex: none; width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--bulb); box-shadow: 0 0 10px 2px var(--bulb); animation: kr-twinkle 1.4s ease-in-out infinite alternate; }
+@keyframes kr-twinkle { to { opacity: 0.3; box-shadow: 0 0 2px 0 var(--bulb); } }
+@media (max-width: 639px) { .kr-lights i:nth-child(n+15) { display: none; } }
+.kr-sleigh { position: absolute; z-index: -1; top: 70px; left: 0; width: clamp(170px, 28vw, 300px); opacity: 0.95; pointer-events: none; transform: translateX(-110%); animation: kr-fly 14s linear 1s infinite; }
+@keyframes kr-fly { 0% { transform: translate(-110%, 40px) rotate(-5deg); } 60%, 100% { transform: translate(110vw, -20px) rotate(-5deg); } }
+.kr-scene { position: relative; height: 170px; margin-top: 8px; }
+.kr-bauble { animation: kr-twinkle 1.1s ease-in-out infinite alternate; }
+.kr-santa { position: absolute; left: 50%; bottom: 14px; width: 112px; margin-left: -56px; }
+.kr-bubble { position: absolute; left: 88%; top: 4px; width: max-content; max-width: 134px; padding: 9px 13px; border-radius: 16px 16px 16px 2px; background: #f4f1ea; color: #06140e; font-size: 13px; font-weight: 800; line-height: 1.25; box-shadow: 0 8px 20px rgb(0 0 0 / 0.35); }
+.kr-wave { transform-origin: 108px 118px; animation: kr-wave 1.6s ease-in-out infinite; }
+@keyframes kr-wave { 50% { transform: rotate(14deg); } }
+.kr-hat { position: absolute; width: 56px; left: 50%; top: calc(43% - 56px); margin-left: -22px; transform: rotate(10deg); }
+
+@media (prefers-reduced-motion: reduce) {
+    .kr-sleigh { display: none; }
+    .kr-lights i, .kr-bauble, .kr-wave { animation: none; }
+}
