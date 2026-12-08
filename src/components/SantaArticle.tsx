@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import type { BlogPost } from '../data/blogPosts'
 import { blogPosts } from '../data/blogPosts'
 import { FairyLights } from './SantaDecor'
+import { AMAZON_DISCLOSURE } from '../data/affiliate'
+import { trackEvent } from '../utils/track'
 import '../pages/santa.css'
 
 // Dark, editorial layout for the Christmas posts. Matches the Secret Santa page.
@@ -34,6 +36,7 @@ const SantaArticle: React.FC<{ post: BlogPost }> = ({ post }) => {
     const onBodyClick = (e: React.MouseEvent) => {
         const a = (e.target as HTMLElement).closest('a')
         const href = a?.getAttribute('href')
+        if (a?.dataset.gift) trackEvent('gift_click', { gift: a.dataset.gift })
         if (!a || !href || !href.startsWith('/') || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
         e.preventDefault()
         navigate(href)
@@ -91,6 +94,7 @@ const SantaArticle: React.FC<{ post: BlogPost }> = ({ post }) => {
                 )}
 
                 <article className="min-w-0 max-w-[720px]">
+                    {post.content.includes('data-gift=') && <p className="kr-disclosure">{AMAZON_DISCLOSURE}</p>}
                     <div className="kr-prose" onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: post.content }} />
 
                     {post.cta && (

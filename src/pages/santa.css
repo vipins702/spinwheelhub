@@ -170,6 +170,11 @@
 .kr-tile:hover { background: rgb(17 24 39 / 0.09); transform: translateY(-2px); }
 @media (max-width: 639px) { .kr-prose { font-size: 17px; } .kr-prose .lead { font-size: 19px; } }
 
+.kr-disclosure { font-size: 13px; line-height: 1.5; color: #4b5563; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; margin-bottom: 20px; }
+.kr-prose a.shop { display: inline-block; font-size: 13px; line-height: 1.2; font-weight: 700; white-space: nowrap; text-decoration: none; border: 1px solid #b3201f; border-radius: 999px; padding: 4px 11px; margin-left: 4px; }
+.kr-prose a.shop:hover { background: #b3201f; color: #fff; }
+.kr-prose td a.shop { margin: 6px 0 0; }
+
 /* Questionnaire */
 .sq-field label { display: block; font-size: 13px; font-weight: 700; color: rgb(17 24 39 / 0.85); margin-bottom: 6px; }
 .sq-field input, .sq-field textarea { width: 100%; background: rgb(17 24 39 / 0.06); border: 1px solid rgb(17 24 39 / 0.18); border-radius: 10px; padding: 11px 13px; color: #111827; font-size: 16px; }

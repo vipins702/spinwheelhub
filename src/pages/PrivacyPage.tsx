@@ -14,7 +14,7 @@ const PrivacyPage: React.FC = () => {
                 <h1 className="text-4xl font-bold text-white mb-8">Privacy Policy</h1>
 
                 <div className="space-y-6 glass-card p-8 rounded-xl">
-                    <p className="text-sm text-gray-400">Last updated: October 31, 2026</p>
+                    <p className="text-sm text-gray-400">Last updated: December 8, 2026</p>
 
                     <section>
                         <h2 className="text-2xl font-semibold text-white mb-3">1. Introduction</h2>
@@ -47,7 +47,14 @@ const PrivacyPage: React.FC = () => {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-3">4. Contact Us</h2>
+                        <h2 className="text-2xl font-semibold text-white mb-3">4. Affiliate Links</h2>
+                        <p>
+                            SpinWheelHub is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases. When you follow a link to Amazon.com from our gift pages, Amazon may use cookies to record that you came from this site. It costs you nothing extra.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-2xl font-semibold text-white mb-3">5. Contact Us</h2>
                         <p>
                             If you have any questions about this privacy policy or our privacy practices, please contact us at:
                             <a href="mailto:hello@spinwheelhub.org" className="text-neon-blue hover:underline ml-1">hello@spinwheelhub.org</a>

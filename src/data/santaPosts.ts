@@ -1,4 +1,5 @@
 import type { BlogPost } from './blogPosts';
+import { shop } from './affiliate';
 
 // Christmas posts. Free photos from Pexels (pexels.com/license), credited in captions.
 const px = (id: number, w = 1200) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -64,15 +65,15 @@ export const santaPosts: BlogPost[] = [
       <h2 id="coworkers">Secret Santa gift ideas for coworkers</h2>
       <p>Office gifts have one extra rule: keep it work-friendly. If you'd be embarrassed to see it opened in front of your manager, pick something else.</p>
       <ul>
-        <li><strong>Mug warmer.</strong> For the person whose coffee is cold by 10 a.m.</li>
-        <li><strong>A funny (but kind) mug.</strong> A joke about meetings or Mondays, not about their looks or age.</li>
-        <li><strong>Nice pens and a small notebook.</strong> Sounds boring, but people who take notes love a pen that writes smoothly.</li>
-        <li><strong>Desk plant.</strong> A small succulent or a pothos that survives being ignored.</li>
-        <li><strong>Coffee or tea sampler.</strong> Easy to share, easy to finish.</li>
-        <li><strong>Snack box.</strong> Mix sweet and salty if you're not sure which side they're on.</li>
-        <li><strong>Phone stand or cable organizer.</strong> Small, cheap and used every single day.</li>
-        <li><strong>Hand cream.</strong> Office air in winter is dry. Go unscented if you don't know their taste.</li>
-        <li><strong>Insulated tumbler.</strong> Keeps a drink hot through a long meeting.</li>
+        <li><strong>Mug warmer.</strong> For the person whose coffee is cold by 10 a.m.${shop('mug-warmer')}</li>
+        <li><strong>A funny (but kind) mug.</strong> A joke about meetings or Mondays, not about their looks or age.${shop('coworker-mug')}</li>
+        <li><strong>Nice pens and a small notebook.</strong> Sounds boring, but people who take notes love a pen that writes smoothly.${shop('pens-notebook')}</li>
+        <li><strong>Desk plant.</strong> A small succulent or a pothos that survives being ignored.${shop('desk-plant')}</li>
+        <li><strong>Coffee or tea sampler.</strong> Easy to share, easy to finish.${shop('coffee-sampler')}</li>
+        <li><strong>Snack box.</strong> Mix sweet and salty if you're not sure which side they're on.${shop('snack-box')}</li>
+        <li><strong>Phone stand or cable organizer.</strong> Small, cheap and used every single day.${shop('phone-stand')}</li>
+        <li><strong>Hand cream.</strong> Office air in winter is dry. Go unscented if you don't know their taste.${shop('hand-cream')}</li>
+        <li><strong>Insulated tumbler.</strong> Keeps a drink hot through a long meeting.${shop('tumbler')}</li>
         <li><strong>Gift card to a coffee shop near the office.</strong> Not exciting, but almost nobody minds getting one.</li>
       </ul>
       ${figure(8910371, 'Two people handing each other wrapped Christmas gifts')}
@@ -80,27 +81,27 @@ export const santaPosts: BlogPost[] = [
       <h2 id="women">Secret Santa gift ideas for women</h2>
       <p>Skip anything that hints at weight, age or skin "problems". Stay with cozy, useful and a little bit of a treat.</p>
       <ul>
-        <li><strong>Fuzzy socks or slipper socks.</strong> One size fits most, so there's no guessing.</li>
-        <li><strong>Scented candle.</strong> Pick a warm, mild scent like vanilla or cedar over anything strong.</li>
-        <li><strong>Claw clips or silk scrunchies.</strong> A small set looks nice and gets worn.</li>
-        <li><strong>Travel jewelry case.</strong> Handy for anyone flying home for the holidays.</li>
-        <li><strong>Lip balm or hand cream set.</strong> A safe beauty gift that doesn't need a shade match.</li>
-        <li><strong>Cozy throw blanket.</strong> Often fits a $25 to $40 budget.</li>
+        <li><strong>Fuzzy socks or slipper socks.</strong> One size fits most, so there's no guessing.${shop('fuzzy-socks')}</li>
+        <li><strong>Scented candle.</strong> Pick a warm, mild scent like vanilla or cedar over anything strong.${shop('candle')}</li>
+        <li><strong>Claw clips or silk scrunchies.</strong> A small set looks nice and gets worn.${shop('claw-clips')}</li>
+        <li><strong>Travel jewelry case.</strong> Handy for anyone flying home for the holidays.${shop('jewelry-case')}</li>
+        <li><strong>Lip balm or hand cream set.</strong> A safe beauty gift that doesn't need a shade match.${shop('hand-cream')}</li>
+        <li><strong>Cozy throw blanket.</strong> Often fits a $25 to $40 budget.${shop('throw-blanket')}</li>
         <li><strong>A book she'd pick herself.</strong> Only if you know what she reads. If not, a bookstore gift card.</li>
-        <li><strong>Hot cocoa kit.</strong> Cocoa, marshmallows and a mug. Festive and easy to wrap.</li>
+        <li><strong>Hot cocoa kit.</strong> Cocoa, marshmallows and a mug. Festive and easy to wrap.${shop('cocoa-kit')}</li>
       </ul>
 
       <h2 id="men">Secret Santa gift ideas for men</h2>
       <p>A lot of guys say they don't want anything. That usually means they want something useful they'd never buy for themselves.</p>
       <ul>
-        <li><strong>Insulated tumbler or water bottle.</strong> For the gym, the car or the desk.</li>
-        <li><strong>Hot sauce sampler.</strong> For anyone who puts sauce on everything.</li>
-        <li><strong>Beanie.</strong> Black, gray or navy if you're unsure.</li>
-        <li><strong>Pocket flashlight or multi-tool.</strong> Check the office rules first, since some workplaces don't allow blades.</li>
-        <li><strong>Good wool socks.</strong> A small luxury most people never buy for themselves.</li>
-        <li><strong>A quick card game.</strong> Something you can learn in five minutes.</li>
-        <li><strong>Coffee beans from a local roaster.</strong> Ask the shop to grind them if you don't know whether he has a grinder.</li>
-        <li><strong>Jerky or a snack box.</strong> It always gets eaten.</li>
+        <li><strong>Insulated tumbler or water bottle.</strong> For the gym, the car or the desk.${shop('tumbler')}</li>
+        <li><strong>Hot sauce sampler.</strong> For anyone who puts sauce on everything.${shop('hot-sauce')}</li>
+        <li><strong>Beanie.</strong> Black, gray or navy if you're unsure.${shop('beanie')}</li>
+        <li><strong>Pocket flashlight or multi-tool.</strong> Check the office rules first, since some workplaces don't allow blades.${shop('multi-tool')}</li>
+        <li><strong>Good wool socks.</strong> A small luxury most people never buy for themselves.${shop('wool-socks')}</li>
+        <li><strong>A quick card game.</strong> Something you can learn in five minutes.${shop('card-game')}</li>
+        <li><strong>Coffee beans from a local roaster.</strong> Ask the shop to grind them if you don't know whether he has a grinder.${shop('coffee-beans')}</li>
+        <li><strong>Jerky or a snack box.</strong> It always gets eaten.${shop('jerky')}</li>
       </ul>
       ${figure(6207731, 'Close-up of hands passing a small gift tied with a ribbon')}
 
@@ -110,14 +111,14 @@ export const santaPosts: BlogPost[] = [
         <table>
           <thead><tr><th>Gift</th><th>Good for</th><th>Why it works</th></tr></thead>
           <tbody>
-            <tr><td>Mini candle set</td><td>Anyone</td><td>Gets used up, smells nice</td></tr>
-            <tr><td>Mug warmer</td><td>Coffee and tea drinkers</td><td>Fixes a daily annoyance</td></tr>
-            <tr><td>Fuzzy socks</td><td>Anyone</td><td>No exact size needed</td></tr>
-            <tr><td>Hot cocoa kit</td><td>Families, kids, teens</td><td>Festive and easy to share</td></tr>
-            <tr><td>Snack box</td><td>Coworkers</td><td>Easy to like, easy to finish</td></tr>
-            <tr><td>Desk plant</td><td>Desk workers</td><td>Brightens up a gray cubicle</td></tr>
-            <tr><td>Jigsaw puzzle</td><td>Families, quiet types</td><td>Hours of use for a small price</td></tr>
-            <tr><td>Beanie</td><td>Anyone somewhere cold</td><td>Worn all winter</td></tr>
+            <tr><td>Mini candle set<br />${shop('candle-set')}</td><td>Anyone</td><td>Gets used up, smells nice</td></tr>
+            <tr><td>Mug warmer<br />${shop('mug-warmer')}</td><td>Coffee and tea drinkers</td><td>Fixes a daily annoyance</td></tr>
+            <tr><td>Fuzzy socks<br />${shop('fuzzy-socks')}</td><td>Anyone</td><td>No exact size needed</td></tr>
+            <tr><td>Hot cocoa kit<br />${shop('cocoa-kit')}</td><td>Families, kids, teens</td><td>Festive and easy to share</td></tr>
+            <tr><td>Snack box<br />${shop('snack-box')}</td><td>Coworkers</td><td>Easy to like, easy to finish</td></tr>
+            <tr><td>Desk plant<br />${shop('desk-plant')}</td><td>Desk workers</td><td>Brightens up a gray cubicle</td></tr>
+            <tr><td>Jigsaw puzzle<br />${shop('puzzle')}</td><td>Families, quiet types</td><td>Hours of use for a small price</td></tr>
+            <tr><td>Beanie<br />${shop('beanie')}</td><td>Anyone somewhere cold</td><td>Worn all winter</td></tr>
           </tbody>
         </table>
       </div>
@@ -126,9 +127,9 @@ export const santaPosts: BlogPost[] = [
       <h2 id="anyone">Safe picks when you know nothing at all</h2>
       <p>Sometimes there are no clues. A new hire, a remote teammate, a friend of a friend. Go with one of these:</p>
       <ul>
-        <li>A box of good chocolate or cookies</li>
-        <li>A cozy blanket</li>
-        <li>A candle with a light, clean scent</li>
+        <li>A box of good chocolate or cookies${shop('chocolate')}</li>
+        <li>A cozy blanket${shop('throw-blanket')}</li>
+        <li>A candle with a light, clean scent${shop('candle')}</li>
         <li>A gift card to a big store or coffee chain, with a handwritten card</li>
       </ul>
       <p>If you go with a gift card, add something small you can hold, like a candy cane or a packet of cocoa. It feels a lot less like an afterthought.</p>
@@ -366,11 +367,11 @@ export const santaPosts: BlogPost[] = [
       <h2 id="gift-ideas">White Elephant gifts people fight over</h2>
       <p>The best gifts are useful enough to want and fun enough to laugh about. These tend to get stolen:</p>
       <ul>
-        <li>A heated blanket or a big cozy throw</li>
-        <li>A nice insulated tumbler</li>
-        <li>A party card game</li>
-        <li>A fancy snack box or hot sauce set</li>
-        <li>A mini waffle maker</li>
+        <li>A heated blanket or a big cozy throw${shop('heated-blanket')}</li>
+        <li>A nice insulated tumbler${shop('tumbler')}</li>
+        <li>A party card game${shop('party-game')}</li>
+        <li>A fancy snack box or hot sauce set${shop('hot-sauce')}</li>
+        <li>A mini waffle maker${shop('waffle-maker')}</li>
         <li>A gift card hidden inside a ridiculous box</li>
       </ul>
       <p>Gag gifts are part of the tradition, but a pile of only jokes gets old fast. Bring one laugh, then something useful. Most ideas in our <a href="/blog/secret-santa-gift-ideas">Secret Santa gift ideas</a> list work here too.</p>
