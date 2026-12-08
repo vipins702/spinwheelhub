@@ -1,5 +1,5 @@
 import type { BlogPost } from './blogPosts';
-import { shop } from './affiliate';
+import { shop, giftCards } from './affiliate';
 
 // Christmas posts. Free photos from Pexels (pexels.com/license), credited in captions.
 const px = (id: number, w = 1200) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -291,7 +291,7 @@ export const santaPosts: BlogPost[] = [
     },
     content: `
       <p class="lead">White Elephant is the gift swap where the present you picked so carefully gets stolen twice, and you go home with a singing fish. It's loud, a little competitive and often the best part of the party.</p>
-      <p>The rules are easy once you've played a round. Explaining them to a room full of people holding wrapped boxes is a different story. Here's everything in plain steps, with the stealing rules most groups use.</p>
+      <p>The rules are easy once you've played a round. Explaining them to a room full of people holding wrapped boxes is a different story. Here's everything in plain steps, with the stealing rules most groups use. Still need something to bring? Jump to the <a href="#gift-ideas">White Elephant gift picks</a>.</p>
 
       <div class="quick">
         <p class="quick-label">The rules in 30 seconds</p>
@@ -365,16 +365,26 @@ export const santaPosts: BlogPost[] = [
       <p>Everyone brings something they got and never used. It's free, it keeps stuff out of the trash, and it's often the funniest version.</p>
 
       <h2 id="gift-ideas">White Elephant gifts people fight over</h2>
-      <p>The best gifts are useful enough to want and fun enough to laugh about. These tend to get stolen:</p>
-      <ul>
-        <li>A heated blanket or a big cozy throw${shop('heated-blanket')}</li>
-        <li>A nice insulated tumbler${shop('tumbler')}</li>
-        <li>A party card game${shop('party-game')}</li>
-        <li>A fancy snack box or hot sauce set${shop('hot-sauce')}</li>
-        <li>A mini waffle maker${shop('waffle-maker')}</li>
-        <li>A gift card hidden inside a ridiculous box</li>
-      </ul>
-      <p>Gag gifts are part of the tradition, but a pile of only jokes gets old fast. Bring one laugh, then something useful. Most ideas in our <a href="/blog/secret-santa-gift-ideas">Secret Santa gift ideas</a> list work here too.</p>
+      <p>The best gifts are useful enough to want and silly enough to laugh about. Pick one from either group, and check your budget on Amazon before you buy.</p>
+      <h3>Useful gifts that get stolen</h3>
+      ${giftCards([
+        { key: 'heated-blanket', emoji: '🔥', name: 'Heated throw blanket', note: 'Open this one and watch the whole room sit up.' },
+        { key: 'waffle-maker', emoji: '🧇', name: 'Mini waffle maker', note: 'Small, cute and weirdly hard to give up.' },
+        { key: 'neck-massager', emoji: '💆', name: 'Neck massager', note: 'Everyone with a desk job wants it.' },
+        { key: 'tumbler', emoji: '🥤', name: 'Insulated tumbler', note: 'A safe pick for office parties.' },
+        { key: 'sunset-lamp', emoji: '🌅', name: 'Sunset lamp', note: 'Teens and twenty-somethings will fight for it.' },
+        { key: 'hot-sauce', emoji: '🌶️', name: 'Hot sauce set', note: 'Great for the friend who calls everything mild.' }
+      ])}
+      <h3>Funny White Elephant gifts</h3>
+      ${giftCards([
+        { key: 'burrito-blanket', emoji: '🌯', name: 'Burrito blanket', note: 'Someone will wear it for the rest of the night.' },
+        { key: 'singing-fish', emoji: '🐟', name: 'Singing fish', note: 'The classic. Loud, silly and impossible to ignore.' },
+        { key: 'toilet-golf', emoji: '⛳', name: 'Toilet golf set', note: 'Bathroom humor that still passes at most parties.' },
+        { key: 'desk-punching-bag', emoji: '🥊', name: 'Desktop punching bag', note: 'For after the meeting that should have been an email.' },
+        { key: 'desk-vacuum', emoji: '🧹', name: 'Mini desk vacuum', note: 'Looks like a joke, gets used every week.' },
+        { key: 'party-game', emoji: '🃏', name: 'Party card game', note: 'Can be opened and played the same night.' }
+      ])}
+      <p>A pile of only jokes gets old fast, so mix in a few useful ones. Most ideas in our <a href="/blog/secret-santa-gift-ideas">Secret Santa gift ideas</a> list work here too.</p>
 
       <h2 id="virtual">Virtual White Elephant</h2>
       <p>For remote groups, everyone buys a gift and the host shows a photo of each one on screen. Players "open" by picking a mystery number and "steal" by naming a photo. At the end, each person ships their gift to whoever won it. Set the budget a little lower to leave room for shipping.</p>
