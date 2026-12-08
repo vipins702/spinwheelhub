@@ -133,8 +133,8 @@
 .kr-prose h3 { font-size: 21px; font-weight: 800; color: #111827; margin-top: 1.8em; }
 .kr-prose h3 + p { margin-top: 0.4em; }
 .kr-prose strong { color: #111827; }
-.kr-prose a { color: #b3201f; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.kr-prose a:hover { color: #b3201f; }
+.kr-prose a { color: #7e22ce; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.kr-prose a:hover { color: #581c87; }
 .kr-prose ul, .kr-prose ol { padding-left: 1.3em; }
 .kr-prose ul { list-style: none; padding-left: 0; }
 .kr-prose ul > li { position: relative; padding-left: 1.6em; }
@@ -171,8 +171,9 @@
 @media (max-width: 639px) { .kr-prose { font-size: 17px; } .kr-prose .lead { font-size: 19px; } }
 
 .kr-disclosure { font-size: 13px; line-height: 1.5; color: #4b5563; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; margin-bottom: 20px; }
-.kr-prose a.shop { display: inline-block; font-size: 13px; line-height: 1.2; font-weight: 700; white-space: nowrap; text-decoration: none; border: 1px solid #b3201f; border-radius: 999px; padding: 4px 11px; margin-left: 4px; }
-.kr-prose a.shop:hover { background: #b3201f; color: #fff; }
+.kr-prose a.shop { display: inline-block; font-size: 13px; line-height: 1.2; font-weight: 700; white-space: nowrap; text-decoration: none; color: #1f2937; background: #fff4cc; border: 1px solid #f2cf63; border-radius: 8px; padding: 5px 11px; margin-left: 6px; transition: background 0.15s; }
+.kr-prose a.shop::after { content: ' ↗'; font-weight: 500; }
+.kr-prose a.shop:hover { background: #ffd814; color: #111827; }
 .kr-prose td a.shop { margin: 6px 0 0; }
 
 /* Questionnaire */
