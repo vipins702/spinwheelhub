@@ -15,19 +15,23 @@ const gifts: { emoji: string, name: string, note: string, product: ProductKey }[
     { emoji: '🧩', name: 'Mini puzzle', note: 'Good for families, kids and quiet desk breaks.', product: 'puzzle' }
 ]
 
+const TINTS = ['#0f6b4a', '#c92a2a', '#b8860b']
+
 const GiftIdeas: React.FC = () => (
     <section className="mt-16 max-w-4xl mx-auto" aria-labelledby="gift-ideas">
         <h2 id="gift-ideas" className="display text-4xl md:text-5xl mb-3">Secret Santa gift ideas under $25</h2>
         <p className="text-[#f4f1ea]/75 mb-6">Stuck on what to buy? These usually fit a $25 budget. Prices vary by shop.</p>
         <p className="text-sm text-[#d4a017] mb-4">{AMAZON_DISCLOSURE}</p>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {gifts.map(g => (
-                <li key={g.name} className="kr-corners p-6">
-                    <span className="text-3xl" aria-hidden="true">{g.emoji}</span>
-                    <h3 className="text-lg font-bold mt-2">{g.name}</h3>
-                    <p className="text-sm text-[#f4f1ea]/75 mt-1">{g.note}</p>
-                    <a href={amazonUrl(g.product)} target="_blank" rel="sponsored nofollow noopener" onClick={() => trackEvent('gift_click', { gift: g.product })} className="mono kr-bracket inline-block mt-2">
-                        See on Amazon
+        <ul className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {gifts.map((g, i) => (
+                <li key={g.name}>
+                    <a href={amazonUrl(g.product)} target="_blank" rel="sponsored nofollow noopener" onClick={() => trackEvent('gift_click', { gift: g.product })} className="kr-gift" style={{ '--gift': TINTS[i % TINTS.length] } as React.CSSProperties}>
+                        <span className="kr-gift-art" aria-hidden="true"><span>{g.emoji}</span></span>
+                        <span className="kr-gift-body">
+                            <span className="kr-gift-name">{g.name}</span>
+                            <span className="kr-gift-note">{g.note}</span>
+                            <span className="kr-gift-btn">See on Amazon ↗</span>
+                        </span>
                     </a>
                 </li>
             ))}

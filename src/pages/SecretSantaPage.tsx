@@ -589,6 +589,12 @@ const SecretSantaPage: React.FC = () => {
                 ))}
             </div>
 
+            <div className="text-center mt-2 px-4">
+                <button className="kr-gift-teaser" onClick={() => document.getElementById('gift-ideas')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' })}>
+                    <span aria-hidden="true">🎁</span> {pairs.length ? 'Got your match? Find a gift' : 'Gift ideas under $25'} <span aria-hidden="true">↓</span>
+                </button>
+            </div>
+
             <WinterScene message={
                 drawing ? 'Ho ho ho! Mixing the names!'
                     : !pairs.length ? 'Ho ho ho! Press Draw Names.'

@@ -198,3 +198,19 @@
     .sq-print-root .sq-row dd { min-height: 26px; }
     .sq-print-root .sq-row.long dd { min-height: 78px; }
 }
+
+/* Gift cards on the Secret Santa page */
+#gift-ideas { scroll-margin-top: 90px; }
+.kr-gift { display: flex; flex-direction: column; height: 100%; border-radius: 18px; overflow: hidden; background: #f4f1ea; color: #06140e; text-align: center; transition: transform 0.25s, box-shadow 0.25s; }
+.kr-gift:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgb(0 0 0 / 0.45); }
+.kr-gift-art { position: relative; display: grid; place-items: center; height: 108px; background: var(--gift); }
+.kr-gift-art::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - 8px); width: 16px; background: rgb(255 255 255 / 0.22); }
+.kr-gift-art span { position: relative; display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: #fff; font-size: 36px; box-shadow: 0 8px 18px rgb(0 0 0 / 0.3); transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.kr-gift:hover .kr-gift-art span { transform: scale(1.12) rotate(-8deg); }
+.kr-gift-body { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 8px; padding: 14px 12px 16px; }
+.kr-gift-name { font-weight: 800; font-size: 17px; line-height: 1.2; }
+.kr-gift-note { font-size: 13px; line-height: 1.45; color: #475049; }
+.kr-gift-btn { margin-top: auto; background: #ffd814; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.kr-gift-teaser { border: 1px solid #d4a017; border-radius: 999px; padding: 11px 20px; font-weight: 800; font-size: 14px; color: #ffd166; background: rgb(212 160 23 / 0.12); transition: background 0.2s; }
+.kr-gift-teaser:hover { background: rgb(212 160 23 / 0.28); }
+@media (prefers-reduced-motion: reduce) { .kr-gift, .kr-gift-art span { transition: none; } }
