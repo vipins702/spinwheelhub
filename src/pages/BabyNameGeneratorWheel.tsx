@@ -403,17 +403,17 @@ const BabyNameGeneratorWheel: React.FC = () => {
     <>
       {/* Enhanced SEO Head */}
       <Helmet>
-        <title>Baby Name Spin Wheel | Random Name Picker | SpinWheelHub</title>
+        <title>Baby Name Wheel: Spin for Boy and Girl Names | SpinWheelHub</title>
         <meta name="description" content="Spin wheel to pick random baby names! Features popular names including Emma, Liam, Olivia, Noah and more. Free name generator and decision maker spin wheel." />
-        <meta name="keywords" content="spin wheel, wheel of names, random name picker, name wheel, name spinner, decision maker, random picker, name generator tool" />
+        <meta name="keywords" content="baby name wheel, baby name generator, random baby name, baby name spinner" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="SpinWheelHub" />
-        <link rel="canonical" href="https://spinwheelhub.org/wheel-of-names" />
+        <link rel="canonical" href="https://spinwheelhub.org/baby-name-wheel" />
         
         {/* Open Graph */}
         <meta property="og:title" content="Baby Name Spin Wheel | Random Baby Name Picker" />
         <meta property="og:description" content="Spin the wheel to pick the perfect baby name! Popular names with SpinWheelHub's easy-to-use baby name generator." />
-        <meta property="og:url" content="https://spinwheelhub.org/wheel-of-names" />
+        <meta property="og:url" content="https://spinwheelhub.org/baby-name-wheel" />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
         
@@ -430,7 +430,7 @@ const BabyNameGeneratorWheel: React.FC = () => {
             "@type": "WebApplication",
             "name": "Baby Name Spin Wheel - SpinWheelHub",
             "description": "Free baby name spin wheel with popular baby names for expecting parents",
-            "url": "https://spinwheelhub.org/wheel-of-names",
+            "url": "https://spinwheelhub.org/baby-name-wheel",
             "applicationCategory": "UtilityApplication",
             "operatingSystem": "Any",
             "offers": {

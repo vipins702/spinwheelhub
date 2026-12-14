@@ -52,13 +52,13 @@ export const blogPosts: BlogPost[] = [
       </div>
       <h2>Why You Need a Reliable Name Finder</h2>
 
-      <p>Whether you are a teacher looking for a <strong>fair student selector</strong>, a streamer picking a giveaway winner, or just a group of friends trying to decide who pays for dinner, a random <a href="/wheel-of-names" class="text-purple-600 font-bold hover:underline">Name Finder</a> is your best friend. Human beings are terrible at being truly random—we have biases. A digital spin wheel takes your own bias out of the choice.</p>
+      <p>Whether you are a teacher looking for a <strong>fair student selector</strong>, a streamer picking a giveaway winner, or just a group of friends trying to decide who pays for dinner, a <a href="/wheel-of-names" class="text-purple-600 font-bold hover:underline">random name picker</a> is your best friend. Human beings are terrible at being truly random—we have biases. A digital spin wheel takes your own bias out of the choice.</p>
 
       <h3>Top Uses for Our Name Finder Wheel</h3>
       <ul class="list-disc pl-6 space-y-2 my-4">
         <li><strong>Classroom Participation:</strong> Teachers love using our wheel to "cold call" students without being accused of favoritism.</li>
         <li><strong>Raffle Draws:</strong> Hosting a contest? Input all entrants and spin the wheel to find your winner live!</li>
-        <li><strong>Baby Names:</strong> Can't agree on a name? Put your top choices in our <a href="/wheel-of-names" class="text-purple-600 font-bold hover:underline">Baby Name Generator</a> and let fate decide.</li>
+        <li><strong>Baby Names:</strong> Can't agree on a name? Put your top choices in our <a href="/baby-name-wheel" class="text-purple-600 font-bold hover:underline">Baby Name Generator</a> and let fate decide.</li>
       </ul>
 
       <h3>How to Use the Name Picker</h3>

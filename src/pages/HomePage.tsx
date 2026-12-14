@@ -24,6 +24,16 @@ const HomePage: React.FC = () => {
       features: ['Add your own list', 'Import and export', 'Share with a link']
     },
     {
+      id: 'name-picker',
+      to: '/wheel-of-names',
+      title: 'Random Name Picker',
+      description: 'Paste a list of names and spin to pick one',
+      icon: <Users className="h-8 w-8" />,
+      color: 'from-violet-400 to-purple-500',
+      count: 'No repeats',
+      features: ['Class lists', 'Remove after picked', 'Pick without spinning']
+    },
+    {
       id: 'yes-no',
       to: '/wheel/yes-no',
       title: 'Yes or No Wheel',
@@ -125,7 +135,7 @@ const HomePage: React.FC = () => {
     },
     {
       id: 'baby-names',
-      to: '/wheel-of-names',
+      to: '/baby-name-wheel',
       title: 'Baby Names',
       description: 'Spin boy and girl names to build a shortlist',
       icon: <Baby className="h-8 w-8" />,

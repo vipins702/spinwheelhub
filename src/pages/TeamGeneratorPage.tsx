@@ -384,7 +384,7 @@ const TeamGeneratorPage: React.FC = () => {
                     <section>
                         <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Pick one person instead?</h2>
                         <p className="text-gray-700 leading-relaxed">
-                            To choose a single winner or volunteer, spin the <Link to="/custom-wheel-of-names" className="text-purple-600 font-semibold hover:underline">custom wheel of names</Link>.
+                            To choose a single winner or volunteer, use the <Link to="/wheel-of-names" className="text-purple-600 font-semibold hover:underline">random name picker</Link>.
                             For a quick decision, try the <Link to="/wheel/yes-no" className="text-purple-600 font-semibold hover:underline">yes or no wheel</Link>.
                         </p>
                     </section>

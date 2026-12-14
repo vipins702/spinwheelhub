@@ -156,6 +156,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div>
               <h3 className="text-lg font-semibold mb-4 text-white">Popular Wheels</h3>
               <ul className="space-y-2">
+                <li><Link to="/wheel-of-names" className="text-gray-400 hover:text-neon-pink transition-colors">Random Name Picker</Link></li>
                 <li><Link to="/custom-wheel-of-names" className="text-gray-400 hover:text-neon-pink transition-colors">Custom Wheel</Link></li>
                 <li><Link to="/giveaway" className="text-gray-400 hover:text-neon-pink transition-colors">Giveaway Picker</Link></li>
                 <li><Link to="/number-wheel" className="text-gray-400 hover:text-neon-pink transition-colors">Number Wheel</Link></li>

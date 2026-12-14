@@ -28,6 +28,7 @@ const links = [
     { url: '/blog', changefreq: 'daily', priority: 0.8 },
     { url: '/custom-wheel-of-names', changefreq: 'weekly', priority: 0.9 },
     { url: '/wheel-of-names', changefreq: 'weekly', priority: 0.9 },
+    { url: '/baby-name-wheel', changefreq: 'monthly', priority: 0.6 },
     { url: '/number-wheel', changefreq: 'weekly', priority: 0.9 },
     { url: '/team-generator', changefreq: 'weekly', priority: 0.9 },
     { url: '/secret-santa', changefreq: 'weekly', priority: 0.9 },
