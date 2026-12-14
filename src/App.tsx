@@ -11,6 +11,7 @@ import BlogPostPage from './pages/BlogPostPage'
 import BabyNameGeneratorWheel from './pages/BabyNameGeneratorWheel'
 import CustomWheelOfNames from './pages/CustomWheelOfNames'
 import NamePickerPage from './pages/NamePickerPage'
+import ClassSpinnerPage from './pages/ClassSpinnerPage'
 import SharedWheelPage from './pages/SharedWheelPage'
 import NumberWheelPage from './pages/NumberWheelPage'
 import TeamGeneratorPage from './pages/TeamGeneratorPage'
@@ -41,6 +42,7 @@ function SiteRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/wheel/:category" element={<WheelPage />} />
         <Route path="/wheel-of-names" element={<NamePickerPage />} />
+        <Route path="/class-spinner" element={<ClassSpinnerPage />} />
         <Route path="/baby-name-wheel" element={<BabyNameGeneratorWheel />} />
         <Route path="/custom-wheel-of-names" element={<CustomWheelOfNames />} />
         <Route path="/w/:id" element={<SharedWheelPage />} />

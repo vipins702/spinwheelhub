@@ -48,7 +48,33 @@ const faqs = [
     { q: 'Can I use it on a projector or smartboard?', a: 'Yes. Press Fullscreen under the wheel to fill the screen, which works well on a classroom projector or a shared screen in a video call.' }
 ]
 
-const NamePickerPage: React.FC = () => {
+export interface NamePickerContent {
+    path: string
+    seoTitle: string
+    description: string
+    keywords: string
+    h1: string
+    intro: string
+    storageKey: string
+    schemaName: string
+    sections: { heading: string, paragraphs: string[] }[]
+    faqs: { q: string, a: string }[]
+}
+
+const namePicker: NamePickerContent = {
+    path: '/wheel-of-names',
+    seoTitle: 'Random Name Picker Wheel: Pick a Name from a List',
+    description: 'Free random name picker. Paste a list of names and spin the wheel to pick one. Remove names after they are picked so nobody goes twice. No sign-up.',
+    keywords: 'random name picker, random name selector, name picker, name picker wheel, random name generator wheel, pick a name from a list',
+    h1: 'Random Name Picker',
+    intro: 'Paste your names, spin the wheel and get a winner. Turn on "remove after picked" so nobody gets picked twice.',
+    storageKey: 'swh_picker_names',
+    schemaName: 'Random Name Picker - SpinWheelHub',
+    sections,
+    faqs
+}
+
+const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = namePicker }) => {
     const [input, setInput] = useState(sampleNames.join('\n'))
     const [removeAfter, setRemoveAfter] = useState(true)
     const [removed, setRemoved] = useState<string[]>([])
@@ -96,15 +122,15 @@ const NamePickerPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Random Name Picker Wheel: Pick a Name from a List"
-                description="Free random name picker. Paste a list of names and spin the wheel to pick one. Remove names after they are picked so nobody goes twice. No sign-up."
-                keywords="random name picker, random name selector, name picker, name picker wheel, random name generator wheel, pick a name from a list"
+                title={content.seoTitle}
+                description={content.description}
+                keywords={content.keywords}
                 schema={{
                     "@context": "https://schema.org",
                     "@type": "WebApplication",
-                    "name": "Random Name Picker - SpinWheelHub",
-                    "description": "Paste a list of names and spin a wheel to pick one at random.",
-                    "url": "https://spinwheelhub.org/wheel-of-names",
+                    "name": content.schemaName,
+                    "description": content.description,
+                    "url": `https://spinwheelhub.org${content.path}`,
                     "applicationCategory": "UtilityApplication",
                     "operatingSystem": "Any",
                     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -117,9 +143,9 @@ const NamePickerPage: React.FC = () => {
                 </Link>
 
                 <div className="text-center mb-6">
-                    <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Random Name Picker</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{content.h1}</h1>
                     <p className="text-gray-600 mt-2 max-w-2xl mx-auto">
-                        Paste your names, spin the wheel and get a winner. Turn on "remove after picked" so nobody gets picked twice.
+                        {content.intro}
                     </p>
                 </div>
 
@@ -130,7 +156,7 @@ const NamePickerPage: React.FC = () => {
                             label="Names (one per line)"
                             value={input}
                             onChange={setInput}
-                            storageKey="swh_picker_names"
+                            storageKey={content.storageKey}
                             exportName="names.txt"
                         />
 
@@ -196,7 +222,7 @@ const NamePickerPage: React.FC = () => {
                 </div>
 
                 <div className="mt-16 max-w-3xl mx-auto">
-                    <PageGuide sections={sections} faqs={faqs} />
+                    <PageGuide sections={content.sections} faqs={content.faqs} />
                     <p className="mt-8 text-sm text-gray-600 text-center">
                         Looking for baby names? Try the <Link to="/baby-name-wheel" className="text-purple-600 font-semibold hover:underline">baby name wheel</Link>.
                     </p>

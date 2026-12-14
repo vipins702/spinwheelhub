@@ -9,6 +9,7 @@ interface WheelOption {
   id: string
   text: string
   meaning?: string
+  detail?: string
   color?: string
 }
 
@@ -974,6 +975,9 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
             <div className="text-3xl font-bold text-purple-600 mb-4 p-4 bg-purple-50 rounded-xl border-2 border-purple-200 animate-pulse">
               {result.text}
             </div>
+            {result.detail && (
+              <p className="text-lg font-semibold text-gray-800 mb-4">{result.detail}</p>
+            )}
             {result.meaning && (
               <div className="text-base text-gray-600 mb-4 p-3 bg-gray-50 rounded-lg border italic">
                 <span className="font-semibold">Meaning:</span> {result.meaning}

@@ -10,6 +10,7 @@ export interface WheelTemplate {
     category: 'Utility' | 'Entertainment' | 'Gaming' | 'Life' | 'Food' | 'Education' | 'Sports';
     options: string[];
     colors?: string[]; // Optional override
+    details?: string[]; // Longer text shown with the result, in the same order as options
     about?: { heading: string; paragraphs: string[] }[]; // Unique on-page content (avoids duplicate pages). Supports [text](/path) internal links.
     faqs?: { q: string; a: string }[]; // Page-specific FAQ (replaces the generic one)
 }
@@ -992,6 +993,173 @@ export const wheelTemplates: WheelTemplate[] = [
             { q: 'Is the charades generator good for kids?', a: 'Yes. Every prompt is family-friendly. For young children, remove the movie titles and keep the actions and animals.' },
             { q: 'Can I add my own charades words?', a: 'Yes. Type them into Manual Entry, or Clear All first to play with only your own prompts.' },
             { q: 'How do I avoid repeats during a game?', a: 'Turn on "Exclude after spin" so each prompt is removed after it is acted out.' }
+        ]
+    },
+    {
+        id: 'random-color',
+        title: 'Random Color',
+        h1: 'Random Color Generator Wheel',
+        seoTitle: 'Random Color Generator: Spin the Color Wheel | SpinWheelHub',
+        description: "Spin the color wheel to pick a random color, or get a random hex code you can copy. Useful for art, design, games and classroom activities.",
+        definition: 'A random color generator picks a color for you, either by name on a wheel or as a hex code.',
+        keywords: 'random color generator, color wheel spinner, random colour picker, random hex color, color picker wheel',
+        category: 'Utility',
+        options: ['Red', 'Orange', 'Yellow', 'Lime', 'Green', 'Teal', 'Sky Blue', 'Blue', 'Navy', 'Purple', 'Pink', 'Brown', 'Gray', 'Black'],
+        colors: ['#e53935', '#fb8c00', '#fdd835', '#9ccc00', '#2e7d32', '#00897b', '#29a3e8', '#1e4fd8', '#14246b', '#8e24aa', '#ec407a', '#795548', '#757575', '#212121'],
+        about: [
+            {
+                heading: 'Two ways to get a random color',
+                paragraphs: [
+                    'Spin the wheel when you want a color you can name, like Teal or Pink. It works well for games, craft projects and "find something of this color" activities with kids.',
+                    'Use the hex code box when you need an exact shade for a website, a slide or a digital drawing. Each press makes a new code from more than 16 million colors. Copy it and paste it into any design tool.'
+                ]
+            },
+            {
+                heading: 'Ideas for using it',
+                paragraphs: [
+                    "Spin three times and draw something using only those colors. It is a quick way to get past a blank page. If you need a subject too, try the [drawing idea wheel](/wheel/drawing-ideas).",
+                    'Teachers use it for color groups and early learning. Turn on "Exclude after spin" to go through every color once.'
+                ]
+            }
+        ],
+        faqs: [
+            { q: 'What is a hex color code?', a: 'It is a six character code such as #1E4FD8 that describes an exact color. Websites and design tools use it.' },
+            { q: 'Can I add my own colors?', a: 'Yes. Type a color name in Manual Entry and it is added to the wheel.' },
+            { q: 'Can I make a color palette?', a: 'Press the hex button several times and copy the shades you like.' },
+            { q: 'Is the color picker free?', a: 'Yes. It is free and needs no account.' }
+        ]
+    },
+    {
+        id: 'drawing-ideas',
+        title: 'What to Draw',
+        h1: 'What Should I Draw? Spin for a Drawing Idea',
+        seoTitle: 'What to Draw Generator: Random Drawing Ideas Wheel | SpinWheelHub',
+        description: "Stuck in front of a blank page? Spin the drawing idea wheel for a random thing to draw, from animals and food to places and fantasy creatures.",
+        definition: 'A what to draw generator gives you a random subject so you can start drawing right away.',
+        keywords: 'what to draw generator, random drawing generator, drawing idea generator, random generator for drawing, things to draw',
+        category: 'Entertainment',
+        options: ['A sleepy cat', 'Haunted house', 'Your breakfast', 'A dragon', 'Old bicycle', 'Treehouse', 'A robot chef', 'Lighthouse', 'Your hand', 'Mushroom village', 'An octopus', 'Hot air balloon', 'A cozy room', 'Cactus family', 'Space station', 'A fox', 'Favorite shoes', 'Underwater city', 'A wizard', 'Ice cream cone', 'Rainy street', 'A frog king', 'Mountain cabin', 'Flying whale', 'A coffee cup', 'Pirate ship', 'A monster friend', 'Flower bouquet', 'A castle', 'An owl at night'],
+        about: [
+            {
+                heading: 'How to use it when you are stuck',
+                paragraphs: [
+                    'Spin once and draw whatever you get. Skipping the choosing part is the point, so try not to spin again until you have made a first sketch.',
+                    'Set a timer for 10 minutes. Short sketches with a random subject are a good warm up, and you worry less about getting it perfect.'
+                ]
+            },
+            {
+                heading: 'Make the prompt harder',
+                paragraphs: [
+                    'Spin twice and put both ideas in one picture, like a frog king on a pirate ship. Or pick your colors with the [random color wheel](/wheel/random-color) before you start.',
+                    'For a party game where others guess your drawing, use the [Pictionary word wheel](/wheel/pictionary-words) instead.'
+                ]
+            }
+        ],
+        faqs: [
+            { q: 'What can I draw when I am bored?', a: 'Spin the wheel for one of 30 ideas, such as a dragon, your breakfast or a mushroom village.' },
+            { q: 'Are the ideas good for kids?', a: 'Yes. Every prompt is family friendly.' },
+            { q: 'Can I add my own drawing prompts?', a: 'Yes. Type them into Manual Entry, or Clear All and build your own list.' },
+            { q: 'How do I avoid getting the same idea twice?', a: 'Turn on "Exclude after spin" and each prompt is removed once picked.' }
+        ]
+    },
+    {
+        id: 'random-question',
+        title: 'Random Question',
+        h1: 'Random Question Generator Wheel',
+        seoTitle: 'Random Question Generator: Spin the Question Wheel | SpinWheelHub',
+        description: "Spin for a random question to start a conversation. Good for icebreakers, class warm ups, team meetings, dates and family dinners.",
+        definition: 'A random question generator picks a conversation starter so nobody has to think of one.',
+        keywords: 'random question generator, question wheel, icebreaker question generator, conversation starters, get to know you questions',
+        category: 'Entertainment',
+        options: ['Superpower', 'Dream trip', 'Last meal', 'Childhood show', 'Hidden talent', 'Best advice', 'Perfect day', 'Famous dinner', 'Guilty pleasure', 'First job', 'Pet peeve', 'Lottery win', 'Favorite smell', 'New skill', 'Comfort food', 'Time travel', 'Theme song', 'Small win', 'Zombie team', 'Best gift', 'Early or late', 'Desert island', 'Last laugh', 'Proud moment'],
+        details: ['If you could have one superpower, what would you pick?', 'Where would you go if the flights were free?', 'What would you choose for your last meal?', 'Which show did you love as a child?', 'What is a talent most people do not know you have?', 'What is the best advice you have been given?', 'What does your perfect day look like?', 'Which person, alive or not, would you invite to dinner?', 'What do you enjoy that you pretend not to?', 'What was your first job?', 'What small thing annoys you more than it should?', 'What is the first thing you would do if you won the lottery?', 'Which smell takes you straight back somewhere?', 'What skill would you learn if you had a free month?', 'What food do you eat when you need cheering up?', 'Would you visit the past or the future?', 'Which song should play when you walk into a room?', 'What is one good thing that happened this week?', 'Who is on your zombie survival team?', 'What is the best gift you have ever received?', 'Are you a morning person or a night owl?', 'Which three things would you take to a desert island?', 'What made you laugh out loud recently?', 'What is something you are proud of?'],
+        about: [
+            {
+                heading: 'Break the silence with one spin',
+                paragraphs: [
+                    'The wheel shows a short topic. The full question appears when it stops, so there is a little suspense before anyone has to answer.',
+                    'In meetings, spin once and let everyone answer in one sentence. In class, use it as a two minute warm up.'
+                ]
+            },
+            {
+                heading: 'Keep it comfortable',
+                paragraphs: [
+                    'Let people pass if they want to. The questions here are light on purpose, with nothing about money, health or anything private.',
+                    'Need to choose who answers? Put your names on the [random name picker](/wheel-of-names). For a bolder game, try [truth or dare](/wheel/truth-or-dare).'
+                ]
+            }
+        ],
+        faqs: [
+            { q: 'What are good icebreaker questions?', a: 'Ones that are quick to answer and not too personal, like "What was your first job?" or "What food do you eat when you need cheering up?"' },
+            { q: 'Can I use it for work?', a: 'Yes. All 24 questions are safe for a team meeting.' },
+            { q: 'Can I add my own questions?', a: 'Yes. Type them into Manual Entry. Short ones are easiest to read on the wheel.' },
+            { q: 'How do I avoid repeats?', a: 'Turn on "Exclude after spin".' }
+        ]
+    },
+    {
+        id: 'magic-wheel',
+        title: 'Magic Wheel',
+        h1: 'Magic Wheel: Ask a Question and Spin',
+        seoTitle: 'Magic Wheel: Ask Any Question and Spin for an Answer | SpinWheelHub',
+        description: "Ask the magic wheel a yes or no question, then spin for your answer. A free spin on the magic 8 ball with answers from Definitely to No Way.",
+        definition: 'The Magic Wheel answers yes or no questions with a random reply, in the style of a magic 8 ball.',
+        keywords: 'magic wheel, magic spin wheel, magic 8 ball wheel, ask the wheel, fortune answer wheel',
+        category: 'Entertainment',
+        options: ['Definitely', 'No way', 'Ask again', 'Go for it', 'Not today', 'Yes', 'Doubt it', 'Signs say yes', 'Maybe', 'No', 'Absolutely', 'Try later', 'Looks good', 'Better not', 'Probably', 'Sleep on it'],
+        about: [
+            {
+                heading: 'How to ask the magic wheel',
+                paragraphs: [
+                    '1. Think of a question that can be answered with yes or no. 2. Say it out loud. 3. Spin, and take the answer as it comes.',
+                    'Questions about today work well: "Should I order pizza?" or "Is this the week to start running?"'
+                ]
+            },
+            {
+                heading: 'It is a game, not a fortune teller',
+                paragraphs: [
+                    'The answer is chosen at random, so the wheel knows nothing about your future. Use it for fun and small choices, not for money, health or anything serious.',
+                    'Want a plain answer without the mystery? The [yes or no wheel](/wheel/yes-no) gets straight to it.'
+                ]
+            }
+        ],
+        faqs: [
+            { q: 'What answers are on the magic wheel?', a: '16 answers: some yes, some no and a few that tell you to wait.' },
+            { q: 'Can the magic wheel predict the future?', a: 'No. Every answer is random. It is just for fun.' },
+            { q: 'Can I write my own answers?', a: 'Yes. Clear All and type your own into Manual Entry.' },
+            { q: 'Is it free?', a: 'Yes, with no account or download.' }
+        ]
+    },
+    {
+        id: 'chore-wheel',
+        title: 'Chore Wheel',
+        h1: 'Chore Wheel: Spin to Share the Housework',
+        seoTitle: 'Chore Wheel: Spin to Assign Household Chores | SpinWheelHub',
+        description: "Stop arguing about whose turn it is. Spin the online chore wheel to hand out jobs to kids, roommates or your partner. Add your own chores.",
+        definition: 'A chore wheel is a spinner that hands out household jobs at random, so the choice feels fair.',
+        keywords: 'chore wheel, online chore wheel, chore spinner, household chore picker, chore chart wheel',
+        category: 'Life',
+        options: ['Wash dishes', 'Take out trash', 'Vacuum', 'Laundry', 'Clean bathroom', 'Set the table', 'Feed the pet', 'Wipe counters', 'Water plants', 'Tidy a room', 'Make dinner', 'Lucky: day off'],
+        about: [
+            {
+                heading: 'How to run a chore wheel at home',
+                paragraphs: [
+                    'Take turns. Each person spins and gets that job for the day or the week. Turn on "Exclude after spin" so two people never get the same chore.',
+                    'Delete the jobs you do not have and add your own. "Lucky: day off" is there because it makes kids want to spin.'
+                ]
+            },
+            {
+                heading: 'Keeping it fair',
+                paragraphs: [
+                    'Put only jobs of a similar size on one wheel, and give younger children their own list with easy tasks.',
+                    'If you would rather spin for the person, add names to the [random name picker](/wheel-of-names) and assign one chore at a time.'
+                ]
+            }
+        ],
+        faqs: [
+            { q: 'What chores can kids do?', a: 'Setting the table, feeding a pet, watering plants and tidying a room are good starting points.' },
+            { q: 'How do I stop the same chore going twice?', a: 'Turn on "Exclude after spin". Each chore leaves the wheel once someone gets it.' },
+            { q: 'Can I save my chore list?', a: 'Yes. Export it to a text file and import it next time.' },
+            { q: 'Does it work for roommates?', a: 'Yes. Spin together at the start of the week so everyone sees the result.' }
         ]
     }
 ];

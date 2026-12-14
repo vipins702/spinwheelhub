@@ -8,7 +8,7 @@ import { blogPosts } from './data/blogPosts'
 // Every indexable page. Dynamic routes (/w/:id, /giveaway/:id, /embed/:category) are left to the client.
 export const routes = [
   '/', '/about', '/contact', '/blog', '/hub', '/privacy', '/terms',
-  '/custom-wheel-of-names', '/wheel-of-names', '/baby-name-wheel', '/number-wheel', '/team-generator',
+  '/custom-wheel-of-names', '/wheel-of-names', '/baby-name-wheel', '/class-spinner', '/number-wheel', '/team-generator',
   '/secret-santa', '/secret-santa-questionnaire', '/rock-paper-scissors', '/giveaway',
   ...wheelTemplates.map(t => `/wheel/${t.id}`),
   ...blogPosts.map(p => `/blog/${p.slug}`)

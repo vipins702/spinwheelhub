@@ -34,6 +34,16 @@ const HomePage: React.FC = () => {
       features: ['Class lists', 'Remove after picked', 'Pick without spinning']
     },
     {
+      id: 'class-spinner',
+      to: '/class-spinner',
+      title: 'Class Spinner',
+      description: 'Call on students fairly with a spinning wheel',
+      icon: <Users className="h-8 w-8" />,
+      color: 'from-amber-400 to-orange-500',
+      count: 'For teachers',
+      features: ['Saves your class list', 'No repeats', 'Fullscreen for projectors']
+    },
+    {
       id: 'yes-no',
       to: '/wheel/yes-no',
       title: 'Yes or No Wheel',

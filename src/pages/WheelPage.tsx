@@ -7,6 +7,7 @@ import SpinningWheel from '../components/SpinningWheel'
 import SEOHead from '../components/SEOHead'
 import NotFoundPage from './NotFoundPage'
 import EmbedCode from '../components/EmbedCode'
+import HexColorBox from '../components/HexColorBox'
 
 interface WheelOption {
   id: string
@@ -71,17 +72,20 @@ const WheelPage: React.FC = () => {
     colors: magicalColors
   }
 
+  const defaultOptions = () => currentCategory.options.map((option, index) => ({
+    id: `${index + 1}`,
+    text: option,
+    color: template?.colors?.[index] || magicalColors[index % magicalColors.length],
+    detail: template?.details?.[index]
+  }))
+
   useEffect(() => {
     // Load initial options for the category
-    const initialOptions = currentCategory.options.map((option, index) => ({
-      id: `${index + 1}`,
-      text: option,
-      color: magicalColors[index % magicalColors.length]
-    }))
-    setOptions(initialOptions)
+    setOptions(defaultOptions())
   }, [category, currentCategory.options])
 
   // Handle manual entry input changes
+
   const handleManualEntryChange = (index: number, value: string) => {
     const newEntries = [...manualEntries]
     newEntries[index] = value
@@ -192,12 +196,7 @@ const WheelPage: React.FC = () => {
   }
 
   const resetToDefaults = () => {
-    const defaultOptions = currentCategory.options.map((option, index) => ({
-      id: `${index + 1}`,
-      text: option,
-      color: magicalColors[index % magicalColors.length]
-    }))
-    setOptions(defaultOptions)
+    setOptions(defaultOptions())
     setSpinHistory([])
     setLastResult(null)
     setManualEntries([''])
@@ -512,6 +511,8 @@ const WheelPage: React.FC = () => {
                   onOptionExcluded={handleOptionExcluded}
                 />
               </div>
+
+              {category === 'random-color' && <HexColorBox />}
 
               {/* Result now shows in interactive popup instead of here */}
             </div>
