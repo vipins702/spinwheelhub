@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, Users, Shuffle, Copy, Check, Crown, Download, Minus, Plus } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import NameListInput from '../components/NameListInput'
+import TeamWheel from '../components/TeamWheel'
 import { csvCell, downloadFile } from '../utils/names'
 import { randomInt, shuffle } from '../utils/random'
 
@@ -15,6 +16,8 @@ const teamColors = [
 
 const sampleNames = ['Alex', 'Jordan', 'Sam', 'Taylor', 'Morgan', 'Riley', 'Casey', 'Jamie', 'Avery', 'Quinn', 'Drew', 'Parker']
 
+const funNames = ['Snack Attack', 'Quiz Wizards', 'Rocket Pandas', 'Mighty Llamas', 'Thunder Ducks', 'Pixel Ninjas', 'Waffle Warriors', 'Cosmic Otters', 'Lucky Penguins', 'Turbo Turtles', 'Disco Sharks', 'Brain Storm', 'Night Owls', 'Code Foxes', 'Jumping Beans', 'Taco Titans', 'Flying Koalas', 'Dynamo Dragons', 'Wild Cards', 'Sneaky Raccoons']
+
 // Deal shuffled names round-robin so team sizes never differ by more than one
 const makeTeams = (names: string[], teamCount: number): string[][] => {
     const teams: string[][] = Array.from({ length: teamCount }, () => [])
@@ -24,6 +27,8 @@ const makeTeams = (names: string[], teamCount: number): string[][] => {
 
 const faqs = [
     { q: 'How does the random team generator work?', a: 'Enter one name per line, choose how many teams you want (or how many people per team), and click Generate Teams. The names are shuffled with the Fisher–Yates method and dealt out evenly, so every arrangement is equally likely.' },
+    { q: 'Can it make random team names too?', a: 'Yes. Tick "Give teams fun names" and each team gets a random name such as Rocket Pandas or Waffle Warriors. Shuffle again for a new set.' },
+    { q: 'Can I spin a wheel to pick the teams?', a: 'Yes. Press "Spin the wheel instead". Each spin draws one name and drops it into the next team, so everyone can watch. It works well on a projector or a shared screen.' },
     { q: 'Are the teams balanced?', a: 'Team sizes are balanced: no team will ever have more than one person more than another. Skill is not taken into account, because the split is completely random.' },
     { q: 'What is the difference between a random team generator and a random group generator?', a: 'They are the same tool. Teachers usually call them groups and coaches call them teams. Split a class into study groups or a party into game teams in exactly the same way.' },
     { q: 'Can I pick a captain or leader for each team?', a: 'Yes. Tick "Pick a random captain" and one person in each team is chosen at random and marked with a crown.' },
@@ -37,6 +42,10 @@ const TeamGeneratorPage: React.FC = () => {
     const [mode, setMode] = useState<'teams' | 'size'>('teams')
     const [count, setCount] = useState(3)
     const [pickCaptains, setPickCaptains] = useState(false)
+    const [useNames, setUseNames] = useState(false)
+    const [teamNames, setTeamNames] = useState<string[]>([])
+    // Names still waiting on the wheel; null when the wheel is not in use
+    const [remaining, setRemaining] = useState<string[] | null>(null)
     const [teams, setTeams] = useState<string[][]>([])
     const [captains, setCaptains] = useState<number[]>([])
     const [copied, setCopied] = useState(false)
@@ -56,29 +65,71 @@ const TeamGeneratorPage: React.FC = () => {
     else if (mode === 'teams' && count > names.length) error = `You have ${names.length} names, so you can make at most ${names.length} teams.`
     else if (teamCount < 2) error = `With ${names.length} names and ${count} per team, everyone would be on one team. Choose a smaller team size.`
 
+    const teamTitle = (i: number) => (useNames && teamNames[i]) || `Team ${i + 1}`
+    const drawing = remaining !== null && remaining.length > 0
+
+    // On phones the results are below the form, so bring them into view
+    const showResults = () => setTimeout(() => {
+        if (window.innerWidth < 1024) resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 50)
+
     const generate = () => {
         if (error) return
         const result = makeTeams(names, teamCount)
+        setRemaining(null)
         setTeams(result)
+        setTeamNames(shuffle(funNames))
         setCaptains(result.map(t => randomInt(t.length)))
         setCopied(false)
-        // On phones the results are below the form, so bring them into view
-        setTimeout(() => {
-            if (window.innerWidth < 1024) resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }, 50)
+        showResults()
     }
+
+    const startWheel = () => {
+        if (error) return
+        setRemaining(names)
+        setTeams(Array.from({ length: teamCount }, () => []))
+        setTeamNames(shuffle(funNames))
+        setCaptains([])
+        setCopied(false)
+        showResults()
+    }
+
+    const addPick = (name: string) => {
+        if (!remaining) return
+        const placed = teams.reduce((sum, t) => sum + t.length, 0)
+        const next = teams.map((t, i) => (i === placed % teams.length ? [...t, name] : t))
+        const index = remaining.indexOf(name)
+        const left = remaining.filter((_, i) => i !== index)
+        setTeams(next)
+        setRemaining(left)
+        if (left.length === 0) setCaptains(next.map(t => randomInt(t.length)))
+    }
+
+    // Deals everyone still waiting, continuing the same order as the wheel
+    const fillRest = () => {
+        if (!remaining) return
+        const placed = teams.reduce((sum, t) => sum + t.length, 0)
+        const next = teams.map(t => [...t])
+        shuffle(remaining).forEach((name, i) => next[(placed + i) % next.length].push(name))
+        setTeams(next)
+        setRemaining([])
+        setCaptains(next.map(t => randomInt(t.length)))
+    }
+
+    // The team that receives the next wheel pick
+    const nextTeam = teams.length ? teams.reduce((sum, t) => sum + t.length, 0) % teams.length : 0
 
     const downloadCsv = () => {
         const rows = [['Team', 'Name', 'Captain'].map(csvCell).join(',')]
         teams.forEach((team, i) => team.forEach((name, j) => {
-            rows.push([`Team ${i + 1}`, name, pickCaptains && j === captains[i] ? 'Yes' : ''].map(csvCell).join(','))
+            rows.push([teamTitle(i), name, pickCaptains && j === captains[i] ? 'Yes' : ''].map(csvCell).join(','))
         }))
         downloadFile('teams.csv', rows.join('\n'), 'text/csv')
     }
 
     const copyResults = async () => {
         const text = teams
-            .map((team, i) => `Team ${i + 1}:\n` + team.map((n, j) => (pickCaptains && j === captains[i] ? `${n} (captain)` : n)).join('\n'))
+            .map((team, i) => `${teamTitle(i)}:\n` + team.map((n, j) => (pickCaptains && j === captains[i] ? `${n} (captain)` : n)).join('\n'))
             .join('\n\n')
         try {
             await navigator.clipboard.writeText(text)
@@ -92,9 +143,9 @@ const TeamGeneratorPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Random Team Generator: Split Names into Groups | SpinWheelHub"
-                description="Free random team generator. Paste a list of names, pick the number of teams or people per team, and get fair, balanced groups instantly."
-                keywords="random team generator, random group generator, team picker, group maker, split into teams, random teams"
+                title="Random Team Generator with Spin Wheel and Team Names"
+                description="Free random team generator. Paste your names, shuffle them into fair teams or groups, spin a wheel to draw them, and give each team a fun name."
+                keywords="random team generator, team randomizer, spin wheel team generator, random team name generator, random group generator, split into teams"
                 schema={[
                     {
                         "@context": "https://schema.org",
@@ -202,6 +253,16 @@ const TeamGeneratorPage: React.FC = () => {
                             Pick a random captain for each team
                         </label>
 
+                        <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={useNames}
+                                onChange={(e) => setUseNames(e.target.checked)}
+                                className="w-4 h-4 accent-purple-600"
+                            />
+                            Give teams fun names
+                        </label>
+
                         {error && <p className="text-xs text-amber-600">{error}</p>}
 
                         <button
@@ -211,6 +272,13 @@ const TeamGeneratorPage: React.FC = () => {
                         >
                             <Shuffle className="w-4 h-4" />
                             {teams.length > 0 ? 'Shuffle Again' : 'Generate Teams'}
+                        </button>
+                        <button
+                            onClick={startWheel}
+                            disabled={!!error}
+                            className="w-full px-4 py-2.5 rounded-lg border-2 border-purple-200 text-purple-700 font-bold hover:border-purple-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                        >
+                            🎡 Spin the wheel instead
                         </button>
                     </div>
 
@@ -223,11 +291,16 @@ const TeamGeneratorPage: React.FC = () => {
                             </div>
                         ) : (
                             <>
+                                {drawing && (
+                                    <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-3 sm:p-5 mb-4">
+                                        <TeamWheel names={remaining!} team={{ title: teamTitle(nextTeam), color: teamColors[nextTeam % teamColors.length] }} onPick={addPick} onFillRest={fillRest} />
+                                    </div>
+                                )}
                                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                                     <h2 className="text-lg font-bold text-gray-900">
                                         {teams.length} teams · {teams.reduce((sum, t) => sum + t.length, 0)} people
                                     </h2>
-                                    <div className="flex gap-2">
+                                    <div className={drawing ? 'hidden' : 'flex gap-2'}>
                                         <button
                                             onClick={copyResults}
                                             className="inline-flex items-center gap-1 px-3 py-2 bg-white rounded-lg shadow-md text-sm font-medium text-gray-700 hover:text-purple-700"
@@ -253,8 +326,8 @@ const TeamGeneratorPage: React.FC = () => {
                                             className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden"
                                         >
                                             <div className="px-4 py-2 text-white font-bold flex items-center justify-between" style={{ backgroundColor: teamColors[i % teamColors.length] }}>
-                                                <span>Team {i + 1}</span>
-                                                <span className="text-xs font-medium opacity-90">{team.length} people</span>
+                                                <span>{teamTitle(i)}</span>
+                                                <span className="text-xs font-medium opacity-90">{team.length} {team.length === 1 ? 'person' : 'people'}</span>
                                             </div>
                                             <ul className="p-3 space-y-1">
                                                 {team.map((name, j) => (
@@ -267,7 +340,7 @@ const TeamGeneratorPage: React.FC = () => {
                                         </motion.div>
                                     ))}
                                 </div>
-                                <div className="mt-5 text-center"><SupportButton place="team_result" /></div>
+                                {!drawing && <div className="mt-5 text-center"><SupportButton place="team_result" /></div>}
                             </>
                         )}
                     </div>
@@ -280,6 +353,18 @@ const TeamGeneratorPage: React.FC = () => {
                         <div className="space-y-4 text-gray-700 leading-relaxed">
                             <p>1. Paste or type your names, one per line, or press Import to load a .txt or .csv file. 2. Choose whether to split by <strong>number of teams</strong> or by <strong>people per team</strong>. 3. Click Generate Teams. Not happy? Click Shuffle Again for a completely new split.</p>
                             <p>Names are shuffled using the Fisher–Yates method with your browser's secure random number generator, then dealt out one at a time like cards. That keeps every team the same size, give or take one person, and makes every possible split equally likely.</p>
+                        </div>
+                    </section>
+                    <section>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Spin wheel team generator</h2>
+                        <div className="space-y-4 text-gray-700 leading-relaxed">
+                            <p>Sometimes the split is more fun when people can watch it happen. Press "Spin the wheel instead" and each spin draws one name into the next team. Put it on the projector and let a different person spin each time.</p>
+                        </div>
+                    </section>
+                    <section>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Random team names</h2>
+                        <div className="space-y-4 text-gray-700 leading-relaxed">
+                            <p>"Team 1" and "Team 2" get old fast. Tick "Give teams fun names" to randomize team names along with the players, so you get sides like Thunder Ducks against Taco Titans. All the names are safe for school and work.</p>
                         </div>
                     </section>
                     <section>
