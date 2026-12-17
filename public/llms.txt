@@ -1,0 +1,29 @@
+# SpinWheelHub
+
+> Free online spin wheels for picking names, teams, winners and answers. No sign-up. Works on phones and computers.
+
+## Main tools
+
+- [Random name picker](https://spinwheelhub.org/wheel-of-names): paste a list of names and spin to pick one
+- [Class spinner](https://spinwheelhub.org/class-spinner): call on students fairly, saves the class list in the browser
+- [Team generator](https://spinwheelhub.org/team-generator): split a group into random teams
+- [Custom wheel](https://spinwheelhub.org/custom-wheel-of-names): build your own wheel
+- [Random number wheel](https://spinwheelhub.org/number-wheel): pick a number in any range
+- [Baby name wheel](https://spinwheelhub.org/baby-name-wheel): spin for baby name ideas
+
+## Ready-made wheels
+
+- [Yes or no](https://spinwheelhub.org/wheel/yes-no)
+- [Magic wheel](https://spinwheelhub.org/wheel/magic-wheel)
+- [Random color](https://spinwheelhub.org/wheel/random-color)
+- [What to draw](https://spinwheelhub.org/wheel/drawing-ideas)
+- [Random question](https://spinwheelhub.org/wheel/random-question)
+- [Chore wheel](https://spinwheelhub.org/wheel/chore-wheel)
+- [What for dinner](https://spinwheelhub.org/wheel/what-for-dinner)
+- [Truth or dare](https://spinwheelhub.org/wheel/truth-or-dare)
+
+## Notes
+
+- Every slice has the same chance. The result comes from the browser's random number generator.
+- Lists are saved only in the visitor's own browser.
+- Full list of pages: https://spinwheelhub.org/sitemap.xml
