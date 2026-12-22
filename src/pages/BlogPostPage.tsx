@@ -21,7 +21,18 @@ const BlogPostPage: React.FC = () => {
 
     const url = `https://spinwheelhub.org/blog/${post.slug}`
     const published = toIsoDate(post.date)
-    const otherPosts = blogPosts.filter(p => p.slug !== post.slug)
+    // Same topic first, so related reading sits next to each other
+    const otherPosts = blogPosts
+        .filter(p => p.slug !== post.slug)
+        .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
+
+    // Give every H2 an id and list them at the top of the article
+    const toc: { id: string, text: string }[] = []
+    const content = post.content.replace(/<h2>(.*?)<\/h2>/g, (_, text) => {
+        const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+        toc.push({ id, text })
+        return `<h2 id="${id}">${text}</h2>`
+    })
 
     return (
         <>
@@ -67,7 +78,7 @@ const BlogPostPage: React.FC = () => {
                     <div className="h-64 md:h-96 w-full relative">
                         <img
                             src={post.image}
-                            alt={post.title}
+                            alt={post.imageAlt || post.title}
                             className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
@@ -98,7 +109,7 @@ const BlogPostPage: React.FC = () => {
                                 <div>
                                     <div className="font-semibold text-gray-900">{post.author}</div>
                                     <div className="text-gray-500 text-sm flex items-center">
-                                        <Calendar className="w-3 h-3 mr-1" /> {post.date}
+                                        <Calendar className="w-3 h-3 mr-1" /> {post.updated ? `Updated ${post.updated}` : post.date}
                                     </div>
                                 </div>
                             </div>
@@ -114,23 +125,41 @@ const BlogPostPage: React.FC = () => {
                             </button>
                         </div>
 
-                        <div
-                            className="prose prose-lg prose-purple max-w-none text-gray-700"
-                            dangerouslySetInnerHTML={{ __html: post.content }}
-                        />
+                        {toc.length > 1 && (
+                            <nav aria-label="On this page" className="mb-8 rounded-xl bg-purple-50 border border-purple-100 p-5">
+                                <p className="font-bold text-gray-900 mb-2">On this page</p>
+                                <ul className="space-y-1">
+                                    {toc.map(h => (
+                                        <li key={h.id}><a href={`#${h.id}`} className="text-purple-700 hover:underline">{h.text}</a></li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        )}
+
+                        <div className="post-body" dangerouslySetInnerHTML={{ __html: content }} />
+
+                        {post.faqs && (
+                            <section className="mt-10">
+                                <h2 className="text-2xl font-bold text-gray-900 mb-4">Common questions</h2>
+                                {post.faqs.map(f => (
+                                    <div key={f.q} className="mb-4">
+                                        <h3 className="font-semibold text-gray-900">{f.q}</h3>
+                                        <p className="text-gray-700">{f.a}</p>
+                                    </div>
+                                ))}
+                            </section>
+                        )}
                     </div>
 
                     {/* CTA Section */}
                     <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-8 border-t border-purple-100 text-center">
-                        <h3 className="text-2xl font-bold text-gray-900 mb-3">Ready to give it a spin?</h3>
-                        <p className="text-gray-600 mb-6">Try our custom name picker wheel now!</p>
+                        <h2 className="text-2xl font-bold text-gray-900 mb-3">{post.cta?.title || 'Ready to give it a spin?'}</h2>
+                        <p className="text-gray-600 mb-6">{post.cta?.text || 'Build your own wheel in a minute.'}</p>
                         <Link
-                            to={post.relatedWheelOptions ?
-                                `/custom-wheel-of-names?title=${encodeURIComponent(post.relatedWheelTitle || 'Blog Wheel')}&options=${encodeURIComponent(post.relatedWheelOptions.join(','))}`
-                                : "/custom-wheel-of-names"}
+                            to={post.cta?.to || '/custom-wheel-of-names'}
                             className="inline-block bg-purple-600 text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-purple-700 transition-transform hover:scale-105 shadow-lg"
                         >
-                            Try {post.relatedWheelTitle || 'Custom Wheel'}
+                            {post.cta?.label || 'Open the custom wheel'}
                         </Link>
                     </div>
 

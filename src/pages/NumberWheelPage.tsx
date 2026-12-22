@@ -98,7 +98,7 @@ const NumberWheelPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Random Number Wheel: Spin a Number from 1 to 100 | SpinWheelHub"
+                title="Number Spin Wheel: Random Number from 1 to 100 | SpinWheelHub"
                 description="Free random number wheel. Spin to pick a number from 1 to 10, 1 to 100, a dice roll, or any custom range. Fair, visual and instant."
                 keywords="random number wheel, number picker wheel, random number generator, spin a number, 1 to 100 wheel, number spinner"
                 schema={{

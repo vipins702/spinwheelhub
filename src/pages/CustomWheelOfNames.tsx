@@ -351,7 +351,7 @@ const CustomWheelOfNames: React.FC = () => {
     <>
       {/* Enhanced SEO Head */}
       <Helmet>
-        <title>Custom Spin Wheel: Make Your Own Wheel Spinner | SpinWheelHub</title>
+        <title>Custom Spin the Wheel: Free Spin Wheel Maker | SpinWheelHub</title>
         <meta name="description" content="Make your own custom spin wheel in seconds. Add entries, change colors and spin. A free wheel for teams, giveaways, classrooms and decisions." />
         <meta name="keywords" content="spin wheel, wheel of names, custom wheel, random picker, decision maker, name picker, team selector, random generator, spinning wheel, choice maker, custom spinner, random name picker, decision wheel, name selector, team picker, random chooser" />
         <meta name="robots" content="index, follow" />

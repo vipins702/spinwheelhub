@@ -6,6 +6,8 @@ import { motion } from 'framer-motion'
 import { blogPosts } from '../data/blogPosts'
 
 const BlogPage: React.FC = () => {
+  const categories = Array.from(new Set(blogPosts.map(p => p.category)))
+
   return (
     <>
       <SEOHead
@@ -26,6 +28,24 @@ const BlogPage: React.FC = () => {
             </p>
           </div>
 
+          <nav aria-label="All articles" className="bg-white rounded-2xl shadow p-6 md:p-8 mb-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">All articles by topic</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {categories.map(category => (
+                <div key={category}>
+                  <h3 className="font-bold text-gray-900 mb-2">{category}</h3>
+                  <ul className="space-y-1">
+                    {blogPosts.filter(p => p.category === category).map(p => (
+                      <li key={p.slug}>
+                        <Link to={`/blog/${p.slug}`} className="text-purple-700 hover:underline">{p.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </nav>
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogPosts.map((post, index) => (
               <motion.article
@@ -39,7 +59,8 @@ const BlogPage: React.FC = () => {
                 <Link to={`/blog/${post.slug}`} className="block relative h-48 overflow-hidden group">
                   <img
                     src={post.image}
-                    alt={post.title}
+                    alt={post.imageAlt || post.title}
+                    loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-purple-600 uppercase tracking-wide flex items-center">

@@ -189,7 +189,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'yes-no',
         title: 'Yes or No',
         h1: 'Yes or No Wheel: Spin for a Random Answer',
-        seoTitle: 'Yes or No Wheel: Free Yes/No Generator | SpinWheelHub',
+        seoTitle: 'Spin the Wheel Yes or No: Free Yes/No Wheel | SpinWheelHub',
         description: 'Free yes or no wheel: spin for an instant random Yes or No answer. A fair 50/50 yes/no generator for quick decisions. No sign-up, works on any device.',
         definition: 'A Yes or No Wheel is a random yes/no generator: a two-slice spinner that lands on "Yes" or "No" with an equal 50/50 chance, like a digital coin flip.',
         keywords: 'yes or no wheel, yes no wheel, yes or no generator, yes no generator, yes or no wheel spinner, random yes or no',
@@ -508,7 +508,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'truth-or-dare',
         title: 'Truth or Dare',
         h1: 'Truth or Dare Wheel: Spin for Truth or Dare',
-        seoTitle: 'Truth or Dare Wheel: Spin Truth or Dare Online | SpinWheelHub',
+        seoTitle: 'Truth or Dare Spin the Wheel: Free Online | SpinWheelHub',
         description: 'Play truth or dare with a wheel. Spin to get Truth or Dare, then use our list of clean questions and dares. Great for sleepovers and parties.',
         definition: 'The Truth or Dare Wheel is a two-slice spinner that decides whether you answer a truth or do a dare.',
         keywords: 'truth or dare wheel, truth or dare generator, truth or dare online, truth or dare questions, spin the wheel truth or dare',
@@ -581,7 +581,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'what-for-dinner',
         title: 'What\'s for Dinner?',
         h1: 'What\'s for Dinner? Random Food Generator Wheel',
-        seoTitle: 'Random Food Generator: What\'s for Dinner Wheel | SpinWheelHub',
+        seoTitle: 'Food Wheel Spin: What\'s for Dinner? | SpinWheelHub',
         description: 'Can\'t decide what to eat? Spin the food wheel and let it pick dinner for you: pizza, sushi, tacos, curry and more. Add your own meals or favorite restaurants.',
         definition: 'The What\'s for Dinner Wheel is a random food generator. Spin it and it picks a meal or cuisine for you, so you can stop arguing and start eating.',
         keywords: 'random food generator, food wheel, what\'s for dinner generator, dinner wheel, random dinner picker, what to eat',
@@ -621,7 +621,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'fast-food',
         title: 'Fast Food Picker',
         h1: 'Fast Food Wheel: Pick Where to Eat',
-        seoTitle: 'Fast Food Wheel: Random Fast Food Picker | SpinWheelHub',
+        seoTitle: 'Fast Food Wheel Spin: Random Fast Food Picker | SpinWheelHub',
         description: 'Can\'t agree on a drive-thru? Spin the fast food wheel to pick between McDonald\'s, Taco Bell, Chick-fil-A, Wendy\'s and more. Add the places near you.',
         definition: 'The Fast Food Wheel picks a random fast food restaurant, so the car can stop arguing and start driving.',
         keywords: 'fast food wheel, fast food picker, random fast food generator, where should i eat, random restaurant picker',
@@ -759,7 +759,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'random-country',
         title: 'Random Country',
         h1: 'Random Country Generator: Spin the World Wheel',
-        seoTitle: 'Random Country Generator: Spin All 195 Countries | SpinWheelHub',
+        seoTitle: 'Country Wheel Spin: Random Country Generator (195) | SpinWheelHub',
         description: 'Spin the wheel to pick a random country from all 195 countries in the world. Great for geography games, travel ideas, trivia and classroom quizzes.',
         definition: 'A Random Country Generator is a spinning wheel containing all 195 countries (the 193 UN member states plus Vatican City and Palestine) that selects one country at random.',
         keywords: 'random country generator, random country wheel, country picker, spin a country, random country',
@@ -829,7 +829,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'nba-team',
         title: 'Random NBA Team',
         h1: 'Random NBA Team Generator: Spin All 30 Teams',
-        seoTitle: 'Random NBA Team Generator: Spin All 30 Teams | SpinWheelHub',
+        seoTitle: 'NBA Spin Wheel: Random NBA Team Generator (30) | SpinWheelHub',
         description: 'Spin the wheel to pick a random NBA team from all 30 franchises. Use it for 2K challenges, fantasy drafts, team picks and basketball trivia.',
         definition: 'A Random NBA Team Generator is a spinning wheel with all 30 NBA franchises that picks one team at random, each with an equal chance.',
         keywords: 'random nba team generator, nba team wheel, random nba team, nba team picker, nba 2k random team',
@@ -863,7 +863,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'nfl-team',
         title: 'Random NFL Team',
         h1: 'Random NFL Team Generator: Spin All 32 Teams',
-        seoTitle: 'Random NFL Team Generator: Spin All 32 Teams | SpinWheelHub',
+        seoTitle: 'NFL Spin Wheel: Random NFL Team Generator (32) | SpinWheelHub',
         description: 'Spin the wheel to pick a random NFL team from all 32 franchises. Great for Madden challenges, fantasy football drafts, team picks and football trivia.',
         definition: 'A Random NFL Team Generator is a spinning wheel with all 32 NFL franchises that picks one team at random, each with an equal chance.',
         keywords: 'random nfl team generator, nfl team wheel, random nfl team, nfl team picker, madden random team',
@@ -999,7 +999,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'random-color',
         title: 'Random Color',
         h1: 'Random Color Generator Wheel',
-        seoTitle: 'Random Color Generator: Spin the Color Wheel | SpinWheelHub',
+        seoTitle: 'Color Wheel Spin: Random Color Generator | SpinWheelHub',
         description: "Spin the color wheel to pick a random color, or get a random hex code you can copy. Useful for art, design, games and classroom activities.",
         definition: 'A random color generator picks a color for you, either by name on a wheel or as a hex code.',
         keywords: 'random color generator, color wheel spinner, random colour picker, random hex color, color picker wheel',
@@ -1160,6 +1160,212 @@ export const wheelTemplates: WheelTemplate[] = [
             { q: 'How do I stop the same chore going twice?', a: 'Turn on "Exclude after spin". Each chore leaves the wheel once someone gets it.' },
             { q: 'Can I save my chore list?', a: 'Yes. Export it to a text file and import it next time.' },
             { q: 'Does it work for roommates?', a: 'Yes. Spin together at the start of the week so everyone sees the result.' }
+        ]
+    },
+    {
+        id: 'mlb-team',
+        "title": "MLB Team",
+        "h1": "MLB Spin Wheel: Random MLB Team Generator",
+        "seoTitle": "MLB Wheel Spin: Random MLB Team Generator (30) | SpinWheelHub",
+        "description": "Spin the MLB wheel to pick a random team from all 30 clubs. Use it for fantasy drafts, video games, office pools and baseball trivia.",
+        "definition": "The MLB team wheel picks one of the 30 Major League Baseball teams at random.",
+        "keywords": "mlb wheel spin, mlb team wheel spin, random mlb team generator, baseball team picker",
+        "category": "Sports",
+        "options": [
+            "Diamondbacks",
+            "Athletics",
+            "Braves",
+            "Orioles",
+            "Red Sox",
+            "Cubs",
+            "White Sox",
+            "Reds",
+            "Guardians",
+            "Rockies",
+            "Tigers",
+            "Astros",
+            "Royals",
+            "Angels",
+            "Dodgers",
+            "Marlins",
+            "Brewers",
+            "Twins",
+            "Mets",
+            "Yankees",
+            "Phillies",
+            "Pirates",
+            "Padres",
+            "Giants",
+            "Mariners",
+            "Cardinals",
+            "Rays",
+            "Rangers",
+            "Blue Jays",
+            "Nationals"
+        ],
+        "details": [
+            "Arizona Diamondbacks",
+            "West Sacramento Athletics",
+            "Atlanta Braves",
+            "Baltimore Orioles",
+            "Boston Red Sox",
+            "Chicago Cubs",
+            "Chicago White Sox",
+            "Cincinnati Reds",
+            "Cleveland Guardians",
+            "Colorado Rockies",
+            "Detroit Tigers",
+            "Houston Astros",
+            "Kansas City Royals",
+            "Los Angeles Angels",
+            "Los Angeles Dodgers",
+            "Miami Marlins",
+            "Milwaukee Brewers",
+            "Minnesota Twins",
+            "New York Mets",
+            "New York Yankees",
+            "Philadelphia Phillies",
+            "Pittsburgh Pirates",
+            "San Diego Padres",
+            "San Francisco Giants",
+            "Seattle Mariners",
+            "St. Louis Cardinals",
+            "Tampa Bay Rays",
+            "Texas Rangers",
+            "Toronto Blue Jays",
+            "Washington Nationals"
+        ],
+        "about": [
+            {
+                "heading": "Ways to use the MLB wheel",
+                "paragraphs": [
+                    "Spin it to choose your team in a video game, to hand out teams in an office pool, or to settle which game to watch tonight.",
+                    "For a draft, turn on \"Exclude after spin\" so each club can only be picked once. Thirty people get thirty different teams."
+                ]
+            },
+            {
+                "heading": "Only want one league?",
+                "paragraphs": [
+                    "Remove the teams you do not need from the options list and spin the rest. You can also press Clear All and type just your division.",
+                    "Following other sports? Try the [NBA team wheel](/wheel/nba-team) or the [NFL team wheel](/wheel/nfl-team)."
+                ]
+            }
+        ],
+        "faqs": [
+            {
+                "q": "How many teams are on the wheel?",
+                "a": "All 30 Major League Baseball teams."
+            },
+            {
+                "q": "Can I stop a team being picked twice?",
+                "a": "Yes. Turn on \"Exclude after spin\"."
+            },
+            {
+                "q": "Is this an official MLB tool?",
+                "a": "No. It is a free fan tool and is not connected to Major League Baseball."
+            }
+        ]
+    },
+    {
+        id: 'decision-wheel',
+        "title": "Decision",
+        "h1": "Decision Wheel: Let the Spin Choose",
+        "seoTitle": "Spin Wheel Decision Maker: Free Choice Wheel | SpinWheelHub",
+        "description": "Cannot decide? Type your choices into the decision wheel and spin. A free choice wheel for plans, meals, tasks and friendly arguments.",
+        "definition": "A decision wheel picks one of your choices at random, with the same chance for each.",
+        "keywords": "spin wheel decision maker, choice wheel spin, spin wheel chooser, decision wheel",
+        "category": "Utility",
+        "options": [
+            "Do it now",
+            "Do it later",
+            "Ask a friend",
+            "Sleep on it",
+            "Go for it",
+            "Skip it",
+            "Flip again",
+            "Make a list"
+        ],
+        "about": [
+            {
+                "heading": "How to use the decision wheel",
+                "paragraphs": [
+                    "1. Press Clear All. 2. Type each real choice into Manual Entry. 3. Spin once and go with it.",
+                    "Only put choices on the wheel that you would be happy with. The wheel saves time, it does not fix a bad option."
+                ]
+            },
+            {
+                "heading": "A quick test for your real preference",
+                "paragraphs": [
+                    "Watch how you feel when the wheel stops. If you feel let down, you already wanted something else, and that is useful to know.",
+                    "Read more in our guide to [decision fatigue](/blog/decision-fatigue-cure), or use the [yes or no wheel](/wheel/yes-no) for simple questions."
+                ]
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Is the choice really random?",
+                "a": "Yes. Your browser picks the result and every slice is the same size."
+            },
+            {
+                "q": "Can one choice have a better chance?",
+                "a": "Add it twice. Two slices out of ten means a 20 percent chance."
+            },
+            {
+                "q": "Do I need an account?",
+                "a": "No. Open the page and spin."
+            }
+        ]
+    },
+    {
+        id: 'prize-wheel',
+        "title": "Prize",
+        "h1": "Prize Wheel: Spin to Win",
+        "seoTitle": "Prize Wheel Spin: Free Online Lucky Wheel | SpinWheelHub",
+        "description": "A free online prize wheel for classrooms, parties and events. Add your own prizes, put it on the big screen and let winners spin.",
+        "definition": "A prize wheel is a spinner that lands on one reward from your list.",
+        "keywords": "prize wheel, lucky wheel spin, win spin the wheel, spin to win wheel",
+        "category": "Entertainment",
+        "options": [
+            "Sticker",
+            "Candy",
+            "Pick a song",
+            "Bonus spin",
+            "Small toy",
+            "High five",
+            "Front of line",
+            "Mystery prize",
+            "Homework pass",
+            "Try again"
+        ],
+        "about": [
+            {
+                "heading": "Set up your prize wheel",
+                "paragraphs": [
+                    "Swap the sample prizes for your own with Manual Entry, then press Fullscreen so everyone can watch.",
+                    "To make a big prize rare, add the small prizes more than once. A prize with one slice out of twelve has about an 8 percent chance."
+                ]
+            },
+            {
+                "heading": "Play it fair",
+                "paragraphs": [
+                    "Show the whole wheel before anyone spins so people know what they can win. Do not charge money for spins: that can count as gambling where you live.",
+                    "Drawing a winner from a list of people? Use the [giveaway picker](/giveaway) instead."
+                ]
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Can I change the prizes?",
+                "a": "Yes. Clear All and type your own."
+            },
+            {
+                "q": "Can a prize be won only once?",
+                "a": "Turn on \"Exclude after spin\" and it leaves the wheel after it is won."
+            },
+            {
+                "q": "Is it free for events?",
+                "a": "Yes. There is nothing to pay or install."
+            }
         ]
     }
 ];
