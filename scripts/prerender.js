@@ -6,7 +6,8 @@ import { fileURLToPath, pathToFileURL } from 'url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
-const { render, routes } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+const { prepare, render, routes } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
+await prepare()
 
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8')
 

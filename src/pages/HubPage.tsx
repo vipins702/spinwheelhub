@@ -118,6 +118,14 @@ const HubPage: React.FC = () => {
                 ) : (
                     /* Categorized View (Hub & Spoke) */
                     <div className="space-y-16">
+                        <nav aria-label="Calculators" className="bg-white rounded-2xl shadow p-6 text-center">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-3">Calculators</h2>
+                            <div className="flex flex-wrap justify-center gap-4">
+                                {[['/calculators', 'All calculators'], ['/tip-calculator', 'Tip'], ['/percentage-calculator', 'Percentage'], ['/age-calculator', 'Age'], ['/fantasy-football-calculator', 'Fantasy football'], ['/bottleneck-calculator', 'PC bottleneck']].map(([to, name]) => (
+                                    <Link key={to} to={to} className="text-purple-700 font-semibold hover:underline">{name}</Link>
+                                ))}
+                            </div>
+                        </nav>
                         {categories.map(category => (
                             <div key={category} id={category.toLowerCase()}>
                                 <h2 className="text-3xl font-bold mb-8 flex items-center border-b pb-4 border-gray-200 text-gray-800">

@@ -22,6 +22,31 @@
 - [What for dinner](https://spinwheelhub.org/wheel/what-for-dinner)
 - [Truth or dare](https://spinwheelhub.org/wheel/truth-or-dare)
 
+## Calculators
+
+- [Calculator](https://spinwheelhub.org/calculator): Everyday sums with brackets, powers and a history.
+- [Percentage Calculator](https://spinwheelhub.org/percentage-calculator): Percent of a number, percent change and "of what?".
+- [Age Calculator](https://spinwheelhub.org/age-calculator): Your exact age and the countdown to your birthday.
+- [Square Footage Calculator](https://spinwheelhub.org/square-footage-calculator): Add up rooms, waste and material cost.
+- [Tip Calculator](https://spinwheelhub.org/tip-calculator): Split the bill, or spin to see who pays.
+- [Loan Calculator](https://spinwheelhub.org/loan-calculator): Monthly payment, interest and early payoff.
+- [CD Calculator](https://spinwheelhub.org/cd-calculator): What a certificate of deposit will earn.
+- [Ratio Calculator](https://spinwheelhub.org/ratio-calculator): Simplify, scale or share by a ratio.
+- [Slope Calculator](https://spinwheelhub.org/slope-calculator): Slope, angle and line equation on a live graph.
+- [Volume Calculator](https://spinwheelhub.org/volume-calculator): Boxes, cylinders, spheres, cones and more.
+- [GCF Calculator](https://spinwheelhub.org/gcf-calculator): Greatest common factor with the steps.
+- [LCM Calculator](https://spinwheelhub.org/lcm-calculator): Least common multiple with the steps.
+- [Pythagorean Theorem Calculator](https://spinwheelhub.org/pythagorean-theorem-calculator): Find any side of a right triangle.
+- [Matrix Multiplication Calculator](https://spinwheelhub.org/matrix-multiplication-calculator): Multiply matrices and see each cell explained.
+- [Final Grade Calculator](https://spinwheelhub.org/final-grade-calculator): The score you need on your final exam.
+- [Molecular Weight Calculator](https://spinwheelhub.org/molar-mass-calculator): Type a formula, get its molar mass.
+- [A/G Ratio Calculator](https://spinwheelhub.org/ag-ratio-calculator): Albumin to globulin ratio from a blood test.
+- [CrCl Calculator](https://spinwheelhub.org/crcl-calculator): Creatinine clearance by Cockcroft-Gault.
+- [Fantasy Football Calculator](https://spinwheelhub.org/fantasy-football-calculator): Compare two players in any scoring format.
+- [Bottleneck Calculator](https://spinwheelhub.org/bottleneck-calculator): Is your CPU or your GPU holding you back?
+- [Cultist Circle Calculator](https://spinwheelhub.org/cultist-circle-calculator): Tarkov sacrifice values with item search.
+- [Nether Portal Calculator](https://spinwheelhub.org/nether-portal-calculator): Minecraft portal coordinates, both ways.
+
 ## Notes
 
 - Every slice has the same chance. The result comes from the browser's random number generator.

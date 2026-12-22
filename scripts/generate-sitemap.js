@@ -28,6 +28,7 @@ const links = [
     { url: '/blog', changefreq: 'daily', priority: 0.8 },
     { url: '/custom-wheel-of-names', changefreq: 'weekly', priority: 0.9 },
     { url: '/wheel-of-names', changefreq: 'weekly', priority: 0.9 },
+    { url: '/calculators', changefreq: 'weekly', priority: 0.9 },
     { url: '/class-spinner', changefreq: 'weekly', priority: 0.9 },
     { url: '/baby-name-wheel', changefreq: 'monthly', priority: 0.6 },
     { url: '/number-wheel', changefreq: 'weekly', priority: 0.9 },
@@ -43,13 +44,17 @@ const links = [
 
 // Read slugs straight from the TS data files so new wheels and posts are never missed.
 // Matches lines like `id: 'yes-no',` or `slug: "my-post",` at the start of an object field.
-const readSlugs = (relPath, field) => {
+const readSlugs = (relPath, field, prefix = '') => {
     const source = readFileSync(resolve(__dirname, relPath), 'utf8');
-    const pattern = new RegExp(`^\\s*${field}:\\s*['"]([a-z0-9-]+)['"]`, 'gm');
+    const pattern = new RegExp(`^\\s*(?:\\{\\s*)?${field}:\\s*['"]${prefix}([a-z0-9-]+)['"]`, 'gm');
     const slugs = [...source.matchAll(pattern)].map(m => m[1]);
     if (slugs.length === 0) throw new Error(`No ${field} values found in ${relPath}`);
     return slugs;
 };
+
+readSlugs('../src/data/tools.ts', 'path', '/').forEach(slug => {
+    links.push({ url: `/${slug}`, changefreq: 'monthly', priority: 0.8 });
+});
 
 const wheelCategories = readSlugs('../src/data/wheelTemplates.ts', 'id');
 

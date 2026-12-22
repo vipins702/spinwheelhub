@@ -6,6 +6,8 @@ import { HelmetProvider } from 'react-helmet-async'
 import { Toaster } from 'react-hot-toast'
 import { Analytics } from '@vercel/analytics/react'
 import App from './App.tsx'
+import { tools } from './data/tools'
+import { loadCalculators } from './pages/calculators/load'
 import VisitTracker from './components/VisitTracker'
 import InstallPrompt from './components/InstallPrompt'
 import './index.css'
@@ -20,7 +22,7 @@ if (!isEmbed && 'serviceWorker' in navigator) {
   })
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const start = () => ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
@@ -42,3 +44,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </HelmetProvider>
   </React.StrictMode>,
 )
+
+// On a calculator page, wait for its code so the prerendered page stays visible until it can be used
+const path = window.location.pathname.replace(/\/+$/, '')
+if (path === '/calculators' || tools.some(t => t.path === path)) loadCalculators().then(start, start)
+else start()

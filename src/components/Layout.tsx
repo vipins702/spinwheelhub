@@ -2,7 +2,9 @@
 import React from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import SupportButton from './SupportButton'
-import { Home, Shuffle, Info, Mail, Grid, BookOpen } from 'lucide-react'
+import { Home, Shuffle, Info, Mail, Grid, BookOpen, Calculator } from 'lucide-react'
+import CalculatorMenu from './CalculatorMenu'
+import { tools } from '../data/tools'
 import { useEffect, useLayoutEffect, useState } from 'react'
 
 interface LayoutProps {
@@ -33,6 +35,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
     { name: 'All Wheels', href: '/hub', icon: Grid },
+    { name: 'Calculators', href: '/calculators', icon: Calculator },
     { name: 'Blog', href: '/blog', icon: BookOpen },
     { name: 'About', href: '/about', icon: Info },
     { name: 'Contact', href: '/contact', icon: Mail },
@@ -60,16 +63,17 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <nav className="hidden lg:flex items-center space-x-2">
               {navigation.map((item) => {
                 const Icon = item.icon
+                if (item.href === '/calculators') return <CalculatorMenu key={item.name} path={location.pathname} />
                 return (
                   <Link
                     key={item.name}
                     to={item.href}
-                    className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${location.pathname === item.href
+                    className={`flex items-center space-x-2 px-3 xl:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${location.pathname === item.href
                       ? 'bg-white/10 text-neon-blue shadow-md border border-white/5'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
                       }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="hidden xl:block h-4 w-4" />
                     <span>{item.name}</span>
                   </Link>
                 )
@@ -104,7 +108,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 to={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 aria-current={location.pathname === item.href ? 'page' : undefined}
-                className="uppercase font-black leading-none text-6xl sm:text-8xl hover:text-[#d4a017] aria-[current=page]:text-[#d4a017]"
+                className="uppercase font-black leading-none text-5xl sm:text-8xl hover:text-[#d4a017] aria-[current=page]:text-[#d4a017]"
                 style={{ fontFamily: 'Archivo, system-ui, sans-serif', fontStretch: '62%' }}
               >
                 {item.name}
@@ -123,7 +127,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Footer */}
       <footer className="bg-obsidian-950 border-t border-white/5 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center space-x-3 mb-4">
                 <div className="p-2 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full">
@@ -150,6 +154,15 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <li><Link to="/contact" className="text-gray-400 hover:text-neon-purple transition-colors">Contact</Link></li>
                 <li><Link to="/privacy" className="text-gray-400 hover:text-neon-purple transition-colors">Privacy Policy</Link></li>
                 <li><Link to="/terms" className="text-gray-400 hover:text-neon-purple transition-colors">Terms of Service</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-semibold mb-4 text-white">Calculators</h3>
+              <ul className="space-y-2">
+                {tools.map(t => (
+                  <li key={t.path}><Link to={t.path} className="text-gray-400 hover:text-neon-blue transition-colors">{t.name.replace(' Calculator', '')}</Link></li>
+                ))}
               </ul>
             </div>
 
