@@ -4,6 +4,9 @@ import { ArrowLeft, Plus, X, Shuffle, Save, Download, Upload, Settings, Sparkles
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import SpinningWheel from '../components/SpinningWheel'
+import { useElementWidth } from '../utils/useElementWidth'
+import PageGuide from '../components/PageGuide'
+import { babyNamesDatabase, religions } from '../data/babyNames'
 
 interface BabyName {
   name: string
@@ -19,10 +22,34 @@ interface WheelOption {
   weight?: number
 }
 
+const guideSections = [
+  {
+    heading: 'Hindu, Muslim, Christian, Sikh, Jewish and Buddhist baby names',
+    paragraphs: [
+      'Choose a religion and then boys or girls at the top of the page. The wheel fills with names from that list, and the meaning appears when it stops.',
+      'Hindu baby names here include Aarav, Arjun, Saanvi and Diya. Muslim names include Ayaan, Yusuf, Maryam and Noor. You will also find Christian and biblical names, Sikh names such as Gurpreet and Simran, Hebrew names used by Jewish families, and Buddhist names.'
+    ]
+  },
+  {
+    heading: 'How to use it to choose a name',
+    paragraphs: [
+      'Spin a few times and write down any name you both like. Then clear the wheel, type in your shortlist with Manual Entry and spin only those.',
+      'Spellings and meanings differ between families and languages, so check a name with relatives or a trusted source before you decide. To mix lists of your own, use the [custom wheel](/custom-wheel-of-names).'
+    ]
+  }
+]
+
+const guideFaqs = [
+  { q: 'Can I get only Hindu or only Muslim names?', a: 'Yes. Pick the religion in the menu at the top and the wheel loads names from that list only.' },
+  { q: 'Can I import my own list of names?', a: 'Yes. Use Import with a .txt file that has one name per line, or type names with Manual Entry.' },
+  { q: 'Is the baby name wheel free?', a: 'Yes. There is no sign-up.' }
+]
+
 const BabyNameGeneratorWheel: React.FC = () => {
   const [options, setOptions] = useState<WheelOption[]>([])
   const [manualEntries, setManualEntries] = useState<string[]>([''])
   const [wheelSize, setWheelSize] = useState(550)
+  const [wheelColumnRef, wheelColumnWidth] = useElementWidth<HTMLDivElement>(550)
   const [lastResult, setLastResult] = useState<WheelOption | null>(null)
   const [spinHistory, setSpinHistory] = useState<WheelOption[]>([])
   const [excludeAfterSpin, setExcludeAfterSpin] = useState(false)
@@ -37,213 +64,20 @@ const BabyNameGeneratorWheel: React.FC = () => {
     '#FF2D92', '#5AC8FA', '#FFCC02', '#30D158', '#BF5AF2', '#FF6482'
   ]
 
-  // Comprehensive baby names database with meanings
-  const babyNamesDatabase = {
-    Christian: {
-      Boys: [
-        { name: 'Noah', meaning: 'Rest, comfort', style: 'Biblical' },
-        { name: 'Liam', meaning: 'Strong-willed warrior', style: 'Modern' },
-        { name: 'Elijah', meaning: 'My God is Yahweh', style: 'Biblical' },
-        { name: 'Oliver', meaning: 'Olive tree (peace)', style: 'Classic' },
-        { name: 'James', meaning: 'Supplanter', style: 'Timeless' },
-        { name: 'Levi', meaning: 'Joined, attached', style: 'Biblical' },
-        { name: 'Asher', meaning: 'Happy, blessed', style: 'Biblical' },
-        { name: 'Caleb', meaning: 'Wholehearted, faithful', style: 'Biblical' },
-        { name: 'Lucas', meaning: 'Light-giving', style: 'Biblical' },
-        { name: 'Mason', meaning: 'Worker in stone', style: 'Modern' },
-        { name: 'Ezra', meaning: 'Help', style: 'Biblical' },
-        { name: 'Nathan', meaning: 'Gift from God', style: 'Biblical' },
-        { name: 'Josiah', meaning: 'God supports, heals', style: 'Biblical' },
-        { name: 'Ethan', meaning: 'Strong, firm', style: 'Classic' },
-        { name: 'Samuel', meaning: 'Heard by God', style: 'Biblical' },
-        { name: 'Benjamin', meaning: 'Son of the right hand', style: 'Biblical' },
-        { name: 'Gabriel', meaning: 'God is my strength', style: 'Angelic/Biblical' },
-        { name: 'Micah', meaning: 'Who is like God', style: 'Biblical' },
-        { name: 'Isaac', meaning: 'Laughter', style: 'Biblical' },
-        { name: 'Theodore', meaning: 'Gift of God', style: 'Classic comeback' },
-        { name: 'Matthew', meaning: 'Gift of God', style: 'Traditional' },
-        { name: 'Jordan', meaning: 'To flow down (river name)', style: 'Biblical' },
-        { name: 'Sebastian', meaning: 'Venerable, revered', style: 'Modern-classic' }
-      ],
-      Girls: [
-        { name: 'Olivia', meaning: 'Olive tree (peace)', style: 'Biblical roots' },
-        { name: 'Emma', meaning: 'Whole, universal', style: 'Classic' },
-        { name: 'Charlotte', meaning: 'Free woman', style: 'Timeless' },
-        { name: 'Amelia', meaning: 'Industrious', style: 'Modern' },
-        { name: 'Ava', meaning: 'Life, bird', style: 'Biblical tone' },
-        { name: 'Grace', meaning: 'Favor, blessing', style: 'Christian virtue' },
-        { name: 'Faith', meaning: 'Trust, belief', style: 'Christian virtue' },
-        { name: 'Hope', meaning: 'Expectation, optimism', style: 'Virtue' },
-        { name: 'Elizabeth', meaning: 'God\'s promise', style: 'Biblical' },
-        { name: 'Abigail', meaning: 'Father\'s joy', style: 'Biblical' },
-        { name: 'Hannah', meaning: 'Grace', style: 'Biblical' },
-        { name: 'Leah', meaning: 'Weary but gentle', style: 'Biblical' },
-        { name: 'Naomi', meaning: 'Pleasantness', style: 'Biblical' },
-        { name: 'Ruth', meaning: 'Compassionate friend', style: 'Biblical' },
-        { name: 'Esther', meaning: 'Star', style: 'Biblical' },
-        { name: 'Mary', meaning: 'Beloved, mother of Jesus', style: 'Classic' },
-        { name: 'Anna', meaning: 'Grace', style: 'Timeless' },
-        { name: 'Lydia', meaning: 'From Lydia (place in Greece)', style: 'Biblical' },
-        { name: 'Sarah', meaning: 'Princess', style: 'Biblical' },
-        { name: 'Rebecca', meaning: 'To bind', style: 'Biblical' },
-        { name: 'Chloe', meaning: 'Blooming', style: 'New Testament' },
-        { name: 'Eden', meaning: 'Delight, paradise', style: 'Biblical' },
-        { name: 'Eliana', meaning: 'My God has answered', style: 'Modern biblical' },
-        { name: 'Isla', meaning: 'Island', style: 'Trendy modern' },
-        { name: 'Aria', meaning: 'Air, melody', style: 'Modern-feminine' }
-      ]
-    },
-    Hindu: {
-      Boys: [
-        { name: 'Aarav', meaning: 'Peaceful, calm', style: 'Modern Sanskrit' },
-        { name: 'Advik', meaning: 'Unique', style: 'Modern' },
-        { name: 'Arjun', meaning: 'Bright, shining, warrior prince', style: 'Epic (Mahabharata)' },
-        { name: 'Vihaan', meaning: 'Dawn, beginning', style: 'Modern' },
-        { name: 'Krish', meaning: 'Lord Krishna', style: 'Divine' },
-        { name: 'Shaurya', meaning: 'Bravery', style: 'Heroic' },
-        { name: 'Arnav', meaning: 'Ocean', style: 'Modern' },
-        { name: 'Rudra', meaning: 'Fierce (Lord Shiva)', style: 'Divine' },
-        { name: 'Aryan', meaning: 'Noble', style: 'Timeless' },
-        { name: 'Ishaan', meaning: 'Sun, Lord Shiva', style: 'Spiritual' },
-        { name: 'Yuvan', meaning: 'Youthful', style: 'Modern' },
-        { name: 'Dhruv', meaning: 'Pole star', style: 'Mythological' },
-        { name: 'Om', meaning: 'Sacred sound', style: 'Spiritual' },
-        { name: 'Rishaan', meaning: 'Good human being', style: 'Trendy' },
-        { name: 'Vivaan', meaning: 'Full of life', style: 'Popular modern' },
-        { name: 'Kian', meaning: 'Grace of God', style: 'Global Hindu' },
-        { name: 'Tanish', meaning: 'Ambition', style: 'Stylish' },
-        { name: 'Aarush', meaning: 'First ray of sun', style: 'Modern' },
-        { name: 'Samar', meaning: 'War, battle', style: 'Heroic' },
-        { name: 'Vedant', meaning: 'Knower of Vedas', style: 'Spiritual' }
-      ],
-      Girls: [
-        { name: 'Aanya', meaning: 'Grace', style: 'Modern' },
-        { name: 'Saanvi', meaning: 'Goddess Lakshmi', style: 'Divine' },
-        { name: 'Aaradhya', meaning: 'Worship, devotion', style: 'Modern' },
-        { name: 'Anaya', meaning: 'Caring, protection', style: 'Trendy' },
-        { name: 'Avni', meaning: 'Earth', style: 'Nature-inspired' },
-        { name: 'Diya', meaning: 'Light, lamp', style: 'Traditional' },
-        { name: 'Myra', meaning: 'Beloved', style: 'Modern' },
-        { name: 'Aashvi', meaning: 'Blessed, victorious', style: 'Modern' },
-        { name: 'Ishita', meaning: 'Desire, greatness', style: 'Stylish' },
-        { name: 'Meera', meaning: 'Devotee of Krishna', style: 'Bhakti-inspired' },
-        { name: 'Riya', meaning: 'Singer, graceful', style: 'Popular' },
-        { name: 'Navya', meaning: 'Young, modern', style: 'Modern' },
-        { name: 'Kiara', meaning: 'Bright, clear', style: 'Global' },
-        { name: 'Aditi', meaning: 'Mother of gods', style: 'Vedic' },
-        { name: 'Shreya', meaning: 'Auspicious, beautiful', style: 'Classic' },
-        { name: 'Vanya', meaning: 'Gracious gift of God', style: 'Modern' },
-        { name: 'Nitya', meaning: 'Eternal', style: 'Spiritual' },
-        { name: 'Charvi', meaning: 'Beautiful', style: 'Trendy' },
-        { name: 'Trisha', meaning: 'Wish, desire', style: 'Modern' },
-        { name: 'Gauri', meaning: 'Fair, Goddess Parvati', style: 'Traditional' }
-      ]
-    },
-    Muslim: {
-      Boys: [
-        { name: 'Ayaan', meaning: 'Gift of God', style: 'Modern' },
-        { name: 'Zain', meaning: 'Beauty, grace', style: 'Trendy' },
-        { name: 'Rayyan', meaning: 'Heaven\'s gate', style: 'Quranic' },
-        { name: 'Aariz', meaning: 'Respectable man', style: 'Modern' },
-        { name: 'Hamza', meaning: 'Lion, strong', style: 'Classic' },
-        { name: 'Idris', meaning: 'Prophet\'s name', style: 'Quranic' },
-        { name: 'Mikael', meaning: 'Angel of mercy', style: 'Islamic' },
-        { name: 'Imran', meaning: 'Prosperity', style: 'Quranic' },
-        { name: 'Yusuf', meaning: 'Prophet Joseph', style: 'Quranic' },
-        { name: 'Azlan', meaning: 'Lion', style: 'Trendy' },
-        { name: 'Zayan', meaning: 'Bright, beautiful', style: 'Modern' },
-        { name: 'Rayan', meaning: 'Luxuriant', style: 'Popular' },
-        { name: 'Saad', meaning: 'Happiness', style: 'Traditional' },
-        { name: 'Ilyas', meaning: 'Prophet Elijah', style: 'Quranic' },
-        { name: 'Faris', meaning: 'Knight', style: 'Heroic' },
-        { name: 'Aamir', meaning: 'Prosperous', style: 'Classic' },
-        { name: 'Bilal', meaning: 'Prophet\'s companion', style: 'Historical' },
-        { name: 'Khalid', meaning: 'Eternal', style: 'Timeless' },
-        { name: 'Omar', meaning: 'Life, longevity', style: 'Classic' },
-        { name: 'Zahir', meaning: 'Bright, evident', style: 'Modern' }
-      ],
-      Girls: [
-        { name: 'Aisha', meaning: 'Living, life', style: 'Prophet\'s wife' },
-        { name: 'Zara', meaning: 'Princess, flower', style: 'Trendy' },
-        { name: 'Inaya', meaning: 'Care, concern', style: 'Modern' },
-        { name: 'Maryam', meaning: 'Mother of Jesus', style: 'Quranic' },
-        { name: 'Fatima', meaning: 'Captivating', style: 'Prophet\'s daughter' },
-        { name: 'Hania', meaning: 'Happy', style: 'Modern' },
-        { name: 'Amara', meaning: 'Eternal', style: 'Global' },
-        { name: 'Noor', meaning: 'Light', style: 'Classic' },
-        { name: 'Ayra', meaning: 'Respectable', style: 'New-age' },
-        { name: 'Saira', meaning: 'Traveller', style: 'Modern' },
-        { name: 'Leila', meaning: 'Night beauty', style: 'Poetic' },
-        { name: 'Zaina', meaning: 'Beauty', style: 'Trendy' },
-        { name: 'Yasmin', meaning: 'Jasmine flower', style: 'Classic' },
-        { name: 'Samira', meaning: 'Companion', style: 'Elegant' },
-        { name: 'Imaan', meaning: 'Faith', style: 'Spiritual' },
-        { name: 'Anisa', meaning: 'Friendly', style: 'Modern' },
-        { name: 'Naima', meaning: 'Tranquil', style: 'Beautiful' },
-        { name: 'Safa', meaning: 'Purity', style: 'Quranic' },
-        { name: 'Rida', meaning: 'Contentment', style: 'Peaceful' },
-        { name: 'Sanaa', meaning: 'Brilliance', style: 'Modern' }
-      ]
-    },
-    Sikh: {
-      Boys: [
-        { name: 'Arjan', meaning: 'Noble, holy', style: 'Religious' },
-        { name: 'Gurpreet', meaning: 'Love of the Guru', style: 'Spiritual' },
-        { name: 'Harsimran', meaning: 'Remembrance of God', style: 'Divine' },
-        { name: 'Manveer', meaning: 'Brave-hearted', style: 'Modern' },
-        { name: 'Tejinder', meaning: 'Powerful', style: 'Traditional' },
-        { name: 'Amrit', meaning: 'Nectar (divine)', style: 'Religious' },
-        { name: 'Gagandeep', meaning: 'Light of the sky', style: 'Spiritual' },
-        { name: 'Harjot', meaning: 'Light of God', style: 'Devotional' },
-        { name: 'Jaskaran', meaning: 'Good deeds', style: 'Modern' },
-        { name: 'Prabhnoor', meaning: 'God\'s light', style: 'Trendy' }
-      ],
-      Girls: [
-        { name: 'Simran', meaning: 'Meditation, remembrance', style: 'Devotional' },
-        { name: 'Harleen', meaning: 'Absorbed in God', style: 'Modern' },
-        { name: 'Jasleen', meaning: 'Absorbed in singing praises', style: 'Divine' },
-        { name: 'Gurleen', meaning: 'One who is absorbed in Guru', style: 'Religious' },
-        { name: 'Kiran', meaning: 'Ray of light', style: 'Timeless' },
-        { name: 'Navleen', meaning: 'New, absorbed in God', style: 'Modern' },
-        { name: 'Prabhjot', meaning: 'Light of God', style: 'Traditional' },
-        { name: 'Sukhmeet', meaning: 'Friend of peace', style: 'Modern' },
-        { name: 'Amanpreet', meaning: 'Lover of peace', style: 'Classic' },
-        { name: 'Baani', meaning: 'Sacred word', style: 'Divine' }
-      ]
-    },
-    Buddhist: {
-      Boys: [
-        { name: 'Bodhi', meaning: 'Enlightenment', style: 'Popular Global' },
-        { name: 'Siddharth', meaning: 'One who has attained', style: 'Buddha\'s name' },
-        { name: 'Rahul', meaning: 'Efficient, Buddha\'s son', style: 'Traditional' },
-        { name: 'Ananda', meaning: 'Bliss', style: 'Spiritual' },
-        { name: 'Tenzin', meaning: 'Holder of teaching', style: 'Tibetan origin' },
-        { name: 'Karma', meaning: 'Action, destiny', style: 'Spiritual' },
-        { name: 'Nanda', meaning: 'Joy', style: 'Ancient' },
-        { name: 'Rishi', meaning: 'Sage', style: 'Classic' },
-        { name: 'Arya', meaning: 'Noble', style: 'Global' },
-        { name: 'Deva', meaning: 'Divine', style: 'Sanskrit' }
-      ],
-      Girls: [
-        { name: 'Tara', meaning: 'Star, goddess of compassion', style: 'Buddhist deity' },
-        { name: 'Maya', meaning: 'Illusion, Buddha\'s mother', style: 'Global' },
-        { name: 'Anika', meaning: 'Grace', style: 'Modern' },
-        { name: 'Daya', meaning: 'Compassion', style: 'Virtue' },
-        { name: 'Pema', meaning: 'Lotus', style: 'Tibetan' },
-        { name: 'Metta', meaning: 'Loving kindness', style: 'Pali' },
-        { name: 'Amita', meaning: 'Infinite', style: 'Peaceful' },
-        { name: 'Karuna', meaning: 'Compassion', style: 'Spiritual' },
-        { name: 'Sonam', meaning: 'Merit, good fortune', style: 'Tibetan' },
-        { name: 'Nima', meaning: 'Sun, radiant', style: 'Modern' }
-      ]
-    }
-  }
+  // Allow links such as /baby-name-wheel?religion=Hindu&gender=Girls
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const religion = params.get('religion')
+    const gender = params.get('gender')
+    if (religion && (religions as string[]).includes(religion)) setSelectedReligion(religion)
+    if (gender === 'Boys' || gender === 'Girls') setSelectedGender(gender)
+  }, [])
 
   useEffect(() => {
     // Load names based on selected religion and gender
     const loadNamesForSelection = () => {
       const selectedNames = babyNamesDatabase[selectedReligion as keyof typeof babyNamesDatabase]?.[selectedGender as keyof typeof babyNamesDatabase.Christian] || []
-      const initialOptions = selectedNames.slice(0, 12).map((nameData, index) => ({
+      const initialOptions = selectedNames.map((nameData, index) => ({
         id: `${index + 1}`,
         text: nameData.name,
         meaning: nameData.meaning,
@@ -369,7 +203,7 @@ const BabyNameGeneratorWheel: React.FC = () => {
 
   const resetToDefaults = () => {
     const selectedNames = babyNamesDatabase[selectedReligion as keyof typeof babyNamesDatabase]?.[selectedGender as keyof typeof babyNamesDatabase.Christian] || []
-    const defaultOptions = selectedNames.slice(0, 12).map((nameData, index) => ({
+    const defaultOptions = selectedNames.map((nameData, index) => ({
       id: `${index + 1}`,
       text: nameData.name,
       meaning: nameData.meaning,
@@ -403,7 +237,7 @@ const BabyNameGeneratorWheel: React.FC = () => {
     <>
       {/* Enhanced SEO Head */}
       <Helmet>
-        <title>Baby Name Wheel: Spin for Boy and Girl Names | SpinWheelHub</title>
+        <title>Baby Name Wheel: Hindu, Muslim, Christian Names | SpinWheelHub</title>
         <meta name="description" content="Spin wheel to pick random baby names! Features popular names including Emma, Liam, Olivia, Noah and more. Free name generator and decision maker spin wheel." />
         <meta name="keywords" content="baby name wheel, baby name generator, random baby name, baby name spinner" />
         <meta name="robots" content="index, follow" />
@@ -470,6 +304,7 @@ const BabyNameGeneratorWheel: React.FC = () => {
                   <option value="Muslim">☪️ Muslim</option>
                   <option value="Sikh">🛕 Sikh</option>
                   <option value="Buddhist">☸️ Buddhist</option>
+                  <option value="Jewish">✡️ Jewish</option>
                 </select>
               </div>
 
@@ -531,9 +366,9 @@ const BabyNameGeneratorWheel: React.FC = () => {
           </div>
 
           {/* Optimized Main Grid for 100% zoom */}
-          <div className="grid xl:grid-cols-5 lg:grid-cols-3 md:grid-cols-1 gap-1 md:gap-2 max-w-[1500px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_260px] gap-1 md:gap-2 max-w-[1500px] mx-auto">
             {/* Left Panel - Manual Entry & Options Management */}
-            <div className="xl:col-span-1 lg:col-span-1 space-y-1 md:space-y-2 min-w-[260px]">
+            <div className="order-2 lg:order-1 space-y-1 md:space-y-2 min-w-0">
               {/* Manual Entry Section */}
               <div className="bg-white rounded-xl p-2 md:p-3 shadow-lg border border-gray-100">
                 <div className="flex items-center justify-between mb-2">
@@ -682,11 +517,11 @@ const BabyNameGeneratorWheel: React.FC = () => {
             </div>
 
             {/* Center Panel - Spinning Wheel */}
-            <div className="xl:col-span-3 lg:col-span-1 flex flex-col items-center justify-start space-y-1 md:space-y-2 min-h-[300px] md:min-h-[350px]">
+            <div ref={wheelColumnRef} className="order-1 lg:order-2 min-w-0 flex flex-col items-center justify-start space-y-1 md:space-y-2 min-h-[300px] md:min-h-[350px]">
               <div className="bg-white rounded-xl p-1 md:p-2 shadow-xl border border-gray-100">
                 <SpinningWheel
                   options={options}
-                  size={Math.min(wheelSize, typeof window !== 'undefined' ? window.innerWidth - 100 : wheelSize)}
+                  size={Math.max(260, Math.min(wheelSize, wheelColumnWidth - 24))}
                   excludeAfterSpin={excludeAfterSpin}
                   onSpinComplete={handleSpinComplete}
                   onOptionExcluded={handleOptionExcluded}
@@ -697,7 +532,7 @@ const BabyNameGeneratorWheel: React.FC = () => {
             </div>
 
             {/* Right Panel - History & Stats */}
-            <div className="xl:col-span-1 lg:col-span-1 space-y-1 md:space-y-2 min-w-[260px]">
+            <div className="order-3 lg:col-span-2 xl:col-span-1 space-y-1 md:space-y-2 min-w-0">
               {/* Spin History */}
               {spinHistory.length > 0 && (
                 <div className="bg-white rounded-xl p-3 md:p-4 shadow-lg border border-gray-100">
@@ -785,6 +620,7 @@ const BabyNameGeneratorWheel: React.FC = () => {
             }
           `
         }} />
+        <PageGuide sections={guideSections} faqs={guideFaqs} />
       </div>
     </>
   )

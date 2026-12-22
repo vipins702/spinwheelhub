@@ -5,7 +5,9 @@ import toast from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import SpinningWheel from '../components/SpinningWheel'
+import { useElementWidth } from '../utils/useElementWidth'
 import PageGuide from '../components/PageGuide'
+import { babyNamesDatabase, religions, Religion, NameGender } from '../data/babyNames'
 import { trackEvent } from '../utils/track'
 
 const guideSections = [
@@ -14,6 +16,13 @@ const guideSections = [
     paragraphs: [
       'Type an option into the box on the left and press Enter. Repeat for every choice you want on the wheel, then click the wheel or the Spin button. If you would rather start with a ready-made list, open the Template menu at the top and pick General Decision, Food Choices, Activities, Team Selection, Numbers or Colors. You can change any of the options afterward.',
       'Already have your list in a file? Import Options loads a .txt file with one entry per line and replaces the options on the wheel. Export Options saves the current list as a .txt file you can load again next time. Entries you type by hand can be up to 25 characters, so short names and phrases fit best.'
+    ]
+  },
+  {
+    heading: 'Fill the wheel with names by religion',
+    paragraphs: [
+      'Open the Names by religion menu above the wheel and choose Hindu, Muslim, Christian, Sikh, Jewish or Buddhist, then boys or girls. The wheel fills with that list straight away, and the meaning shows with the result.',
+      'Remove any name you do not like from the options list, add family names of your own, or import a .txt file instead. For meanings and baby name ideas, open the [baby name wheel](/baby-name-wheel).'
     ]
   },
   {
@@ -32,7 +41,7 @@ const guideSections = [
   {
     heading: 'What people use it for',
     paragraphs: [
-      'Teachers use a name wheel to pick who answers next, and groups use one to settle who goes first in a game or who pays for dinner. Every slice is the same size, so every option has the same chance on every spin. If your list is people, the [random team generator](/team-generator) can split them into groups, and the [giveaway picker](/giveaway) saves a record of the draw. For numbers there is the [number wheel](/number-wheel), and if you are choosing a baby name you can try the [baby name wheel](/wheel-of-names). You can also read how teachers use name pickers in our [classroom ideas post](/blog/creative-classroom-name-pickers).'
+      'Teachers use a name wheel to pick who answers next, and groups use one to settle who goes first in a game or who pays for dinner. Every slice is the same size, so every option has the same chance on every spin. If your list is people, the [random team generator](/team-generator) can split them into groups, and the [giveaway picker](/giveaway) saves a record of the draw. For numbers there is the [number wheel](/number-wheel), and if you are choosing a baby name you can try the [baby name wheel](/baby-name-wheel). You can also read how teachers use name pickers in our [classroom ideas post](/blog/creative-classroom-name-pickers).'
     ]
   }
 ]
@@ -72,6 +81,7 @@ const CustomWheelOfNames: React.FC = () => {
   const [options, setOptions] = useState<WheelOption[]>([])
   const [manualEntries, setManualEntries] = useState<string[]>([''])
   const [wheelSize, setWheelSize] = useState(550)
+  const [wheelColumnRef, wheelColumnWidth] = useElementWidth<HTMLDivElement>(550)
   const [lastResult, setLastResult] = useState<WheelOption | null>(null)
   const [spinHistory, setSpinHistory] = useState<WheelOption[]>([])
   const [excludeAfterSpin, setExcludeAfterSpin] = useState(false)
@@ -79,6 +89,8 @@ const CustomWheelOfNames: React.FC = () => {
   const [wheelTitle, setWheelTitle] = useState('Custom Spin Wheel')
   const [showTitleEditor, setShowTitleEditor] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [religion, setReligion] = useState<Religion | ''>('')
+  const [gender, setGender] = useState<NameGender>('Boys')
 
   // Enhanced magical colors
   const magicalColors = [
@@ -251,6 +263,24 @@ const CustomWheelOfNames: React.FC = () => {
       setManualEntries([''])
       setWheelTitle(`${templateName} Wheel`)
     }
+  }
+
+  // Replace the wheel with a ready-made name list
+  const loadNames = (nextReligion: Religion | '', nextGender: NameGender) => {
+    setReligion(nextReligion)
+    setGender(nextGender)
+    if (!nextReligion) return
+    const palette = wheelThemes[activeTheme]
+    setOptions(babyNamesDatabase[nextReligion][nextGender].map((entry, index) => ({
+      id: `${index + 1}`,
+      text: entry.name,
+      meaning: entry.meaning,
+      color: palette[index % palette.length]
+    })))
+    setSpinHistory([])
+    setLastResult(null)
+    setManualEntries([''])
+    setWheelTitle(`${nextReligion} ${nextGender === 'Boys' ? 'Boy' : 'Girl'} Names`)
   }
 
   // Import options from file
@@ -450,6 +480,29 @@ const CustomWheelOfNames: React.FC = () => {
             </div>
           </div>
 
+          {/* Ready-made name lists */}
+          <div className="flex flex-wrap items-center justify-center gap-2 my-3 max-w-xl mx-auto bg-white rounded-xl shadow-md border border-purple-100 px-3 py-3">
+            <label htmlFor="religion-names" className="text-sm font-bold text-gray-900">Names by religion:</label>
+            <select
+              id="religion-names"
+              value={religion}
+              onChange={(e) => loadNames(e.target.value as Religion | '', gender)}
+              className="text-sm border border-gray-300 rounded-lg px-2 py-1.5 bg-white text-gray-900"
+            >
+              <option value="">Select religion</option>
+              {religions.map(name => <option key={name} value={name}>{name}</option>)}
+            </select>
+            <select
+              aria-label="Boy or girl names"
+              value={gender}
+              onChange={(e) => loadNames(religion, e.target.value as NameGender)}
+              className="text-sm border border-gray-300 rounded-lg px-2 py-1.5 bg-white text-gray-900"
+            >
+              <option value="Boys">Boys</option>
+              <option value="Girls">Girls</option>
+            </select>
+          </div>
+
           {/* Optimized Title for 100% zoom */}
           <div className="text-center mb-1 md:mb-2 max-w-5xl mx-auto px-2">
             <div className="flex items-center justify-center space-x-2 mb-0 md:mb-1">
@@ -486,9 +539,9 @@ const CustomWheelOfNames: React.FC = () => {
           </div>
 
           {/* Optimized Main Grid for 100% zoom */}
-          <div className="grid xl:grid-cols-5 lg:grid-cols-3 md:grid-cols-1 gap-1 md:gap-2 max-w-[1500px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_260px] gap-1 md:gap-2 max-w-[1500px] mx-auto">
             {/* Left Panel - Manual Entry & Options Management */}
-            <div className="xl:col-span-1 lg:col-span-1 space-y-1 md:space-y-2 min-w-[260px]">
+            <div className="order-2 lg:order-1 space-y-1 md:space-y-2 min-w-0">
               {/* Manual Entry Section */}
               <div className="bg-white rounded-xl p-2 md:p-3 shadow-lg border border-gray-100">
                 <div className="flex items-center justify-between mb-2">
@@ -679,11 +732,11 @@ const CustomWheelOfNames: React.FC = () => {
             </div>
 
             {/* Center Panel - Spinning Wheel */}
-            <div className="xl:col-span-3 lg:col-span-1 flex flex-col items-center justify-start space-y-1 md:space-y-2 min-h-[300px] md:min-h-[350px]">
+            <div ref={wheelColumnRef} className="order-1 lg:order-2 min-w-0 flex flex-col items-center justify-start space-y-1 md:space-y-2 min-h-[300px] md:min-h-[350px]">
               <div className="bg-white rounded-xl p-1 md:p-2 shadow-xl border border-gray-100">
                 <SpinningWheel
                   options={options}
-                  size={Math.min(wheelSize, typeof window !== 'undefined' ? window.innerWidth - 100 : wheelSize)}
+                  size={Math.max(260, Math.min(wheelSize, wheelColumnWidth - 24))}
                   excludeAfterSpin={excludeAfterSpin}
                   onSpinComplete={handleSpinComplete}
                   onOptionExcluded={handleOptionExcluded}
@@ -694,7 +747,7 @@ const CustomWheelOfNames: React.FC = () => {
             </div>
 
             {/* Right Panel - History & Stats */}
-            <div className="xl:col-span-1 lg:col-span-1 space-y-1 md:space-y-2 min-w-[260px]">
+            <div className="order-3 lg:col-span-2 xl:col-span-1 space-y-1 md:space-y-2 min-w-0">
               {/* Spin History */}
               {spinHistory.length > 0 && (
                 <div className="bg-white rounded-xl p-3 md:p-4 shadow-lg border border-gray-100">
