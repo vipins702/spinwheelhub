@@ -703,15 +703,14 @@ const WheelPage: React.FC = () => {
               ))}
             </div>
 
-            <script type="application/ld+json">
-              {JSON.stringify({
+            {/* Set as raw HTML: React would escape the quotes in the prerendered page and break the JSON */}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "FAQPage",
                 "mainEntity": faqs.map(faq => (
                   { "@type": "Question", "name": faq.q, "acceptedAnswer": { "@type": "Answer", "text": faq.a } }
                 ))
-              })}
-            </script>
+              }).replace(/</g, '\\u003c') }} />
           </div>
         </section>
 
