@@ -227,7 +227,7 @@ const WheelPage: React.FC = () => {
         title={currentCategory.seoTitle}
         description={currentCategory.description}
         keywords={currentCategory.keywords}
-        image="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop"
+        image="https://spinwheelhub.org/og-image.png"
         schema={[
           {
             "@context": "https://schema.org",
@@ -242,6 +242,15 @@ const WheelPage: React.FC = () => {
               "price": "0",
               "priceCurrency": "USD"
             }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spinwheelhub.org/" },
+              { "@type": "ListItem", "position": 2, "name": "All Wheels", "item": "https://spinwheelhub.org/hub" },
+              { "@type": "ListItem", "position": 3, "name": currentCategory.title + " Wheel", "item": `https://spinwheelhub.org/wheel/${category}` }
+            ]
           },
           {
             "@context": "https://schema.org",

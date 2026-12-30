@@ -1,0 +1,372 @@
+# SpinWheelHub — Traffic Audit & Competitor Gap Analysis
+
+**Site:** https://spinwheelhub.org
+**Data source:** Google Search Console export (`spinwheelhub.org-Performance-on-Search-2026-12-31`)
+**Period:** 2026-10-30 → 2026-12-28 (last 3 months, Web search)
+**Audited:** repo at `arena/049ad84f-spinwheelhub`, plus live pages fetched 2026-12-30
+
+---
+
+## 1. What your own numbers actually say
+
+| Metric | Value |
+|---|---|
+| Clicks (3 months) | **10** |
+| Impressions (3 months) | **842** |
+| CTR | **1.2%** |
+| Average position | **~54 (page 6)** |
+| Pages with any impression | 46 of 87 in sitemap |
+
+Split by device — this is the most revealing line in the whole export:
+
+| Device | Impressions | Clicks | CTR | Avg position |
+|---|---|---|---|---|
+| Desktop | 723 | 4 | **0.55%** | **57.3** |
+| Mobile | 107 | 5 | 4.67% | **28.7** |
+| Tablet | 12 | 1 | 8.33% | 53.5 |
+
+**You are not invisible. You are ranked on page 6.** 842 impressions means Google is showing your
+pages to real people every day. They just see you at position 54, where nobody scrolls.
+
+That reframes the whole question. This is *not* a "the pages are missing sections" problem — it's a
+**ranking-authority problem** with a couple of real technical bugs on top.
+
+### The blob of zeros is the first thing to check
+
+Look at the daily chart. These are whole-site zero-impression days:
+
+```
+2026-11-18 → 2026-11-28   12 consecutive days, zero impressions, zero clicks
+2026-12-18, 12-19          zero
+2026-12-21                 zero
+2026-12-24, 12-25, 12-26   zero
+```
+
+A site that logs 30–90 impressions a day does not organically fall to *exactly zero* for 12 days
+and then return. That is Google **failing to fetch or choosing not to serve** the site. Content
+cannot cause this. Before anything else, open Search Console and check:
+
+- **Indexing → Pages** — how many are "Discovered – currently not indexed" / "Crawled – currently not indexed"? If most of your 87 URLs sit there, that is your traffic cap.
+- **Settings → Crawl stats** — are there error spikes around 17 Nov and 17 Dec? Look at the average response time.
+- **Page experience / Core Web Vitals → Mobile** — a failing LCP on mobile suppresses ranking site-wide.
+- Your **hosting logs** for Googlebot 5xx / timeouts on those dates.
+
+Three separate all-zero runs in 6 weeks points at hosting or deploy instability, not at Google
+changing its mind about your content.
+
+### Your best-converting signal is buried
+
+Sort the page report by **position**, not impressions:
+
+| Page | Impr. | Position |
+|---|---|---|
+| `/blog` | 6 | **3.8** |
+| `/blog/secret-santa-gift-ideas` | 3 | **6.3** |
+| `/blog/white-elephant-gift-exchange-rules` | 3 | **7.7** |
+| `/calculators` | 1 | **2.0** |
+| `/terms` | 5 | **8.2** |
+| `/hub` | 9 | **12.9** |
+| `/wheel/what-for-dinner` | 11 | **20.6** |
+| `/wheel/pictionary-words` | 34 | **22.3** |
+
+Your **article and hub content ranks page 1**. Your **tool pages rank page 6–9**. That is the
+signature of a site Google considers *credible on prose but not yet trusted on competitive head
+terms*. Content quality is not your bottleneck. Authority is.
+
+Now the head terms:
+
+| Page | Impr. | Clicks | Position | Note |
+|---|---|---|---|---|
+| `/team-generator` | **268** | **0** | 53.9 | biggest single opportunity on the site |
+| `/secret-santa` | 127 | 1 | 53.8 | |
+| `/wheel/random-letter` | 89 | 0 | 54.7 | |
+| `/wheel/random-pokemon` | 79 | 0 | 66.0 | |
+| `/custom-wheel-of-names` | 58 | 0 | 43.0 | |
+| `/wheel/yes-no` | 47 | 0 | 53.4 | |
+| `/giveaway` | 38 | 0 | 61.8 | |
+| **`/wheel-of-names`** | **3** | **0** | **10.7** | your flagship keyword — 3 impressions |
+
+`/wheel-of-names` at 3 impressions is a real bug, not a ranking problem. See §5.1 — the page's
+title tag did not contain the phrase "wheel of names" *at all*.
+
+The queries confirm it. Out of 60 top queries, the only ones with a clickable position are
+`dinner spinner wheel` (pos 3), `pictionary spin the wheel` (pos 9.5), `group spin` (pos 26),
+`spin wheel team` (pos 25.7). Everything with real volume — `team generator`, `secret santa
+generator`, `random team generator`, `spin the wheel`, `random name picker` — sits at 50–93.
+
+---
+
+## 2. Verdict
+
+You do not have a "missing section" problem. `team-generator` has 268 impressions, 9 H2 sections,
+a Fisher–Yates explanation, 9 FAQs and internal links. It is a *better* page than what most
+ranking competitors have. It sits at position 54 because **wheelofnames.com, pickerwheel.com,
+wheelrandom.com and commentpicker.com own those SERPs with years of links and brand searches**,
+and you have almost none.
+
+Three things are actually limiting you, in order:
+
+1. **Crawl reliability** — 15+ zero-impression days including a 12-day outage. Fix or confirm first.
+2. **Domain authority / links** — position 54 site-wide with 87 pages and no link-earning surface.
+3. **Topical dilution** — the site is two unrelated businesses bolted together (36 wheels + 25
+   calculators). See §4.
+
+Everything else in this document is a multiplier on those three. None of it works without them.
+
+---
+
+## 3. Competitor comparison — what they have that you don't
+
+Fetched live 2026-12-30.
+
+### 3.1 Feature / section gaps
+
+| Capability | Wheel of Names | Picker Wheel | **SpinWheelHub** |
+|---|---|---|---|
+| **Weighted slices** (some outcomes likelier) | ✅ | ✅ | ❌ |
+| **Images on slices** (own upload or Unsplash search) | ✅ millions | ✅ | ❌ |
+| **Import from Google Sheets** | ✅ | CSV only | ❌ |
+| **Save to cloud + short share link** | ✅ | ✅ | ⚠️ `/w/:id` only, no account |
+| **Multi-wheel management** (several wheels at once) | ✅ | ✅ | ❌ |
+| **Elimination + accumulation modes** | – | ✅ two modes | ⚠️ "exclude after spin" only |
+| **Fullscreen / OBS & Streamlabs panel** | ✅ dedicated panel | ✅ | ⚠️ partial |
+| **"Prove it's random" — 10,000-spin audit page** | ✅ | – | ❌ |
+| **Audio library** (150+ licensed tracks) | ✅ | – | ⚠️ basic spin sound |
+| **Custom centre logo / wheel background** | ✅ | ✅ | ❌ |
+| **Localisation** | ✅ **65 languages** | ❌ | ❌ English only |
+| **Dedicated help centre / FAQ hub** | ✅ | ✅ | ⚠️ inline FAQs only |
+| **User reviews & tutorial videos page** | ✅ | – | ❌ |
+| **Changelog / version history** | ✅ v456 | – | ❌ |
+| **Public usage counters** ("X million spins") | ✅ | – | ❌ |
+| **Tool index with per-tool pages** | – | ✅ `/tools/` | ✅ `/hub` |
+
+The pattern: **they are platforms, you are a set of pages.** Every one of those features is a
+reason for a visitor to stay, return, link to you, or mention you — which is how they got to
+position 1–5.
+
+### 3.2 The single biggest structural gap: languages
+
+Wheel of Names is available in **65 languages** with localised URLs and hreflang. That turns one
+tool into hundreds of indexable, low-competition landing pages ("roue de noms", "glücksrad",
+"ruleta de nombres"). You have 87 English pages competing against ~110,000,000+ pages in the same
+language for the same terms.
+
+You do not need 65. **Even 5 (Spanish, Portuguese, Hindi, Indonesian, German) would give you more
+realistic ranking opportunity than any on-page change on your 36 English wheel pages**, because
+non-English competition in this niche is far weaker. Note your GSC geography already shows the
+demand: Indonesia 39 impressions, Brazil 23, Spain 20, Malaysia 15, Philippines 11 — you rank there
+with English pages and no targeting at all.
+
+---
+
+## 4. The dilution problem
+
+87 URLs in the sitemap break down as:
+
+- 36 wheel pages — `/wheel/*`
+- 25 calculators — `/percentage-calculator`, `/loan-calculator`, `/molar-mass-calculator`, `/crcl-calculator`, `/cultist-circle-calculator` (Tarkov!), `/nether-portal-calculator` (Minecraft), `/bottleneck-calculator`…
+- 12 blog posts
+- ~14 hub/brand pages
+
+A "spin the wheel" site also selling a **creatinine clearance calculator** and an **Escape from
+Tarkov sacrifice calculator** gives Google no coherent topical identity. Your `/calculators` page
+has 1 impression in 3 months — the calculator cluster is doing essentially nothing for you while
+consuming crawl budget and diluting the site's topical signals.
+
+**Recommendation:** pick one. If wheels are the business (they are — every page with meaningful
+impressions is a wheel), move the calculator cluster to its own subdomain or separate site, or at
+minimum de-prioritise it: drop calculators from the sitemap, unlink them from the main nav, and
+put your internal linking budget entirely behind wheels. You will rank faster with 40 focused
+pages than 87 split ones.
+
+---
+
+## 5. Technical SEO defects found in the code
+
+These are concrete, verifiable bugs — not opinions. I fixed five of them (marked ✅ FIXED).
+
+### 5.1 `/wheel-of-names` did not target its own keyword ✅ FIXED
+
+The flagship URL `/wheel-of-names` had:
+
+```
+title: "Random Name Picker Wheel: Pick a Name from a List"
+h1:    "Random Name Picker"
+keywords: "random name picker, random name selector, ..."
+```
+
+The literal phrase **"wheel of names" appeared nowhere in the title, H1 or keywords**. That is why
+the page logs 3 impressions while `/wheel/random-letter` — a far less valuable page — logs 89. The
+URL was working against its own content.
+
+Changed to title `Wheel of Names — Free Random Name Picker | SpinWheelHub`, H1 `Wheel of Names`,
+and "wheel of names" added as the lead keyword. Keep both phrases; don't drop "random name picker".
+
+### 5.2 Every page shared one hotlinked stock photo as its social image ✅ FIXED
+
+All 87 pages, plus `seoConfig.defaultImage`, pointed at:
+
+```
+https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?...&w=1200&h=630
+```
+
+A generic Pexels stock photo, hotlinked from someone else's CDN, identical on every page. Effects:
+zero brand recognition in social/WhatsApp/Discord shares (which is *the* distribution channel for a
+wheel tool), no image differentiation in Google, and a dependency on a third party that can 403 you
+at any time.
+
+Fixed: generated a real branded 1280×720 card at `public/og-image.png` and pointed all pages at it.
+**Next step:** give at least your 10 highest-impression pages their own card — a screenshot of that
+specific wheel (Team Generator, Secret Santa, Yes/No, Random Letter, Pokemon…) beats a generic logo.
+
+### 5.3 Organization schema referenced a logo that does not exist ✅ FIXED
+
+`seoConfig.organizationSchema.logo` was `https://spinwheelhub.org/logo.png` — a 404. `public/` only
+contained `wheel-icon.svg`. Google's `Organization` logo feeds brand understanding and the knowledge
+panel. It was pointed at nothing.
+
+Fixed: added a real square `public/logo.png` (1024×1024, satisfies the 112×112 minimum).
+
+### 5.4 36 wheel pages had no `BreadcrumbList` ✅ FIXED
+
+`CalculatorLayout.tsx`, `BlogPostPage.tsx` and `SecretSantaQuestionnairePage.tsx` emit
+`BreadcrumbList`. `WheelPage.tsx` — which renders 36 of your 87 URLs — did not. So your single
+largest page template gave Google no explicit hierarchy signal (Home › All Wheels › *this wheel*).
+
+Fixed: added a `BreadcrumbList` node to the `WheelPage` schema array.
+
+### 5.5 Sitemap had no `<lastmod>` ✅ FIXED
+
+87 URLs, zero `lastmod`, while still carrying `changefreq` and `priority` — which Google has
+explicitly ignored for years. `lastmod` is the one field it actually uses to decide recrawl
+priority, and it was the only one missing. That matters a lot when you already have 15 days of zero
+crawl activity.
+
+Fixed: `scripts/generate-sitemap.js` now emits `lastmod` from the git commit date (falling back to
+build time if `.git` is unavailable) — honest freshness rather than stamping every URL "changed
+today" on every deploy, which Google learns to discount.
+
+### 5.6 `Organization.sameAs` is empty — and no social presence
+
+```js
+"sameAs": []
+```
+
+No verified social profiles, no external entity footprint. Competitors have Wikipedia-grade brand
+signals. **I did not invent URLs for this** — add your real ones (X, Facebook, Pinterest, YouTube,
+Reddit, Product Hunt, GitHub). Pinterest is especially worth real effort for a wheel site.
+
+### 5.7 Blog `Article` authors are unlinked entities
+
+```js
+"author": { "@type": "Person", "name": post.author }
+```
+
+No `url`, no `sameAs`, no author page. Every post is bylined "Vipin S." with no page to land on.
+For E-E-A-T you want `/author/vipin-s` with real credentials, linked from `Article.author.url` and
+from every byline. You already say "10+ years of experience" on wheel pages — put that behind a URL.
+
+### 5.8 Mixed dark/light theme across templates
+
+`src/index.css` sets `body { @apply bg-obsidian-900 min-h-screen text-gray-100 }` — a near-black
+body with near-white default text. Then `WheelPage` paints a light lavender gradient over it, and
+the FAQ band at the bottom reverts to `bg-obsidian-800/50` + `text-gray-300` + `glass-card`. The
+result is a light page with a sudden dark slab at the bottom. Not an SEO bug, but it's a
+quality/consistency signal and it makes the FAQ — your most useful text — look like a different
+website. Worth unifying.
+
+---
+
+## 6. What "GEO" actually needs (AI search visibility)
+
+GEO = being cited by ChatGPT, Perplexity, Copilot and Google AI Overviews. Different rules from SEO.
+
+**You are already ahead of most competitors here:** `public/llms.txt` exists and is genuinely good
+— a clean, structured, one-line-per-tool file. Wheel of Names and Picker Wheel don't have one. Keep
+it and keep it in sync when you add wheels.
+
+What you're missing:
+
+1. **Nothing quotable.** AI engines cite specific, attributable facts. Competitors ship numbers:
+   Wheel of Names has live "Activity in 2026: N wheel spins / N hours of spinning" counters and a
+   10,000-spin randomness audit. You have none. Add a visible spin counter (you already have
+   `/api/track` and `VisitTracker`) and a "does it work / is it random" audit page. Numbers get
+   cited; adjectives don't.
+2. **No extractable definitions.** Add a short, self-contained, quotable answer under each H2 —
+   2–3 sentences that stand alone without context. Your team-generator page explains Fisher–Yates
+   well but buries it mid-paragraph.
+3. **No comparison / alternative content.** "Wheel of Names alternative", "Picker Wheel vs",
+   "best free spin wheel 2026", "wheel spinner without ads". These are the queries AI engines
+   answer, and they are far easier to rank for than the head terms. You have zero such pages.
+4. **No author or organisation entity to attach trust to.** Ties back to §5.6 and §5.7.
+5. **Structured data is not the GEO lever.** Google's own AI guidance states structured data isn't
+   required for generative AI search. Don't invest here expecting an AI win.
+
+---
+
+## 7. Rich results: an important correction
+
+Your GSC **Search appearance** tab is completely empty — not one impression carried any search
+appearance. That is fully explained, and it means the schema work on wheel pages is currently
+earning **nothing**:
+
+- **FAQ rich results were fully removed from Google Search on 7 May 2026** — for every site,
+  including the government and health sites that kept them after August 2023. The FAQ
+  documentation was deleted from Search Central in June 2026.
+- **HowTo rich results were deprecated in September 2023** and have not been shown on desktop or
+  mobile since.
+
+So the `HowTo` + `FAQPage` schema on your 36 wheel pages (and the recent commit *"Fix broken FAQ
+structured data on wheel pages"*) produces no SERP benefit. It does no harm — Google says unused
+structured data is inert — but it is not a traffic lever, and no amount of fixing it will bring
+back a rich result.
+
+What **does** still earn something: `Organization` (logo, name — hence §5.3), `Article` (blog
+headline + large image), `BreadcrumbList` (desktop only since Jan 2025 — hence §5.4), and
+`SoftwareApplication` / `WebApplication` with `aggregateRating`. **You have no ratings on any page.**
+Wheel of Names and Picker Wheel both surface review signals. A genuine, verifiable rating widget on
+your tool pages is worth more than all the FAQ markup combined.
+
+**Keep the FAQ sections as human-readable content** — they help users and AI comprehension. Just
+don't expect a rich result from the markup.
+
+---
+
+## 8. Priority action plan
+
+### Now — this week (diagnosis, not content)
+1. **Explain the zero-impression days.** Indexing report + crawl stats + host logs. Nothing else matters if Google can't reliably fetch you. A 12-day blackout is either an outage or an indexing loss, and both are emergencies.
+2. **Submit the sitemap again** now that it has `lastmod`.
+3. **Request indexing** for `/wheel-of-names`, `/team-generator`, `/secret-santa`, `/custom-wheel-of-names` in URL Inspection, so the title and breadcrumb fixes get picked up.
+4. **Add real `sameAs` URLs** and create an `/author/vipin-s` page.
+
+### Weeks 2–4 — authority and focus
+5. **Resolve the calculator dilution.** Subdomain them or drop them from the sitemap and nav. Concentrate all internal links on wheels.
+6. **Land 10–15 real links.** Not directories. A wheel site is naturally linkable — teachers' resource lists, "free classroom tools" roundups, Reddit r/teachers and r/boardgames genuinely, Product Hunt launch, a free embeddable widget page (`/embed/:category` already exists — promote it as a link magnet, embeds *are* backlinks), a genuinely useful "classroom randomisation" guide pitched to education bloggers.
+7. **Push the pages already on page 1.** `/blog` (3.8), `/blog/secret-santa-gift-ideas` (6.3), `/hub` (12.9), `/wheel/what-for-dinner` (20.6) are one small push from page 1. Expand those first — it's the cheapest traffic you will ever get.
+8. **Per-page OG images** for your top 10 pages.
+
+### Months 2–3 — the things competitors have
+9. **Localise into 5 languages.** Biggest single indexable-page multiplier available to you, and weakest competition.
+10. **Ship the missing features that earn links and repeat visits:** weighted slices, image upload, Google Sheets import, fullscreen/OBS panel, "prove it's random" audit page with a public spin counter.
+11. **Write the comparison cluster:** "Wheel of Names alternatives", "are spin wheels actually random", "how to run a fair giveaway", "spin wheel for classrooms". These rank in weeks, not years.
+12. **Kill the HowTo/FAQ schema expectations**; add `aggregateRating` where you can back it with real reviews.
+
+---
+
+## 9. Files changed in this audit
+
+| File | Change |
+|---|---|
+| `src/pages/NamePickerPage.tsx` | `/wheel-of-names` now targets "wheel of names" in title, H1 and keywords (§5.1) |
+| `src/seoConfig.ts` | `defaultImage` → `/og-image.png`; logo comment (§5.2, §5.3) |
+| `src/pages/WheelPage.tsx` | Added `BreadcrumbList`; og:image → `/og-image.png` (§5.2, §5.4) |
+| `src/pages/CustomWheelOfNames.tsx` | og:image → `/og-image.png` (§5.2) |
+| `src/pages/BabyNameGeneratorWheel.tsx` | og:image → `/og-image.png` (§5.2) |
+| `scripts/generate-sitemap.js` | Emit `lastmod` from commit date (§5.5) |
+| `public/logo.png` | **New** — real 1024×1024 logo, replaces the 404 (§5.3) |
+| `public/og-image.png` | **New** — branded 1280×720 social card (§5.2) |
+| `public/sitemap.xml` | Regenerated with `lastmod` on all 87 URLs |
+
+Verified with a full `npm run build`: 87 pages prerendered, `/wheel-of-names` renders the new
+title/H1/description, `/wheel/*` renders the breadcrumb, sitemap has 87 `lastmod` entries.

@@ -63,10 +63,10 @@ export interface NamePickerContent {
 
 const namePicker: NamePickerContent = {
     path: '/wheel-of-names',
-    seoTitle: 'Random Name Picker Wheel: Pick a Name from a List',
-    description: 'Free random name picker. Paste a list of names and spin the wheel to pick one. Remove names after they are picked so nobody goes twice. No sign-up.',
-    keywords: 'random name picker, random name selector, name picker, name picker wheel, random name generator wheel, pick a name from a list',
-    h1: 'Random Name Picker',
+    seoTitle: 'Wheel of Names — Free Random Name Picker | SpinWheelHub',
+    description: 'Free wheel of names: paste a list of names and spin the wheel to pick one at random. Remove names after they are picked so nobody goes twice. No sign-up.',
+    keywords: 'wheel of names, random name picker, random name selector, name picker, name picker wheel, random name generator wheel, pick a name from a list',
+    h1: 'Wheel of Names',
     intro: 'Paste your names, spin the wheel and get a winner. Turn on "remove after picked" so nobody gets picked twice.',
     storageKey: 'swh_picker_names',
     schemaName: 'Random Name Picker - SpinWheelHub',

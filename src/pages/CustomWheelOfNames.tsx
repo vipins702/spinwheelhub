@@ -393,13 +393,13 @@ const CustomWheelOfNames: React.FC = () => {
         <meta property="og:description" content="Create your personalized spin wheel! Perfect for team selection, decision making, name drawing, and any random picking needs." />
         <meta property="og:url" content="https://spinwheelhub.org/custom-wheel-of-names" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+        <meta property="og:image" content="https://spinwheelhub.org/og-image.png" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Custom Spin Wheel | SpinWheelHub" />
         <meta name="twitter:description" content="Build your own custom spinning wheel for any decision or name picking need. Free and fully customizable!" />
-        <meta name="twitter:image" content="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+        <meta name="twitter:image" content="https://spinwheelhub.org/og-image.png" />
 
         {/* Structured Data */}
         <script type="application/ld+json">

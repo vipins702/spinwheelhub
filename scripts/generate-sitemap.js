@@ -1,6 +1,7 @@
 
 import { SitemapStream, streamToPromise } from 'sitemap';
 import { createWriteStream, readFileSync } from 'fs';
+import { execSync } from 'child_process';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -19,6 +20,17 @@ const __dirname = dirname(__filename);
 // BETTER APPROACH for avoiding duplication: We will make this script robust.
 
 const BASE_URL = 'https://spinwheelhub.org';
+
+// Google uses <lastmod> to decide what to re-crawl and ignores changefreq/priority.
+// The commit date is an honest answer to "when did this content last change?" and it does not
+// stamp every URL as "changed today" on every deploy, which Google learns to distrust.
+const lastMod = (() => {
+    try {
+        return execSync('git log -1 --format=%cI', { encoding: 'utf8' }).trim();
+    } catch {
+        return new Date().toISOString();
+    }
+})();
 
 // Static Routes
 const links = [
@@ -76,7 +88,7 @@ async function generateSitemap() {
 
     sitemap.pipe(writeStream);
 
-    links.forEach(link => sitemap.write(link));
+    links.forEach(link => sitemap.write({ lastmod: lastMod, ...link }));
     sitemap.end();
 
     await streamToPromise(sitemap);
