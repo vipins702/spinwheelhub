@@ -25,9 +25,9 @@ export const triviaFeatures = [
 
 export const triviaSections: ContentSection[] = [
     {
-        heading: 'Where a random trivia question helps',
+        heading: 'Ways to use random trivia questions',
         paragraphs: [
-            '**Family game night.** Put the generator on the TV, split into two teams and play to ten points. Easy questions keep younger players in the game, and switching to hard for the last round gives the adults something to argue about.',
+            '**Family game night.** Put the trivia generator on the TV, split into two teams and play to ten points. Easy questions keep younger players in the game, and switching to hard for the last round gives the adults something to argue about.',
             '**Classrooms.** Use one category as a warm-up at the start of a lesson, or run a quick quiz on a Friday afternoon. Geography and science questions work well as a five-minute starter, and the team scores save you keeping a tally on the board.',
             '**Pub quizzes and parties.** A quizmaster can draw a round of ten from any category in seconds, without writing anything in advance. Turn off the categories your crowd hates and keep the ones they love.',
             '**Road trips and waiting rooms.** One person reads, everyone else answers. Nothing to set up, and the no-repeat rule means a long drive does not turn into the same ten questions on a loop.',
@@ -45,9 +45,9 @@ export const triviaSections: ContentSection[] = [
         ],
     },
     {
-        heading: 'How the questions are chosen',
+        heading: 'How the trivia question generator picks questions',
         paragraphs: [
-            'Each time you press Next question, the page takes every question that matches your categories and difficulty, removes the ones already drawn in this session, and picks one at random using your browser\'s random number generator. Every remaining question has the same chance.',
+            'Each time you press Next question, the trivia question generator takes every question that matches your categories and difficulty, removes the ones already drawn in this session, and picks one at random using your browser\'s random number generator. Every remaining question has the same chance.',
             'When you have seen every question in your selection, the page tells you and offers to start again. Changing the categories or difficulty keeps your score and your history, so you can move from easy to hard without hearing an old question again.',
             'The questions stay in your browser. Nothing you answer is sent anywhere, and there is no account to create.',
             'Want to settle who goes first? Spin the [yes or no wheel](/wheel/yes-no) or flip a [coin](/wheel/coin-flip). For party games with no right answer, try the [random question wheel](/wheel/random-question) or [truth or dare](/wheel/truth-or-dare).',

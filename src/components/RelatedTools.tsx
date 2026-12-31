@@ -34,7 +34,7 @@ export const TRIVIA_RELATED: RelatedTool[] = [
     { to: '/wheel/truth-or-dare', name: 'Truth or dare wheel', blurb: 'A party game wheel for after the quiz.', icon: Drama },
     { to: '/wheel/charades', name: 'Charades generator', blurb: 'Random words and films to act out for your team.', icon: Users },
     { to: '/random-noun-generator', name: 'Random noun generator', blurb: 'Random words for Pictionary, word games and writing prompts.', icon: Type },
-    { to: '/wheel/nfl-team', name: 'Random NFL team generator', blurb: 'Spin all 32 NFL teams, or one conference or division.', icon: Flag },
+    { to: '/random-nfl-team-generator', name: 'Random NFL team generator', blurb: 'Spin all 32 NFL teams, or one conference or division.', icon: Flag },
 ]
 
 export const NOUN_RELATED: RelatedTool[] = [

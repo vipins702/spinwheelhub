@@ -331,7 +331,7 @@ const TriviaGeneratorPage: React.FC = () => {
                     </section>
 
                     <section className="mb-10">
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Features</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Trivia generator features</h2>
                         <div className="grid sm:grid-cols-2 gap-3">
                             {triviaFeatures.map(([name, text]) => (
                                 <div key={name} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
@@ -353,7 +353,7 @@ const TriviaGeneratorPage: React.FC = () => {
 
                     {/* The whole bank as real HTML, so readers and crawlers can see what is in it */}
                     <section className="mb-10" aria-labelledby="question-bank">
-                        <h2 id="question-bank" className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">All {triviaCount} trivia questions and answers</h2>
+                        <h2 id="question-bank" className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">All {triviaCount} random trivia questions and answers</h2>
                         <p className="text-gray-700 mb-4">Want to run a quiz from paper, or check a question? Open a category to see every question with its answer.</p>
                         <div className="space-y-2">
                             {triviaCategories.map(c => {

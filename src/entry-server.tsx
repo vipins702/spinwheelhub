@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
 import { HelmetProvider, HelmetServerState } from 'react-helmet-async'
 import App from './App'
-import { wheelTemplates } from './data/wheelTemplates'
+import { wheelTemplates, wheelPath } from './data/wheelTemplates'
 import { blogPosts } from './data/blogPosts'
 import { tools } from './data/tools'
 import { loadCalculators } from './pages/calculators/load'
@@ -22,7 +22,7 @@ export const routes = [
   '/custom-wheel-of-names', '/wheel-of-names', '/baby-name-wheel', '/class-spinner', '/calculators', ...tools.map(t => t.path), '/number-wheel', '/team-generator',
   '/secret-santa', '/secret-santa-questionnaire', '/rock-paper-scissors', '/giveaway',
   '/random-trivia-generator', '/random-noun-generator',
-  ...wheelTemplates.map(t => `/wheel/${t.id}`),
+  ...wheelTemplates.map(wheelPath),
   ...blogPosts.map(p => `/blog/${p.slug}`),
   // Translated pages, kept next to their English originals
   ...translatedRoutes

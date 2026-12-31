@@ -50,6 +50,11 @@
             "source": "/wheels",
             "destination": "/hub",
             "permanent": true
+        },
+        {
+            "source": "/wheel/nfl-team",
+            "destination": "/random-nfl-team-generator",
+            "permanent": true
         }
     ],
     "rewrites": [

@@ -12,6 +12,7 @@
 - [Baby name wheel](https://spinwheelhub.org/baby-name-wheel): spin for baby name ideas
 - [Random trivia generator](https://spinwheelhub.org/random-trivia-generator): over 300 trivia questions in 10 categories, with answers and team scoring
 - [Random noun generator](https://spinwheelhub.org/random-noun-generator): random nouns and adjectives by category, concrete or abstract
+- [Random NFL team generator](https://spinwheelhub.org/random-nfl-team-generator): spin all 32 NFL teams, or one conference or division
 
 ## Ready-made wheels
 

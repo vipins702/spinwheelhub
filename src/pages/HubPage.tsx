@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import SEOHead from '../components/SEOHead'
 import { Search, Grid, Tag, Sparkles, FolderOpen, Play } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { wheelTemplates } from '../data/wheelTemplates'
+import { wheelTemplates, wheelPath } from '../data/wheelTemplates'
 
 // Category color schemes for visual appeal
 const categoryColors: Record<string, { gradient: string; dots: string[] }> = {
@@ -98,7 +98,7 @@ const HubPage: React.FC = () => {
                             <h3 className="text-lg font-bold mb-1">🔤 Random Noun Generator</h3>
                             <p className="text-sm text-white/80">Random nouns and adjectives by category, 1 to 20 at a time.</p>
                         </Link>
-                        <Link to="/wheel/nfl-team" className="group bg-gradient-to-br from-emerald-700 to-teal-700 text-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+                        <Link to="/random-nfl-team-generator" className="group bg-gradient-to-br from-emerald-700 to-teal-700 text-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all hover:scale-105">
                             <h3 className="text-lg font-bold mb-1">🏈 Random NFL Team Generator</h3>
                             <p className="text-sm text-white/80">Spin all 32 teams, or filter by conference and division.</p>
                         </Link>
@@ -171,7 +171,7 @@ const WheelCard: React.FC<{ wheel: any }> = ({ wheel }) => {
             viewport={{ once: true }}
             className="h-full"
         >
-            <Link to={`/wheel/${wheel.id}`} className="block group h-full">
+            <Link to={wheelPath(wheel)} className="block group h-full">
                 <div className={`bg-gradient-to-br ${colors.gradient} rounded-2xl shadow-lg hover:shadow-2xl p-0 overflow-hidden transition-all duration-300 transform group-hover:scale-105 h-full flex flex-col`}>
                     {/* Color Preview Top */}
                     <div className="h-24 bg-white bg-opacity-10 backdrop-blur-sm flex items-center justify-center gap-2 p-4">

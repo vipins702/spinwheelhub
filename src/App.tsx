@@ -63,6 +63,7 @@ function SiteRoutes() {
         <Route path="/giveaway" element={<GiveawayPage />} />
         <Route path="/random-trivia-generator" element={<TriviaGeneratorPage />} />
         <Route path="/random-noun-generator" element={<NounGeneratorPage />} />
+        <Route path="/random-nfl-team-generator" element={<WheelPage slug="nfl-team" />} />
         <Route path="/giveaway/:id" element={<GiveawayPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />

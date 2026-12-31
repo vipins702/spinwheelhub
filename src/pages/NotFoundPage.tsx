@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Home, AlertTriangle, ArrowRight } from 'lucide-react';
-import { wheelTemplates } from '../data/wheelTemplates';
+import { wheelTemplates, wheelPath } from '../data/wheelTemplates';
 
 const NotFoundPage: React.FC = () => {
     // Get 3 random popular wheels
@@ -52,7 +52,7 @@ const NotFoundPage: React.FC = () => {
                         {popularWheels.map(wheel => (
                             <Link
                                 key={wheel.id}
-                                to={`/wheel/${wheel.id}`}
+                                to={wheelPath(wheel)}
                                 className="block p-4 bg-white rounded-xl border border-slate-200 hover:border-purple-200 hover:shadow-md transition-colors group"
                             >
                                 <h3 className="text-purple-700 font-bold group-hover:text-fuchsia-700 transition-colors flex items-center gap-2">

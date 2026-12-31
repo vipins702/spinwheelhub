@@ -32,6 +32,13 @@ export const nounSections: ContentSection[] = [
         ],
     },
     {
+        heading: 'Random adjective generator',
+        paragraphs: [
+            'Switch the tool to Adjectives and it works as a random adjective generator, with its own categories: colors, size and shape, feelings and mood, personality, texture, taste and smell, sound, appearance, time and age, and opinion words. You get the same controls as for nouns: 1 to 20 words at a time, no repeats until the list runs out, and Copy all.',
+            'Random adjectives are useful on their own for describing-word lessons, character sketches ("a stubborn, witty, clumsy detective") and improv games. In noun mode, tick the adjective box to pair each noun with a random adjective instead.',
+        ],
+    },
+    {
         heading: 'Ways to use random nouns and adjectives',
         paragraphs: [
             '**Writing prompts.** Generate three nouns and write a short story that uses all of them. "Lighthouse, pancake, detective" will get a story going faster than a blank page ever will. Tick the adjective box for odd pairs that make good titles.',

@@ -5,14 +5,16 @@ import { trackEvent } from '../utils/track'
 interface EmbedCodeProps {
     slug: string
     title: string
+    /** The wheel's own URL when it is not /wheel/{slug} */
+    path?: string
 }
 
 // The credit link sits outside the iframe so it is a normal link on the host page.
 // Branded anchor text on purpose: keyword-rich widget links can count as link spam.
-const EmbedCode: React.FC<EmbedCodeProps> = ({ slug, title }) => {
+const EmbedCode: React.FC<EmbedCodeProps> = ({ slug, title, path }) => {
     const [copied, setCopied] = useState(false)
     const code = `<iframe src="https://spinwheelhub.org/embed/${slug}" title="${title} wheel" width="100%" height="680" style="border:0;max-width:600px" loading="lazy" allow="fullscreen"></iframe>
-<p>Wheel by <a href="https://spinwheelhub.org/wheel/${slug}?utm_source=embed&utm_medium=referral&utm_campaign=credit_link">SpinWheelHub</a></p>`
+<p>Wheel by <a href="https://spinwheelhub.org${path ?? `/wheel/${slug}`}?utm_source=embed&utm_medium=referral&utm_campaign=credit_link">SpinWheelHub</a></p>`
 
     const copy = async () => {
         try {

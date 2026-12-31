@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, Navigate, useLocation } from 'react-router-dom'
 // Helmet removed in favor of SEOHead
 import { ArrowLeft, Plus, X, Shuffle, Save, Download, Upload, Settings, Sparkles, Trash2, ToggleLeft, ToggleRight, Edit3, Shield, Users, Zap } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -17,7 +17,7 @@ interface WheelOption {
   color?: string
 }
 
-import { getWheelTemplate, getRelatedWheels, WheelTemplate } from '../data/wheelTemplates'
+import { getWheelTemplate, getRelatedWheels, wheelPath, WheelTemplate } from '../data/wheelTemplates'
 
 // Turns "[text](/path)" in template copy into internal links; everything else stays plain text
 const renderWithLinks = (text: string) =>
@@ -28,8 +28,11 @@ const renderWithLinks = (text: string) =>
       : part
   })
 
-const WheelPage: React.FC = () => {
-  const { category } = useParams<{ category: string }>()
+// `slug` is set for wheels that have their own top-level URL (template.path); others come from /wheel/:category
+const WheelPage: React.FC<{ slug?: string }> = ({ slug }) => {
+  const params = useParams<{ category: string }>()
+  const category = slug ?? params.category
+  const location = useLocation()
   const [options, setOptions] = useState<WheelOption[]>([])
   const [manualEntries, setManualEntries] = useState<string[]>([''])
   const [wheelSize, setWheelSize] = useState(() =>
@@ -254,6 +257,10 @@ const WheelPage: React.FC = () => {
   // Unknown slugs used to render a generic "Custom Wheel" with a 200, which Google indexed as duplicate pages
   if (category && !template) return <NotFoundPage />
 
+  // A wheel that moved to its own URL: the server 301s the old one, and this covers in-app navigation
+  const pageUrl = template ? `https://spinwheelhub.org${wheelPath(template)}` : `https://spinwheelhub.org/wheel/${category}`
+  if (template?.path && location.pathname !== template.path) return <Navigate to={template.path} replace />
+
   return (
     <>
       <SEOHead
@@ -267,7 +274,7 @@ const WheelPage: React.FC = () => {
             "@type": "WebApplication",
             "name": currentCategory.title + " Wheel",
             "description": currentCategory.description,
-            "url": `https://spinwheelhub.org/wheel/${category}`,
+            "url": pageUrl,
             "applicationCategory": "UtilityApplication",
             "operatingSystem": "Any",
             "offers": {
@@ -282,7 +289,7 @@ const WheelPage: React.FC = () => {
             "itemListElement": [
               { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spinwheelhub.org/" },
               { "@type": "ListItem", "position": 2, "name": "All Wheels", "item": "https://spinwheelhub.org/hub" },
-              { "@type": "ListItem", "position": 3, "name": currentCategory.title + " Wheel", "item": `https://spinwheelhub.org/wheel/${category}` }
+              { "@type": "ListItem", "position": 3, "name": currentCategory.title + " Wheel", "item": pageUrl }
             ]
           },
           {
@@ -782,7 +789,7 @@ const WheelPage: React.FC = () => {
           </div>
         </section>
 
-        {template && <EmbedCode slug={template.id} title={template.title} />}
+        {template && <EmbedCode slug={template.id} title={template.title} path={template.path} />}
 
         {/* Related Wheels - Internal Linking for SEO */}
         <section className="py-8 md:py-12 bg-white mt-8 border-t border-gray-100">
@@ -794,7 +801,7 @@ const WheelPage: React.FC = () => {
               {getRelatedWheels(category || '').map((wheel) => (
                 <Link
                   key={wheel.id}
-                  to={`/wheel/${wheel.id}`}
+                  to={wheelPath(wheel)}
                   className="flex flex-col items-center p-3 rounded-xl bg-gray-50 hover:bg-purple-50 hover:shadow-md transition-all duration-200 text-center group"
                 >
                   <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white shadow-sm flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
@@ -816,7 +823,7 @@ const WheelPage: React.FC = () => {
 
         <div className="max-w-4xl mx-auto px-4 pb-12">
           <RelatedTools
-            tools={POPULAR_TOOLS.filter(tool => tool.to !== `/wheel/${category}`)}
+            tools={POPULAR_TOOLS.filter(tool => tool.to !== (template ? wheelPath(template) : `/wheel/${category}`))}
             heading="More free tools"
           />
         </div>

@@ -80,8 +80,15 @@ readSlugs('../src/data/tools.ts', 'path', '/').forEach(slug => {
 
 const wheelCategories = readSlugs('../src/data/wheelTemplates.ts', 'id');
 
+// Wheels with their own top-level URL declare `path:` on the line right after `id:`.
+// Their old /wheel/{id} address 301s (vercel.json), so only the new URL goes in the sitemap.
+const wheelSource = readFileSync(resolve(__dirname, '../src/data/wheelTemplates.ts'), 'utf8');
+const wheelPaths = Object.fromEntries(
+    [...wheelSource.matchAll(/^\s*id:\s*['"]([a-z0-9-]+)['"],\s*\n\s*path:\s*['"](\/[a-z0-9-]+)['"]/gm)].map(m => [m[1], m[2]])
+);
+
 wheelCategories.forEach(slug => {
-    links.push({ url: `/wheel/${slug}`, changefreq: 'weekly', priority: 0.8 });
+    links.push({ url: wheelPaths[slug] || `/wheel/${slug}`, changefreq: 'weekly', priority: 0.8 });
 });
 
 const blogPosts = [...readSlugs('../src/data/santaPosts.ts', 'slug'), ...readSlugs('../src/data/blogPosts.ts', 'slug')];

@@ -296,7 +296,7 @@ const NounGeneratorPage: React.FC = () => {
                     </section>
 
                     <section className="mb-10">
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Features</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Random noun generator features</h2>
                         <div className="grid sm:grid-cols-2 gap-3">
                             {nounFeatures.map(([name, text]) => (
                                 <div key={name} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">

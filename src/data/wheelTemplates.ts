@@ -1,6 +1,7 @@
 
 export interface WheelTemplate {
     id: string; // The URL slug
+    path?: string; // Own top-level URL (e.g. /random-nfl-team-generator) instead of /wheel/{id}. The old /wheel/{id} 301s here (vercel.json).
     title: string;
     h1?: string; // Action-oriented H1
     seoTitle: string;
@@ -293,7 +294,7 @@ export const wheelTemplates: WheelTemplate[] = [
             {
                 heading: 'When to flip a coin',
                 paragraphs: [
-                    'Settling who goes first in a game, who gets the front seat, or which of two movies to watch. Sports teams use a coin toss to pick ends or who kicks off. Picking a team for a football video game? Spin the [random NFL team generator](/wheel/nfl-team).',
+                    'Settling who goes first in a game, who gets the front seat, or which of two movies to watch. Sports teams use a coin toss to pick ends or who kicks off. Picking a team for a football video game? Spin the [random NFL team generator](/random-nfl-team-generator).',
                     'A useful trick: if the coin lands and you feel disappointed, you already know which option you wanted.'
                 ]
             }
@@ -849,7 +850,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 heading: 'Pick a random NBA team',
                 paragraphs: [
                     'This wheel holds all 30 NBA teams, 15 from the Eastern Conference and 15 from the Western Conference. Spin and the wheel lands on one team, with every franchise getting an equal slice.',
-                    'Playing with friends? Turn on "Exclude after spin" so two players never end up with the same team. Football fan? Try the [random NFL team generator](/wheel/nfl-team).'
+                    'Playing with friends? Turn on "Exclude after spin" so two players never end up with the same team. Football fan? Try the [random NFL team generator](/random-nfl-team-generator).'
                 ]
             },
             {
@@ -870,12 +871,13 @@ export const wheelTemplates: WheelTemplate[] = [
     },
     {
         id: 'nfl-team',
+        path: '/random-nfl-team-generator',
         title: 'Random NFL Team',
-        h1: 'Random NFL Team Generator: Spin All 32 Teams',
-        seoTitle: 'NFL Spin Wheel: Random NFL Team Generator (32) | SpinWheelHub',
+        h1: 'Random NFL Team Generator',
+        seoTitle: 'Random NFL Team Generator - Spin All 32 Teams',
         description: 'Spin the wheel to pick a random NFL team from all 32 franchises, or filter by AFC, NFC or division. Great for Madden challenges, fantasy drafts and pick\'em games.',
         definition: 'A random NFL team generator picks one of the 32 NFL teams at random, with the same chance for each. Spin the wheel or use quick pick, narrow it to the AFC, the NFC or one of the eight divisions, and turn on "Exclude after spin" so no team comes up twice.',
-        keywords: 'random nfl team generator, nfl team generator, nfl team generator wheel, nfl team wheel, random nfl team, nfl team picker, madden random team',
+        keywords: 'random nfl team generator, nfl team generator, nfl team wheel, random nfl team picker, nfl team generator wheel, random nfl team, madden random team',
         category: 'Sports',
         options: ['Arizona Cardinals', 'Atlanta Falcons', 'Baltimore Ravens', 'Buffalo Bills', 'Carolina Panthers', 'Chicago Bears', 'Cincinnati Bengals', 'Cleveland Browns', 'Dallas Cowboys', 'Denver Broncos', 'Detroit Lions', 'Green Bay Packers', 'Houston Texans', 'Indianapolis Colts', 'Jacksonville Jaguars', 'Kansas City Chiefs', 'Las Vegas Raiders', 'Los Angeles Chargers', 'Los Angeles Rams', 'Miami Dolphins', 'Minnesota Vikings', 'New England Patriots', 'New Orleans Saints', 'New York Giants', 'New York Jets', 'Philadelphia Eagles', 'Pittsburgh Steelers', 'San Francisco 49ers', 'Seattle Seahawks', 'Tampa Bay Buccaneers', 'Tennessee Titans', 'Washington Commanders'],
         quickPick: true,
@@ -914,9 +916,9 @@ export const wheelTemplates: WheelTemplate[] = [
                 ]
             },
             {
-                heading: 'Spin one conference or one division',
+                heading: 'NFL team generator by conference or division',
                 paragraphs: [
-                    'Use the Conference buttons to put only the AFC or only the NFC on the wheel. Use the Division buttons to narrow it to four teams, such as the NFC North or the AFC West. Press All 32 to bring every team back.',
+                    'This NFL team generator can do more than spin all 32. Use the Conference buttons to put only the AFC or only the NFC on the wheel. Use the Division buttons to narrow it to four teams, such as the NFC North or the AFC West. Press All 32 to bring every team back.',
                     'This is handy for a division-only Madden franchise, a pick\'em game that only covers one conference, or a quick tiebreaker between rivals. You can still add your own options in Manual Entry, or delete teams from the Options list, after picking a filter.'
                 ]
             },
@@ -930,9 +932,9 @@ export const wheelTemplates: WheelTemplate[] = [
                 ]
             },
             {
-                heading: 'Run a fair team draft',
+                heading: 'Use it as a random NFL team picker for a fair draft',
                 paragraphs: [
-                    'Turn on "Exclude after spin" before the first spin. Each team leaves the wheel once it is picked, so 32 people get 32 different teams and nobody can complain about a repeat. Quick pick follows the same rule.',
+                    'To use the wheel as a random NFL team picker for a group, turn on "Exclude after spin" before the first spin. Each team leaves the wheel once it is picked, so 32 people get 32 different teams and nobody can complain about a repeat. Quick pick follows the same rule.',
                     'With fewer people than teams, decide before you start whether everyone gets one team or whether you keep spinning until the wheel is empty. Spin in front of everyone, or share your screen on a call, so the draw is in plain view.',
                     'Need to split your group into sides first? Use the [random team generator](/team-generator), then spin an NFL team for each side. Following other sports too? Try the [random NBA team generator](/wheel/nba-team) or the [MLB team wheel](/wheel/mlb-team).'
                 ]
@@ -1301,7 +1303,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 "heading": "Only want one league?",
                 "paragraphs": [
                     "Remove the teams you do not need from the options list and spin the rest. You can also press Clear All and type just your division.",
-                    "Following other sports? Try the [NBA team wheel](/wheel/nba-team) or the [NFL team wheel](/wheel/nfl-team)."
+                    "Following other sports? Try the [NBA team wheel](/wheel/nba-team) or the [NFL team wheel](/random-nfl-team-generator)."
                 ]
             }
         ],
@@ -1425,6 +1427,9 @@ export const wheelTemplates: WheelTemplate[] = [
 ];
 
 // Helper to get template by ID (Slug)
+// The canonical URL of a wheel: its own path if it has one, otherwise /wheel/{id}
+export const wheelPath = (t: Pick<WheelTemplate, 'id' | 'path'>): string => t.path ?? `/wheel/${t.id}`;
+
 export const getWheelTemplate = (slug: string): WheelTemplate | undefined => {
     return wheelTemplates.find(t => t.id === slug);
 };
