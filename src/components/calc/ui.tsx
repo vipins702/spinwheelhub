@@ -100,7 +100,7 @@ const CopyButton: React.FC<{ text: string }> = ({ text }) => {
   return (
     <button type="button" aria-label="Copy the result"
       onClick={() => navigator.clipboard?.writeText(text).then(() => { setDone(true); setTimeout(() => setDone(false), 1500) }).catch(() => { })}
-      className="rounded-lg border border-white/15 p-2 text-gray-300 transition hover:bg-white/10 hover:text-white">
+      className="rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800">
       {done ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
     </button>
   )
@@ -109,23 +109,23 @@ const CopyButton: React.FC<{ text: string }> = ({ text }) => {
 export const Result: React.FC<{
   label: string; value: string; copy?: string; note?: React.ReactNode; rows?: [string, React.ReactNode][]; error?: string; children?: React.ReactNode
 }> = ({ label, value, copy = value, note, rows, error, children }) => (
-  <div className="calc-result rounded-2xl p-5 md:p-6 text-white">
+  <div className="calc-result rounded-2xl p-5 md:p-6 text-slate-900">
     <div className="flex items-start justify-between gap-3">
-      <p className="text-sm font-medium text-violet-200">{label}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-violet-700">{label}</p>
       {!error && <CopyButton text={copy} />}
     </div>
     <div aria-live="polite">
       {error
-        ? <p className="mt-2 text-lg font-semibold text-amber-300">{error}</p>
+        ? <p className="mt-2 text-lg font-semibold text-amber-700">{error}</p>
         : <p className={`mt-1 font-bold tabular-nums break-words leading-tight ${value.length > 22 ? 'text-2xl' : value.length > 13 ? 'text-3xl' : 'text-4xl md:text-5xl'}`}>{value}</p>}
-      {!error && note && <p className="mt-2 text-sm text-gray-300">{note}</p>}
+      {!error && note && <p className="mt-2 text-sm text-slate-600">{note}</p>}
     </div>
     {!error && children && <div className="mt-5">{children}</div>}
     {!error && rows && (
-      <dl className="mt-5 divide-y divide-white/10 border-t border-white/10">
+      <dl className="mt-5 divide-y divide-slate-200 border-t border-slate-200">
         {rows.map(([k, v]) => (
           <div key={k} className="flex items-baseline justify-between gap-4 py-2.5">
-            <dt className="text-sm text-gray-300">{k}</dt>
+            <dt className="text-sm text-slate-600">{k}</dt>
             <dd className="text-right font-semibold tabular-nums">{v}</dd>
           </div>
         ))}
@@ -168,7 +168,7 @@ export const Donut: React.FC<{ part: number; label: string; caption: string }> =
         <circle cx="50" cy="50" r="42" fill="none" stroke="#a78bfa" strokeWidth="13" />
         <circle cx="50" cy="50" r="42" fill="none" stroke="#fbbf24" strokeWidth="13" strokeDasharray={`${c * Math.min(1, Math.max(0, part))} ${c}`} />
       </svg>
-      <p className="text-sm text-gray-300"><strong className="block text-xl text-amber-300">{Math.round(part * 100)}%</strong>{caption}</p>
+      <p className="text-sm text-slate-600"><strong className="block text-xl text-amber-600">{Math.round(part * 100)}%</strong>{caption}</p>
     </div>
   )
 }

@@ -479,3 +479,62 @@ Now light, matching the page. Header and footer stay dark as brand chrome.
    HTML/CSS rather than SVG specifically so it cannot overflow. Worth a look on a phone.
 3. Other 34 wheel pages still have their original short copy. The new `teamGeneratorContent` +
    `RichText` + `RelatedTools` pattern is the template for fixing them.
+
+---
+
+## 12. Light theme conversion (sitewide)
+
+The site was dark ("obsidian" background, neon-blue/purple accents) from the header, footer, legal pages, 404, the calculator hero band and the calculator dropdown all the way down. That dark chrome sat *around* pages that were already light — the wheel hero blocks, the `.post-body` articles and every calculator body all used white cards — which is why the site read as two different products stitched together.
+
+This pass moves the whole surface to one light system and keeps the saturated brand gradients only where they carry meaning.
+
+### 12.1 Design tokens (`src/index.css`)
+
+| Token | Before | After |
+| --- | --- | --- |
+| Page background | `#0a0a0f` + purple/blue radials | `#fcfbff` + two very soft brand radials (violet 10 %, blue 9 %) |
+| Body text | `gray-100` | `slate-800`; headings `slate-900` |
+| `.glass-card` | dark glass, white hairline border | `bg-white/80`, `border-slate-200/90`, backdrop blur, violet-tinted shadow |
+| `.gradient-text` | neon blue → purple on black | `purple-700 → fuchsia-600 → blue-700` (passes AA on white) |
+| `.btn-primary` | flat neon fill | `#9333ea → #7c3aed → #4f46e5`, 1px lift + violet glow on hover |
+| `.btn-secondary` | translucent white on black | white card with `slate-200` border and `slate-700` label |
+| `.calc-hero` | `#0a0a0f` with neon glow | `#f6f4ff`, violet/blue radial wash, 32px hairline grid, `#ede9fe` bottom rule |
+| `.calc-result` | `#14121f` radial | white → `#faf8ff` gradient, `#ede9fe` border, violet shadow |
+| `.wheel-text` | white on dark | **unchanged** — the wheel face keeps saturated segments, so white segment labels are still correct |
+| `.text-neon` | glow utility | removed (meaningless on white) |
+
+`::selection` and a global `:focus-visible` ring (`#9333ea`, 2px offset) were added while the base layer was open — the focus ring is visible on every interactive control for the first time.
+
+### 12.2 Chrome
+
+- **Header** — was `bg-obsidian-900/80` with a neon-blue/purple round icon and `text-gray-400` nav. Now `bg-white/85 backdrop-blur-xl`, a 2px `purple → fuchsia → blue` hairline across the very top, a squared gradient tile logo, and an active nav state of `bg-purple-50 text-purple-700` with a violet ring.
+- **Mobile overlay** — was `#06140e` near-black with a gold hover. Now white with a `slate-900`/`purple-600` condensed headline treatment, keeping the oversized type.
+- **Footer** — was `bg-obsidian-950`, `gradient-text` logo, `text-gray-400` links, neon hovers. Now white on `slate-200`, solid ink logo, `slate-600` links with `purple-700` hover, and the 15 "Popular Wheels" links retitled to uppercase micro-headings.
+- **CalculatorMenu** — dropdown panel `bg-obsidian-900 border-white/10` → white panel on `slate-200` with a soft shadow; group labels became uppercase micro-caps; current-route items get a `purple-50` pill.
+- **LanguagePicker** — switcher `text-neon-blue bg-white/10` → `purple-50` pill; inactive items `slate-600`.
+
+### 12.3 Pages
+
+- **`/privacy`, `/terms`** — `text-gray-300` bodies on a dark field → `slate-600` on `bg-white` cards with `slate-200` borders; `text-neon-blue` mail link → `purple-700`.
+- **404** — the `min-h-screen bg-gray-900` shell was the single darkest full-page surface on the site. Now `#fcfbff`; the "Popular Wheels" tiles moved from `bg-white/5` glass to white cards that lift on hover; the primary button keeps the brand gradient.
+- **25 calculator pages (`CalculatorLayout`)** — the hero band carried `text-white` plus `text-gray-300`/`gray-400` on an obsidian field. Flipped to `slate-900`/`slate-600`/`slate-500`, and `ToolIcon` dropped its `dark` prop so the icon sits in a `violet-100` chip instead of `white/10`.
+- **`/calculators` hub** — same hero flip.
+- **`calc/ui.tsx` result card** — `text-white` on the dark result card, `text-violet-200` label, `divide-white/10` rules and `text-gray-300` rows were all re-tuned to slate; the label became an uppercase micro-cap and errors moved to `amber-700`.
+- **`EverydayTools` keypad** — the `bg-black/40` display and `white/5`–`white/20` keys flipped to a white/violet display and a light keypad (digits as white keys, operators `violet-100`, `=` as the single `violet-600` accent).
+- **`MathTools` line graph** — `bg-black/30` with white gridlines → `slate-50` with `slate-900` gridlines and darker stroke colours.
+- **Wheel widgets** — the fullscreen/settings toolbar buttons were `bg-gray-600`, now light secondary buttons; the 50 %-black dialog scrims became `slate-900/60 + backdrop-blur`; the team-pick overlay became a lighter scrim so its white result card stays legible.
+- **`/secret-santa`** — *unchanged by design.* Its gift-opening stage is a purpose-built dark "theatre" with its own `santa.css` system (`.kr-*`), and it already ships a `.kr-light` variant for its articles. Everything around it is now light. Converting the stage itself is a separate job — say the word.
+
+### 12.4 The wheel itself
+
+The wheel was a flat coloured pie with a 2px `#2a1f0a` border, a blue-violet hub and a yellow/orange pointer. On a light page that read as a chart rather than a physical object. Changes, all in `SpinningWheel.tsx`:
+
+- **Brass rim** — a `conic-gradient` band (ivory → gold → bronze → ivory) scaled 1.038 behind the face, with a warm directional shadow. The wheel now has a metal edge that separates it from the page.
+- **Face** — 3px white ring instead of the dark hairline, warm `rgba(69,26,3,.30)` depth shadow.
+- **Hub** — the blue medallion became brushed brass (`#fff8dc → #f2cb63 → #cf9d24 → #8a5f16`) with inset highlight and shade, and the ✨ glyph is now dark ink so it reads on gold.
+- **Pointer** — solid `#a9761b → #f2cb63 → #fff8dc` gold gradient with a tighter warm shadow, so it still reads at the top of a saturated face.
+- **Spin button** — `purple → pink → red` is a discount-store gradient; it is now `purple-600 → fuchsia-600 → indigo-600` with a violet glow instead of a pink one.
+
+### 12.5 What did not change
+
+Routes, titles, descriptions, canonicals, hreflang, JSON-LD, the 88-URL sitemap, GA4/AdSense, prerendering and all copy are untouched. This was a presentation-layer change only: `88 pages prerendered`, `sitemap 88 <loc>`, `tsc` still the same 31 pre-existing errors in untouched files. The sweep: `grep -r "obsidian\|text-neon\|bg-neon" src/` now returns nothing.

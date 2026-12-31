@@ -42,13 +42,13 @@ export const SlopeCalculator: React.FC = () => {
         <Result label="Slope" value={s.run === 0 ? 'Undefined' : fmt(s.m)} error={same ? 'The two points are the same. Move one of them.' : ''}
           note={s.run === 0 ? 'A vertical line has no slope, because the run is zero.' : fraction ? `As a fraction: ${fraction}` : undefined}
           rows={[['Line equation', equation], ['Angle', `${fmt(s.angle, 2)}°`], ['Grade', s.run === 0 ? '-' : `${fmt(s.m * 100, 2)}%`], ['Distance between points', fmt(s.length)]]}>
-          <svg viewBox="0 0 240 240" className="mx-auto w-full max-w-[280px] rounded-xl bg-black/30" role="img" aria-label={`Line with slope ${fmt(s.m)}`}>
-            {[1, 2, 3, 4, 5, 6, 7].map(i => <path key={i} d={`M${i * 30} 0V240M0 ${i * 30}H240`} stroke="#fff" strokeOpacity=".08" />)}
-            {X(0) > 0 && X(0) < 240 && <path d={`M${X(0)} 0V240`} stroke="#fff" strokeOpacity=".35" />}
-            {Y(0) > 0 && Y(0) < 240 && <path d={`M0 ${Y(0)}H240`} stroke="#fff" strokeOpacity=".35" />}
-            <path d={`M${X(x1 - s.run * long)} ${Y(y1 - s.rise * long)}L${X(x2 + s.run * long)} ${Y(y2 + s.rise * long)}`} stroke="#a78bfa" strokeWidth="3" />
-            <path d={`M${X(x1)} ${Y(y1)}H${X(x2)}V${Y(y2)}`} fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="5 4" />
-            <circle cx={X(x1)} cy={Y(y1)} r="6" fill="#fbbf24" /><circle cx={X(x2)} cy={Y(y2)} r="6" fill="#c4b5fd" />
+          <svg viewBox="0 0 240 240" className="mx-auto w-full max-w-[280px] rounded-xl border border-slate-200 bg-slate-50" role="img" aria-label={`Line with slope ${fmt(s.m)}`}>
+            {[1, 2, 3, 4, 5, 6, 7].map(i => <path key={i} d={`M${i * 30} 0V240M0 ${i * 30}H240`} stroke="#0f172a" strokeOpacity=".10" />)}
+            {X(0) > 0 && X(0) < 240 && <path d={`M${X(0)} 0V240`} stroke="#0f172a" strokeOpacity=".30" />}
+            {Y(0) > 0 && Y(0) < 240 && <path d={`M0 ${Y(0)}H240`} stroke="#0f172a" strokeOpacity=".30" />}
+            <path d={`M${X(x1 - s.run * long)} ${Y(y1 - s.rise * long)}L${X(x2 + s.run * long)} ${Y(y2 + s.rise * long)}`} stroke="#7c3aed" strokeWidth="3" />
+            <path d={`M${X(x1)} ${Y(y1)}H${X(x2)}V${Y(y2)}`} fill="none" stroke="#d97706" strokeWidth="2" strokeDasharray="5 4" />
+            <circle cx={X(x1)} cy={Y(y1)} r="6" fill="#d97706" /><circle cx={X(x2)} cy={Y(y2)} r="6" fill="#7c3aed" />
           </svg>
         </Result>
       }

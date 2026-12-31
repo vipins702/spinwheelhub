@@ -183,7 +183,7 @@ const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = n
                             </button>
                         )}
 
-                        <button onClick={pickNow} disabled={options.length === 0} className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-gray-900 text-white text-sm font-bold disabled:opacity-50">
+                        <button onClick={pickNow} disabled={options.length === 0} className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-purple-200 bg-purple-50 px-3 py-2.5 text-sm font-bold text-purple-700 transition hover:border-purple-300 hover:bg-purple-100 disabled:opacity-50">
                             <Shuffle className="w-4 h-4" /> {t.pick}
                         </button>
                         {quickPick && <p className="text-center text-lg font-bold text-purple-700" aria-live="polite">{quickPick}</p>}

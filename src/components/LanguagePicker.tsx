@@ -36,8 +36,8 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className =
                         aria-current={isCurrent ? 'true' : undefined}
                         className={`px-2 py-1 text-xs font-semibold rounded transition-colors ${
                             isCurrent
-                                ? 'text-neon-blue bg-white/10'
-                                : 'text-gray-400 hover:text-white hover:bg-white/5'
+                                ? 'bg-purple-50 text-purple-700 ring-1 ring-purple-100'
+                                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                         }`}
                     >
                         {l.nativeName}
@@ -97,7 +97,7 @@ export const LocaleSuggestion: React.FC = () => {
     const targetName = target ? getLocaleMeta(target.code).nativeName : ''
 
     return (
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-500/20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
                 <p className="text-sm">
                     This page is also available in <strong>{targetName}</strong>.
