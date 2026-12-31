@@ -11,8 +11,10 @@
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
-    // Only the real domain reports to GA, so previews and local testing don't pollute the numbers
-    if (location.hostname === 'spinwheelhub.org') gtag('config', 'G-ZKCB7XZZGL');
+    // Only the real domain reports to GA, so previews and local testing don't pollute the numbers.
+    // send_page_view:false because this is a SPA: RouteAnalytics reports every route change,
+    // including the first one, so nothing is missed and nothing is counted twice.
+    if (location.hostname === 'spinwheelhub.org') gtag('config', 'G-ZKCB7XZZGL', { send_page_view: false });
   </script>
   <link rel="icon" type="image/svg+xml" href="/src/assets/wheel-icon.svg" />
   <link rel="apple-touch-icon" href="/wheel-icon.svg" />

@@ -9,6 +9,7 @@ import App from './App.tsx'
 import { tools } from './data/tools'
 import { loadCalculators } from './pages/calculators/load'
 import VisitTracker from './components/VisitTracker'
+import RouteAnalytics from './components/RouteAnalytics'
 import InstallPrompt from './components/InstallPrompt'
 import './index.css'
 
@@ -27,6 +28,7 @@ const start = () => ReactDOM.createRoot(document.getElementById('root')!).render
     <HelmetProvider>
       <BrowserRouter>
         {!isEmbed && <VisitTracker />}
+        {!isEmbed && <RouteAnalytics />}
         <App />
         {!isEmbed && <InstallPrompt />}
         {!isEmbed && <Analytics />}

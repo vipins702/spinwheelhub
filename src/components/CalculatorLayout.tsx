@@ -90,16 +90,16 @@ const CalculatorLayout: React.FC<{ page: Calculator; children: React.ReactNode }
         ]}
       />
 
-      <div className="calc-hero px-4 pb-28 pt-8 text-white md:pt-10">
+      <div className="calc-hero px-4 pb-28 pt-8 text-slate-900 md:pt-10">
         <div className="mx-auto max-w-5xl">
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-400">
-            <Link to="/calculators" className="hover:text-white">Calculators</Link> <span aria-hidden="true">/</span> <span className="text-gray-300">{page.name}</span>
+          <nav aria-label="Breadcrumb" className="mb-4 text-sm font-medium text-slate-500">
+            <Link to="/calculators" className="hover:text-purple-700">Calculators</Link> <span aria-hidden="true">/</span> <span className="text-slate-700">{page.name}</span>
           </nav>
           <div className="flex items-start gap-4">
-            <span className="hidden sm:block"><ToolIcon path={page.path} dark /></span>
+            <span className="hidden sm:block"><ToolIcon path={page.path} /></span>
             <div>
-              <h1 className="text-3xl font-bold leading-tight md:text-4xl">{page.h1}</h1>
-              <p className="mt-2 max-w-2xl text-gray-300 md:text-lg">{page.intro}</p>
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight md:text-4xl">{page.h1}</h1>
+              <p className="mt-2 max-w-2xl text-slate-600 md:text-lg">{page.intro}</p>
             </div>
           </div>
         </div>

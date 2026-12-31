@@ -11,6 +11,7 @@ import BlogPostPage from './pages/BlogPostPage'
 import BabyNameGeneratorWheel from './pages/BabyNameGeneratorWheel'
 import CustomWheelOfNames from './pages/CustomWheelOfNames'
 import NamePickerPage from './pages/NamePickerPage'
+import { namePickerEs } from './i18n/content/namePickerEs'
 import ClassSpinnerPage from './pages/ClassSpinnerPage'
 import CalculatorRoute from './pages/calculators/load'
 import { tools } from './data/tools'
@@ -44,6 +45,9 @@ function SiteRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/wheel/:category" element={<WheelPage />} />
         <Route path="/wheel-of-names" element={<NamePickerPage />} />
+        {/* Localised pages. Each one is a real, separately prerendered URL with its own
+            hreflang set; they are not client-side language swaps. */}
+        <Route path="/es/wheel-of-names" element={<NamePickerPage content={namePickerEs} />} />
         {['/calculators', ...tools.map(t => t.path)].map(path => <Route key="calculators" path={path} element={<CalculatorRoute />} />)}
         <Route path="/class-spinner" element={<ClassSpinnerPage />} />
         <Route path="/baby-name-wheel" element={<BabyNameGeneratorWheel />} />

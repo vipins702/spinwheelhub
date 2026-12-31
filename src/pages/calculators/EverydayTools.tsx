@@ -32,25 +32,25 @@ export const BasicCalculator: React.FC = () => {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:justify-center">
       <div className="calc-result mx-auto w-full max-w-md rounded-3xl p-4 sm:p-5">
-        <div className="mb-4 rounded-2xl bg-black/40 p-4 text-right text-white">
+        <div className="mb-4 rounded-2xl border border-violet-200 bg-gradient-to-br from-white to-violet-50 p-4 text-right text-slate-900 shadow-inner">
           <input
             ref={input} value={sum} aria-label="Sum" inputMode="none" placeholder="0" autoComplete="off" spellCheck={false}
             onChange={e => { setError(''); setSum(e.target.value.replace(/\*/g, '×').replace(/\//g, '÷').replace(/[^\d.+\-−×÷()%^√πe]/gi, '')) }}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); press('=') } else if (e.key === 'Escape') press('C') }}
-            className="w-full bg-transparent text-right text-3xl font-semibold tabular-nums outline-none placeholder:text-gray-500"
+            className="w-full bg-transparent text-right text-3xl font-semibold tabular-nums text-slate-900 outline-none placeholder:text-slate-400"
           />
-          <p className="mt-1 h-6 text-violet-200 tabular-nums" aria-live="polite">{error ? <span className="text-sm text-amber-300">{error}</span> : live && `= ${live}`}</p>
+          <p className="mt-1 h-6 text-violet-700 tabular-nums" aria-live="polite">{error ? <span className="text-sm text-amber-700">{error}</span> : live && `= ${live}`}</p>
         </div>
         <div className="mb-2 grid grid-cols-4 gap-2">
           {['√', '^', 'π', '⌫'].map(k => (
             <button key={k} type="button" onClick={() => press(k)} aria-label={{ '√': 'Square root', '^': 'Power', 'π': 'Pi', '⌫': 'Delete last' }[k]}
-              className="rounded-xl bg-white/5 py-2.5 text-lg text-gray-200 transition hover:bg-white/15 active:scale-95">{k}</button>
+              className="rounded-xl border border-violet-100 bg-white py-2.5 text-lg font-medium text-violet-700 shadow-sm transition hover:border-violet-300 hover:bg-violet-50 active:scale-95">{k}</button>
           ))}
         </div>
         <div className="grid grid-cols-4 gap-2">
           {keys.map(k => (
             <button key={k} type="button" onClick={() => press(k)}
-              className={`rounded-xl py-4 text-xl font-semibold text-white transition active:scale-95 ${k === '=' ? 'bg-violet-600 hover:bg-violet-500' : '÷×−+'.includes(k) ? 'bg-violet-500/30 hover:bg-violet-500/50' : /\d|\./.test(k) ? 'bg-white/10 hover:bg-white/20' : 'bg-white/5 text-violet-200 hover:bg-white/15'}`}>
+              className={`rounded-xl py-4 text-xl font-semibold shadow-sm transition active:scale-95 ${k === '=' ? 'bg-violet-600 text-white hover:bg-violet-700' : '÷×−+'.includes(k) ? 'bg-violet-100 text-violet-800 hover:bg-violet-200' : /\d|\./.test(k) ? 'border border-slate-200 bg-white text-slate-900 hover:bg-slate-50' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}>
               {k}
             </button>
           ))}
@@ -130,7 +130,7 @@ export const PercentageCalculator: React.FC = () => {
         <Result label={m.label} value={`${fmt(show)}${m.unit}`} error={Number.isFinite(m.answer) ? '' : 'You cannot divide by zero. Change the numbers.'}>
           {Number.isFinite(share) && share >= 0 && (
             <div>
-              <div className="h-4 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-amber-400 transition-all" style={{ width: `${Math.min(100, share)}%` }} /></div>
+              <div className="h-4 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all" style={{ width: `${Math.min(100, share)}%` }} /></div>
               <p className="mt-2 text-sm text-gray-300">{share <= 100 ? `The gold part is ${fmt(share, 1)}% of the bar.` : 'More than the whole bar.'}</p>
             </div>
           )}
@@ -178,7 +178,7 @@ export const AgeCalculator: React.FC = () => {
           ] : []}>
           {age && (
             <div>
-              <div className="h-4 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-amber-400" style={{ width: `${100 - Math.min(365, age.daysToBirthday) / 365 * 100}%` }} /></div>
+              <div className="h-4 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" style={{ width: `${100 - Math.min(365, age.daysToBirthday) / 365 * 100}%` }} /></div>
               <p className="mt-2 text-sm text-gray-300">{age.daysToBirthday === 0 ? `Happy birthday number ${age.turning}!` : `On the way to ${age.turning}: ${longDate(age.nextBirthday)}`}</p>
             </div>
           )}

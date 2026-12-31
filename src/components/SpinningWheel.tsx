@@ -1,3 +1,4 @@
+import { EN_WHEEL, type WheelLabels } from '../i18n/labels'
 
 import SupportButton from './SupportButton'
 import React, { useState, useRef, useEffect } from 'react'
@@ -37,6 +38,8 @@ interface SpinningWheelProps {
   enableSound?: boolean
   customizable?: boolean
   idleSpin?: boolean
+  /** Override the control copy for a localised page */
+  labels?: Partial<WheelLabels>
 }
 
 const SpinningWheel: React.FC<SpinningWheelProps> = ({
@@ -48,8 +51,10 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
   showControls = true,
   enableSound = false,
   customizable = true,
-  idleSpin = false
+  idleSpin = false,
+  labels
 }) => {
+  const t = { ...EN_WHEEL, ...labels }
   const uid = React.useId().replace(/[^a-zA-Z0-9]/g, '')
   const [isSpinning, setIsSpinning] = useState(false)
   const [result, setResult] = useState<WheelOption | null>(null)
@@ -534,6 +539,19 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
           }}
         />
 
+        {/* Brass rim — makes the face read as a real prize wheel, not a flat pie chart */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full"
+          style={{
+            transform: 'scale(1.038)',
+            background:
+              'conic-gradient(from 210deg, #fdf3cf 0deg, #e2b84e 42deg, #a9761b 112deg, #f8e6a8 182deg, #cb952b 248deg, #8a5f16 302deg, #fdf3cf 360deg)',
+            boxShadow:
+              '0 22px 44px -16px rgba(69, 26, 3, 0.38), 0 3px 8px rgba(69, 26, 3, 0.22)'
+          }}
+        />
+
         {/* Canvas layers */}
         <canvas
           ref={sparkleCanvasRef}
@@ -557,18 +575,19 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
             style={{
               width: Math.max(size * 0.045, 20),
               height: Math.max(size * 0.08, 32),
-              filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.5))'
+              filter: 'drop-shadow(0 5px 10px rgba(69,26,3,0.45))'
             }}
           >
             <div
-              className="absolute inset-0 bg-gradient-to-b from-yellow-400 to-orange-500 transform rotate-180"
+              className="absolute inset-0 transform rotate-180"
               style={{
                 clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-                borderRadius: '2px'
+                borderRadius: '2px',
+                background: 'linear-gradient(180deg, #a9761b 0%, #f2cb63 45%, #fff8dc 100%)'
               }}
             />
             <div
-              className="absolute inset-0 bg-gradient-to-b from-white to-yellow-200 transform rotate-180 opacity-50"
+              className="absolute inset-0 transform rotate-180 opacity-60"
               style={{
                 clipPath: 'polygon(50% 0%, 25% 75%, 75% 75%)'
               }}
@@ -585,8 +604,8 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
           style={{
             width: size,
             height: size,
-            border: `${Math.max(size * 0.006, 2)}px solid #2a1f0a`,
-            filter: 'drop-shadow(0 12px 30px rgba(0,0,0,0.35))',
+            border: `${Math.max(size * 0.008, 3)}px solid #ffffff`,
+            filter: 'drop-shadow(0 10px 26px rgba(69,26,3,0.30))',
             transformOrigin: '50% 50%',   // ensure center rotation
             willChange: 'transform'      // hint for smoother animation
           }}
@@ -755,14 +774,15 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
             style={{
               width: Math.max(size * 0.1, 40),
               height: Math.max(size * 0.1, 40),
-              background: 'radial-gradient(circle at 35% 30%, #8b9cf7 0%, #667eea 45%, #4c3a8f 100%)',
-              border: `${Math.max(size * 0.003, 2)}px solid #ffd700`,
-              boxShadow: 'inset 0 -3px 8px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.4)'
+              background:
+                'radial-gradient(circle at 34% 26%, #fff8dc 0%, #f2cb63 36%, #cf9d24 68%, #8a5f16 100%)',
+              border: `${Math.max(size * 0.003, 2)}px solid #fff6d5`,
+              boxShadow:
+                'inset 0 -3px 9px rgba(90, 60, 0, 0.38), inset 0 3px 7px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(69, 26, 3, 0.32)'
             }}
           >
             <div
-              className="text-white font-bold"
-              style={{ fontSize: Math.max(size * 0.03, 16) }}
+              style={{ fontSize: Math.max(size * 0.03, 16), color: '#4a3203' }}
             >
               ✨
             </div>
@@ -772,10 +792,10 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
 
       {/* Settings Panel */}
       {showSettings && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-4 border-b">
-              <h3 className="text-lg font-bold text-gray-900">Wheel Settings</h3>
+              <h3 className="text-lg font-bold text-gray-900">{t.wheelSettings}</h3>
               <button
                 onClick={() => setShowSettings(false)}
                 className="p-2 hover:bg-gray-100 rounded-full transition-colors"
@@ -787,22 +807,22 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
             <div className="p-4 space-y-6">
               {/* During Spin Tab */}
               <div>
-                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">During spin</h4>
+                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">{t.duringSpin}</h4>
 
                 {/* Sound Settings */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700">Sound</label>
+                    <label className="text-sm font-medium text-gray-700">{t.sound}</label>
                     <div className="flex items-center space-x-2">
                       <select
                         value={soundType}
                         onChange={(e) => setSoundType(e.target.value)}
                         className="text-sm border border-gray-300 rounded px-2 py-1"
                       >
-                        <option>Ticking sound</option>
-                        <option>Click sound</option>
-                        <option>Bell sound</option>
-                        <option>None</option>
+                        <option value="Ticking sound">{t.soundTicking}</option>
+                        <option value="Click sound">{t.soundClick}</option>
+                        <option value="Bell sound">{t.soundBell}</option>
+                        <option value="None">{t.soundNone}</option>
                       </select>
                       <button className="p-1 hover:bg-gray-100 rounded">
                         <Play className="w-4 h-4" />
@@ -816,7 +836,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
                   {/* Volume Slider */}
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium text-gray-700">Volume</label>
+                      <label className="text-sm font-medium text-gray-700">{t.volume}</label>
                       <Volume2 className="w-4 h-4 text-gray-500" />
                     </div>
                     <div className="flex items-center space-x-3">
@@ -849,7 +869,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
 
               {/* Display Options */}
               <div>
-                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">Appearance</h4>
+                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">{t.appearance}</h4>
                 <div className="space-y-3">
                   <label className="flex items-center space-x-3">
                     <input
@@ -858,7 +878,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
                       onChange={(e) => setDisplayDuplicates(e.target.checked)}
                       className="w-4 h-4 text-blue-600 rounded"
                     />
-                    <span className="text-sm">Display duplicates</span>
+                    <span className="text-sm">{t.displayDuplicates}</span>
                   </label>
 
                   <label className="flex items-center space-x-3">
@@ -868,7 +888,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
                       onChange={(e) => setSpinSlowly(e.target.checked)}
                       className="w-4 h-4 text-blue-600 rounded"
                     />
-                    <span className="text-sm">Spin slowly</span>
+                    <span className="text-sm">{t.spinSlowly}</span>
                   </label>
 
                   <label className="flex items-center space-x-3">
@@ -878,14 +898,14 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
                       onChange={(e) => setClappingSound(e.target.checked)}
                       className="w-4 h-4 text-blue-600 rounded"
                     />
-                    <span className="text-sm">Clapping sound on result</span>
+                    <span className="text-sm">{t.clapping}</span>
                   </label>
                 </div>
               </div>
 
               {/* Spin Time */}
               <div>
-                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">Spin time (seconds)</h4>
+                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">{t.spinTime}</h4>
                 <div className="space-y-2">
                   <input
                     type="range"
@@ -912,8 +932,8 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
 
               {/* Max Visible Names */}
               <div>
-                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">Max number of names visible on the wheel</h4>
-                <p className="text-xs text-gray-600 mb-3">All names in the text-box have the same chance of winning, regardless of this value.</p>
+                <h4 className="font-semibold text-gray-800 mb-4 pb-2 border-b">{t.maxNames}</h4>
+                <p className="text-xs text-gray-600 mb-3">{t.maxNamesNote}</p>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
                     <span className="text-xs text-gray-500 w-6">4</span>
@@ -949,7 +969,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
               <div className="flex space-x-3 pt-4 border-t">
                 <button
                   onClick={() => setShowSettings(false)}
-                  className="flex-1 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors"
+                  className="flex-1 rounded-lg border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
                 >
                   Cancel
                 </button>
@@ -967,11 +987,11 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
 
       {/* Result Popup Modal */}
       {showResultPopup && result && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full max-h-full overflow-y-auto p-6 text-center transform transition-all duration-300 scale-100">
             <div className="text-6xl mb-4 animate-pulse">🎉</div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-2">Congratulations!</h3>
-            <p className="text-lg text-gray-600 mb-4">The winner is:</p>
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">{t.congratulations}</h3>
+            <p className="text-lg text-gray-600 mb-4">{t.winnerIs}</p>
             <div className="text-3xl font-bold text-purple-600 mb-4 p-4 bg-purple-50 rounded-xl border-2 border-purple-200 animate-pulse">
               {result.text}
             </div>
@@ -980,7 +1000,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
             )}
             {result.meaning && (
               <div className="text-base text-gray-600 mb-4 p-3 bg-gray-50 rounded-lg border italic">
-                <span className="font-semibold">Meaning:</span> {result.meaning}
+                <span className="font-semibold">{t.meaning}</span> {result.meaning}
               </div>
             )}
             <div className="flex flex-col space-y-3">
@@ -992,21 +1012,21 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
                 disabled={isSpinning}
                 className="w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-lg transition-all duration-200 font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
               >
-                🎯 Spin Again
+                {t.spinAgain}
               </button>
               {!window.location.pathname.startsWith('/embed/') && (
                 <button
                   onClick={shareResult}
                   className="w-full px-6 py-3 bg-white hover:bg-purple-50 text-purple-700 rounded-lg transition-colors font-medium border border-purple-300"
                 >
-                  {shareNote || 'Share this result'}
+                  {shareNote || t.shareResult}
                 </button>
               )}
               <button
                 onClick={() => setShowResultPopup(false)}
                 className="w-full px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors font-medium border border-gray-300"
               >
-                Close
+                {t.close}
               </button>
               {!window.location.pathname.startsWith('/embed/') && <SupportButton place="wheel_result" />}
             </div>
@@ -1020,18 +1040,18 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowSettings(true)}
-            className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors flex items-center space-x-2"
+            className="flex items-center space-x-2 rounded-lg border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
           >
             <Settings className="w-4 h-4" />
-            <span>Settings</span>
+            <span>{t.settings}</span>
           </button>
           <button
             onClick={toggleFullscreen}
-            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen (great for classrooms)'}
-            className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors flex items-center space-x-2"
+            title={isFullscreen ? t.exitFullscreenTitle : t.fullscreenTitle}
+            className="flex items-center space-x-2 rounded-lg border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
           >
             {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
-            <span>{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
+            <span>{isFullscreen ? t.exit : t.fullscreen}</span>
           </button>
         </div>
 
@@ -1039,12 +1059,12 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
           onClick={spinWheel}
           disabled={isSpinning}
           className={`px-6 md:px-8 py-3 md:py-4 rounded-full font-bold text-white text-base md:text-lg transition-all duration-300 transform ${isSpinning
-            ? 'bg-gray-400 cursor-not-allowed scale-95'
-            : 'bg-gradient-to-r from-purple-600 via-pink-600 to-red-600 hover:from-purple-700 hover:via-pink-700 hover:to-red-700 hover:scale-105 shadow-lg hover:shadow-xl'
+            ? 'cursor-not-allowed bg-slate-300 scale-95'
+            : 'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 hover:from-purple-700 hover:via-fuchsia-700 hover:to-indigo-700 hover:scale-105 shadow-lg hover:shadow-xl'
             }`}
           style={{
             minWidth: '200px',
-            boxShadow: isSpinning ? 'none' : '0 8px 25px rgba(147, 51, 234, 0.3)'
+            boxShadow: isSpinning ? 'none' : '0 12px 28px -10px rgba(124, 58, 237, 0.6)'
           }}
         >
           {isSpinning ? (
@@ -1055,7 +1075,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
           ) : (
             <span className="flex items-center space-x-2">
               <span>🎯</span>
-              <span>Spin the Wheel!</span>
+              <span>{t.spin}</span>
               <span>✨</span>
             </span>
           )}

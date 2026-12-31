@@ -159,7 +159,7 @@ const TeamWheel: React.FC<Props> = ({ names, team, onPick, onFillRest }) => {
             </div>
 
             {picked && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden rounded-xl bg-black/40 p-4" role="alertdialog" aria-label={`${picked} joins ${team.title}`}>
+                <div className="absolute inset-0 z-10 flex items-center justify-center overflow-hidden rounded-xl bg-slate-900/35 backdrop-blur-[2px] p-4" role="alertdialog" aria-label={`${picked} joins ${team.title}`}>
                     {CONFETTI.map((c, i) => (
                         <motion.span key={i} aria-hidden="true" className="absolute top-0 w-2 h-3 rounded-sm" style={{ left: `${c.left}%`, backgroundColor: c.color }} initial={{ y: -20, rotate: 0 }} animate={{ y: 600, rotate: 540 }} transition={{ duration: 2, delay: c.delay, ease: 'easeIn' }} />
                     ))}

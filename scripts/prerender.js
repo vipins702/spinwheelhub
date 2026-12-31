@@ -15,14 +15,16 @@ const template = readFileSync(resolve(dist, 'index.html'), 'utf8')
 writeFileSync(resolve(dist, 'shell.html'), template)
 
 const pageFor = (route) => {
-    const { html, head } = render(route)
+    const { html, head, htmlAttributes } = render(route)
     if (!head.includes('<title')) throw new Error(`${route} rendered no title`)
-    return {
-        head,
-        page: template
-            .replace(/<title>.*?<\/title>/s, () => head)
-            .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
-    }
+    let page = template
+        .replace(/<title>.*?<\/title>/s, () => head)
+        .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
+
+    // Each page declares its own language, so /es/ pages are not announced as English
+    if (htmlAttributes) page = page.replace(/<html[^>]*>/, () => `<html ${htmlAttributes}>`)
+
+    return { head, page }
 }
 
 for (const route of routes) {

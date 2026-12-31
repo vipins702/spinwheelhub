@@ -21,7 +21,7 @@ const CalculatorsHubPage: React.FC = () => {
           itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://spinwheelhub.org${t.path}` }))
         }}
       />
-      <div className="calc-hero px-4 pb-16 pt-12 text-center text-white">
+      <div className="calc-hero px-4 pb-16 pt-12 text-center text-slate-900">
         <h1 className="text-4xl font-bold md:text-5xl">Free online calculators</h1>
         <p className="mx-auto mt-3 max-w-xl text-lg text-gray-300">Pick a tool, move the sliders, and see how the answer was made.</p>
         <label className="relative mx-auto mt-7 block max-w-md">

@@ -249,13 +249,13 @@ const BabyNameGeneratorWheel: React.FC = () => {
         <meta property="og:description" content="Spin the wheel to pick the perfect baby name! Popular names with SpinWheelHub's easy-to-use baby name generator." />
         <meta property="og:url" content="https://spinwheelhub.org/baby-name-wheel" />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+        <meta property="og:image" content="https://spinwheelhub.org/og-image.png" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Baby Name Spin Wheel | SpinWheelHub" />
         <meta name="twitter:description" content="Find the perfect baby name with our spinning wheel generator!" />
-        <meta name="twitter:image" content="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop" />
+        <meta name="twitter:image" content="https://spinwheelhub.org/og-image.png" />
         
         {/* Structured Data */}
         <script type="application/ld+json">

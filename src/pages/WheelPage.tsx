@@ -8,6 +8,7 @@ import SEOHead from '../components/SEOHead'
 import NotFoundPage from './NotFoundPage'
 import EmbedCode from '../components/EmbedCode'
 import HexColorBox from '../components/HexColorBox'
+import RelatedTools, { POPULAR_TOOLS } from '../components/RelatedTools'
 
 interface WheelOption {
   id: string
@@ -227,7 +228,7 @@ const WheelPage: React.FC = () => {
         title={currentCategory.seoTitle}
         description={currentCategory.description}
         keywords={currentCategory.keywords}
-        image="https://images.pexels.com/photos/1111597/pexels-photo-1111597.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop"
+        image="https://spinwheelhub.org/og-image.png"
         schema={[
           {
             "@context": "https://schema.org",
@@ -242,6 +243,15 @@ const WheelPage: React.FC = () => {
               "price": "0",
               "priceCurrency": "USD"
             }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spinwheelhub.org/" },
+              { "@type": "ListItem", "position": 2, "name": "All Wheels", "item": "https://spinwheelhub.org/hub" },
+              { "@type": "ListItem", "position": 3, "name": currentCategory.title + " Wheel", "item": `https://spinwheelhub.org/wheel/${category}` }
+            ]
           },
           {
             "@context": "https://schema.org",
@@ -690,15 +700,23 @@ const WheelPage: React.FC = () => {
           </div>
         </section>
 
-        {/* FAQ Section with Schema */}
-        <section className="bg-obsidian-800/50 py-12 px-4 border-t border-white/5">
+        <div className="max-w-4xl mx-auto px-4 pb-12">
+          <RelatedTools
+            tools={POPULAR_TOOLS.filter(tool => tool.to !== `/wheel/${category}`)}
+            heading="More free tools"
+          />
+        </div>
+
+        {/* FAQ Section with Schema. Light, to match the page it sits on: this used to be a
+            dark slab at the bottom of an otherwise light page. */}
+        <section className="py-12 px-4 bg-white border-t border-purple-100">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-8 gradient-text">Frequently Asked Questions</h2>
-            <div className="space-y-6">
+            <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-8">Frequently asked questions</h2>
+            <div className="space-y-4">
               {faqs.map((faq, i) => (
-                <div key={i} className="glass-card p-6 rounded-xl">
-                  <h3 className="text-xl font-semibold text-neon-blue mb-2">{faq.q}</h3>
-                  <p className="text-gray-300">{faq.a}</p>
+                <div key={i} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{faq.q}</h3>
+                  <p className="text-gray-700 leading-relaxed">{faq.a}</p>
                 </div>
               ))}
             </div>
