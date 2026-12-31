@@ -4,7 +4,7 @@ import NamePickerPage, { NamePickerContent } from './NamePickerPage'
 // The name picker tool with its own saved list and copy written for teachers
 const content: NamePickerContent = {
     path: '/class-spinner',
-    seoTitle: 'Class Spinner: Random Student Picker Wheel for Teachers',
+    seoTitle: 'Class Spinner - Random Student Picker for Teachers',
     description: 'Free class spinner for teachers. Paste your class list, spin to pick a student and take them off the wheel until everyone has had a turn.',
     keywords: 'class spinner, classroom spinner, random student picker, student picker wheel, spinner for teachers',
     h1: 'Class Spinner',

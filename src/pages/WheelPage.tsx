@@ -617,6 +617,22 @@ const WheelPage: React.FC = () => {
           </section>
         )}
 
+        {/* Full option list as real HTML (e.g. A to Z on the letter wheel), so crawlers
+            and readers see every option without running the wheel */}
+        {template?.optionGrid && template.options.length > 0 && (
+          <section className="py-12 px-4 bg-white border-t border-purple-100" aria-labelledby="option-grid">
+            <div className="max-w-3xl mx-auto">
+              <h2 id="option-grid" className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{template.optionGrid.heading}</h2>
+              <p className="text-gray-700 leading-relaxed mb-6">{template.optionGrid.note}</p>
+              <ul className="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-[repeat(13,minmax(0,1fr))] gap-2" aria-label={`All ${template.options.length} options on the wheel`}>
+                {template.options.map(opt => (
+                  <li key={opt} className="flex items-center justify-center h-12 rounded-lg border border-purple-200 bg-purple-50 text-lg font-bold text-purple-900">{opt}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         {/* How to Use Section - NEW */}
         <section className="py-12 px-4 bg-gradient-to-br from-white to-purple-50 border-t border-purple-100">
           <div className="max-w-4xl mx-auto">

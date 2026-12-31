@@ -170,7 +170,7 @@ const GiveawayHost: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Giveaway Winner Picker: Spin to Pick a Random Winner | SpinWheelHub"
+                title="Giveaway Picker - Pick a Random Raffle Winner"
                 description="Free giveaway winner picker. Paste your entries or comments, spin the wheel to choose a random winner, and save a proof link with a time stamp."
                 keywords="giveaway winner picker, random winner generator, comment picker, raffle picker, instagram giveaway picker"
                 schema={{

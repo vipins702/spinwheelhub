@@ -23,9 +23,9 @@
     background-attachment: fixed;
   }
 
-  h1, h2, h3, h4 {
-    @apply text-slate-900;
-  }
+  /* No global heading colour here on purpose. A colour set on h1-h4 beats the
+     text-white a dark section puts on its parent, which turned hero headings
+     black on purple. Headings inherit from their section (body is slate-800). */
 
   ::selection {
     background: #e9d5ff;

@@ -81,13 +81,13 @@ const BlogPostPage: React.FC = () => {
                             alt={post.imageAlt || post.title}
                             className="w-full h-full object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/10 flex items-end">
                             <div className="p-8 text-white w-full">
                                 <div className="flex items-center space-x-4 text-sm font-medium mb-3 opacity-90">
                                     <span className="bg-purple-600 px-3 py-1 rounded-full">{post.category}</span>
                                     <span className="flex items-center"><Clock className="w-4 h-4 mr-1" /> {post.readTime}</span>
                                 </div>
-                                <h1 className="text-3xl md:text-4xl font-bold leading-tight mb-2">
+                                <h1 className="text-3xl md:text-4xl font-bold leading-tight mb-2 text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
                                     {post.title}
                                 </h1>
                             </div>

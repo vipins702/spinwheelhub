@@ -75,7 +75,7 @@ const RockPaperScissorsPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Rock Paper Scissors Online: Play vs Computer | SpinWheelHub"
+                title="Rock Paper Scissors vs Computer - Free Online"
                 description="Play rock paper scissors online against the computer. Free, no download. Keep score, play best of 3 or best of 5, and use R, P and S on your keyboard."
                 keywords="rock paper scissors online, rock paper scissors, play rock paper scissors, rock paper scissors game, rock paper scissors vs computer"
                 schema={[

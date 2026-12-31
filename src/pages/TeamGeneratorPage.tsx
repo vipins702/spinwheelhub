@@ -136,7 +136,7 @@ const TeamGeneratorPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Random Team Generator — Split Into Fair Random Teams | SpinWheelHub"
+                title="Random Team Generator - Fair Teams & Groups, Free"
                 description="Free random team generator: paste your names and split them into balanced teams or groups instantly. Pick captains, add fun team names, or spin a wheel to draw them. No sign-up."
                 keywords="random team generator, team generator, team randomizer, random group generator, spin wheel team generator, random team name generator, split into teams, team shuffle"
                 image="https://spinwheelhub.org/og-team-generator.png"

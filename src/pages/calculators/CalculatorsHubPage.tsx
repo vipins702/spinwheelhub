@@ -23,7 +23,7 @@ const CalculatorsHubPage: React.FC = () => {
       />
       <div className="calc-hero px-4 pb-16 pt-12 text-center text-slate-900">
         <h1 className="text-4xl font-bold md:text-5xl">Free online calculators</h1>
-        <p className="mx-auto mt-3 max-w-xl text-lg text-gray-300">Pick a tool, move the sliders, and see how the answer was made.</p>
+        <p className="mx-auto mt-3 max-w-xl text-lg text-slate-600">Pick a tool, move the sliders, and see how the answer was made.</p>
         <label className="relative mx-auto mt-7 block max-w-md">
           <span className="sr-only">Search calculators</span>
           <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />

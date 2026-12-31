@@ -13,6 +13,7 @@ export interface WheelTemplate {
     details?: string[]; // Longer text shown with the result, in the same order as options
     about?: { heading: string; paragraphs: string[] }[]; // Unique on-page content (avoids duplicate pages). Supports [text](/path) internal links.
     faqs?: { q: string; a: string }[]; // Page-specific FAQ (replaces the generic one)
+    optionGrid?: { heading: string; note: string }; // Lists every default option as server-rendered chips, so the full set is in the HTML before the wheel loads
 }
 
 export const wheelTemplates: WheelTemplate[] = [
@@ -271,7 +272,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'coin-flip',
         title: 'Heads or Tails (Coin Flip)',
         h1: 'Flip a Coin Online',
-        seoTitle: 'Heads or Tails Wheel | Coin Flip Simulator | SpinWheelHub',
+        seoTitle: 'Flip a Coin - Heads or Tails Online, Free',
         description: 'Flip a coin online with the heads or tails wheel. A fair 50/50 coin toss for settling bets, picking who goes first or making a quick choice.',
         definition: 'The Heads or Tails Wheel works like a real coin toss: two equal halves, so Heads and Tails each have a 50% chance.',
         keywords: 'coin flip, heads or tails, coin toss, flip a coin, flip a coin online, coin flip simulator',
@@ -304,7 +305,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'dice-roll',
         title: 'Dice Roll (D6)',
         h1: 'Roll a Die (D6) Online',
-        seoTitle: 'Roll a Die Wheel | Virtual Dice Roller | SpinWheelHub',
+        seoTitle: 'Roll a Dice Online - Free Virtual Dice Roller',
         description: 'Roll a six-sided die online. Lost the dice for your board game? Spin the D6 wheel for a fair 1 to 6. Free, works on any phone or computer.',
         definition: 'A Virtual Dice Roller Wheel works like a standard six-sided die (D6): six equal slices, so each number from 1 to 6 has the same chance.',
         keywords: 'dice roll, roll a die, dice roller, virtual dice, d6 roller, roll dice online',
@@ -472,7 +473,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'random-pokemon',
         title: 'Random Pokemon',
         h1: 'Random Pokemon Generator: Spin for a Pokemon',
-        seoTitle: 'Random Pokemon Generator: Spin All 251 (Gen 1 & 2) | SpinWheelHub',
+        seoTitle: 'Random Pokemon Generator - All 251 (Gen 1 & 2)',
         description: 'Spin the wheel to get a random Pokemon from Gen 1 and Gen 2 (Kanto and Johto, 251 Pokemon). Use it for Nuzlocke runs, draft games, drawing ideas and trivia.',
         definition: 'This Random Pokemon Generator is a wheel with all 251 Pokemon from the first two generations (Kanto and Johto). Each spin picks one at random.',
         keywords: 'random pokemon generator, random pokemon, pokemon wheel, random pokemon wheel, pokemon picker, gen 1 pokemon generator',
@@ -508,7 +509,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'truth-or-dare',
         title: 'Truth or Dare',
         h1: 'Truth or Dare Wheel: Spin for Truth or Dare',
-        seoTitle: 'Truth or Dare Spin the Wheel: Free Online | SpinWheelHub',
+        seoTitle: 'Truth or Dare Wheel - Free Online Party Game',
         description: 'Play truth or dare with a wheel. Spin to get Truth or Dare, then use our list of clean questions and dares. Great for sleepovers and parties.',
         definition: 'The Truth or Dare Wheel is a two-slice spinner that decides whether you answer a truth or do a dare.',
         keywords: 'truth or dare wheel, truth or dare generator, truth or dare online, truth or dare questions, spin the wheel truth or dare',
@@ -581,7 +582,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'what-for-dinner',
         title: 'What\'s for Dinner?',
         h1: 'What\'s for Dinner? Random Food Generator Wheel',
-        seoTitle: 'Food Wheel Spin: What\'s for Dinner? | SpinWheelHub',
+        seoTitle: 'Dinner Spinner Wheel - What Should I Eat Tonight?',
         description: 'Can\'t decide what to eat? Spin the food wheel and let it pick dinner for you: pizza, sushi, tacos, curry and more. Add your own meals or favorite restaurants.',
         definition: 'The What\'s for Dinner Wheel is a random food generator. Spin it and it picks a meal or cuisine for you, so you can stop arguing and start eating.',
         keywords: 'random food generator, food wheel, what\'s for dinner generator, dinner wheel, random dinner picker, what to eat',
@@ -691,12 +692,16 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'random-letter',
         title: 'Random Letter',
         h1: 'Random Letter Generator: Spin the Alphabet Wheel',
-        seoTitle: 'Random Letter Generator: A–Z Alphabet Wheel | SpinWheelHub',
+        seoTitle: 'Random Letter Generator - A to Z Alphabet Wheel',
         description: 'Spin the alphabet wheel to pick a random letter from A to Z. A free random letter generator for word games, Scattergories, classrooms and spelling practice.',
         definition: 'A Random Letter Generator is an alphabet wheel with 26 equal slices, one for each letter from A to Z, that picks one letter at random.',
         keywords: 'random letter generator, alphabet wheel, random letter wheel, letter picker, abc spinner',
         category: 'Education',
         options: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+        optionGrid: {
+            heading: 'Every letter, one equal chance',
+            note: 'The wheel holds all 26 letters of the English alphabet. Each letter has an equal 1 in 26 chance on every spin, which is about 3.8%.'
+        },
         about: [
             {
                 heading: 'How the random letter generator works',
@@ -933,7 +938,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'pictionary-words',
         title: 'Pictionary Words',
         h1: 'Pictionary Word Generator: Spin a Word to Draw',
-        seoTitle: 'Pictionary Word Generator: Spin a Word to Draw | SpinWheelHub',
+        seoTitle: 'Pictionary Spin the Wheel - 60 Words to Draw',
         description: 'Spin the Pictionary word generator for a random word to draw. 60 fun, drawable words for game night, classrooms and online drawing games.',
         definition: 'A Pictionary Word Generator is a spinning wheel of easy-to-draw words that picks a random word for the drawer to sketch while others guess.',
         keywords: 'pictionary word generator, pictionary words, random drawing word, pictionary wheel, things to draw generator',
@@ -1270,7 +1275,7 @@ export const wheelTemplates: WheelTemplate[] = [
         id: 'decision-wheel',
         "title": "Decision",
         "h1": "Decision Wheel: Let the Spin Choose",
-        "seoTitle": "Spin Wheel Decision Maker: Free Choice Wheel | SpinWheelHub",
+        "seoTitle": "Decision Wheel - Spin to Decide, Free Choice Wheel",
         "description": "Cannot decide? Type your choices into the decision wheel and spin. A free choice wheel for plans, meals, tasks and friendly arguments.",
         "definition": "A decision wheel picks one of your choices at random, with the same chance for each.",
         "keywords": "spin wheel decision maker, choice wheel spin, spin wheel chooser, decision wheel",
