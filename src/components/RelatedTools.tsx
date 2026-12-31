@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Users, Shuffle, School, Gift, Trophy, Hash, Grid, ArrowRight } from 'lucide-react'
+import { Users, Shuffle, School, Gift, Trophy, Hash, Grid, ArrowRight, Brain, Type, Pencil, HelpCircle, Drama, Flag } from 'lucide-react'
 
 export interface RelatedTool {
     to: string
@@ -26,6 +26,24 @@ export const TEAM_RELATED: RelatedTool[] = [
     { to: '/giveaway', name: 'Giveaway picker', blurb: 'Pick a winner from a list of entries, with a record of the draw.', icon: Trophy },
     { to: '/number-wheel', name: 'Number wheel', blurb: 'Random numbers for raffles, bingo and scorekeeping.', icon: Hash },
     { to: '/wheel/yes-no', name: 'Yes or no wheel', blurb: 'Settle a two-way decision in one spin.', icon: Shuffle },
+]
+
+export const TRIVIA_RELATED: RelatedTool[] = [
+    { to: '/team-generator', name: 'Random team generator', blurb: 'Split the room into fair quiz teams before the first question.', icon: Shuffle },
+    { to: '/wheel/random-question', name: 'Random question wheel', blurb: 'Conversation questions with no right answer, for icebreakers.', icon: HelpCircle },
+    { to: '/wheel/truth-or-dare', name: 'Truth or dare wheel', blurb: 'A party game wheel for after the quiz.', icon: Drama },
+    { to: '/wheel/charades', name: 'Charades generator', blurb: 'Random words and films to act out for your team.', icon: Users },
+    { to: '/random-noun-generator', name: 'Random noun generator', blurb: 'Random words for Pictionary, word games and writing prompts.', icon: Type },
+    { to: '/wheel/nfl-team', name: 'Random NFL team generator', blurb: 'Spin all 32 NFL teams, or one conference or division.', icon: Flag },
+]
+
+export const NOUN_RELATED: RelatedTool[] = [
+    { to: '/wheel/pictionary-words', name: 'Pictionary word generator', blurb: 'Ready-made words to draw, sorted by difficulty.', icon: Pencil },
+    { to: '/wheel/drawing-ideas', name: 'Drawing ideas wheel', blurb: 'Spin for something to draw when you are stuck.', icon: Pencil },
+    { to: '/wheel/random-letter', name: 'Random letter wheel', blurb: 'Pick a starting letter for word games and Scattergories.', icon: Type },
+    { to: '/wheel/charades', name: 'Charades generator', blurb: 'Random things to act out, without saying a word.', icon: Users },
+    { to: '/random-trivia-generator', name: 'Random trivia generator', blurb: 'Over 300 trivia questions with flip-card answers.', icon: Brain },
+    { to: '/wheel/random-animal', name: 'Random animal wheel', blurb: 'Spin for an animal to draw, research or act out.', icon: Grid },
 ]
 
 /**

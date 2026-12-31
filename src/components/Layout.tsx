@@ -202,6 +202,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 <li><Link to="/wheel/pictionary-words" className="text-slate-600 transition-colors hover:text-purple-700">Pictionary Words</Link></li>
                 <li><Link to="/wheel/charades" className="text-slate-600 transition-colors hover:text-purple-700">Charades</Link></li>
                 <li><Link to="/wheel/what-for-dinner" className="text-slate-600 transition-colors hover:text-purple-700">Dinner Idea</Link></li>
+                <li><Link to="/random-trivia-generator" className="text-slate-600 transition-colors hover:text-purple-700">Random Trivia Generator</Link></li>
+                <li><Link to="/random-noun-generator" className="text-slate-600 transition-colors hover:text-purple-700">Random Noun Generator</Link></li>
               </ul>
             </div>
           </div>

@@ -373,12 +373,16 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
 
     triggerSparkles()
 
+    // People who ask their device for less motion get a short, gentle turn instead of a long spin
+    const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const duration = reduceMotion ? Math.min(spinTime, 0.8) : spinTime
+
     // Play ticking sounds during spin
     const tickInterval = setInterval(() => {
       playTickingSound()
     }, 200)
 
-    setTimeout(() => clearInterval(tickInterval), (spinTime * 1000 * 0.8))
+    setTimeout(() => clearInterval(tickInterval), (duration * 1000 * 0.8))
 
     // Use visible options for both display and winning selection to ensure accuracy
     const visibleOptions = validOptions.slice(0, maxVisibleNames)
@@ -389,7 +393,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
     const baseRotations = spinSlowly ? 3 : 8  // increased from 6 for more dramatic swing
     const minRotations = baseRotations + (spinTime - 4) // spinTime ranges 1-60 seconds
     const maxRotations = minRotations + 8  // increased from 6 for more variation
-    const rotations = minRotations + Math.random() * (maxRotations - minRotations)
+    const rotations = reduceMotion ? 1 : minRotations + Math.random() * (maxRotations - minRotations)
 
     // Random final position (0-360 degrees)
     const randomFinalAngle = Math.random() * 360
@@ -411,7 +415,7 @@ const SpinningWheel: React.FC<SpinningWheelProps> = ({
       await controls.start({
         rotate: newTotalRotation,
         transition: {
-          duration: spinTime,
+          duration,
           ease: [0.22, 1, 0.36, 1],
           type: 'tween'
         }

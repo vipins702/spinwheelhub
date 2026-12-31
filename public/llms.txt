@@ -10,6 +10,8 @@
 - [Custom wheel](https://spinwheelhub.org/custom-wheel-of-names): build your own wheel
 - [Random number wheel](https://spinwheelhub.org/number-wheel): pick a number in any range
 - [Baby name wheel](https://spinwheelhub.org/baby-name-wheel): spin for baby name ideas
+- [Random trivia generator](https://spinwheelhub.org/random-trivia-generator): over 300 trivia questions in 10 categories, with answers and team scoring
+- [Random noun generator](https://spinwheelhub.org/random-noun-generator): random nouns and adjectives by category, concrete or abstract
 
 ## Ready-made wheels
 

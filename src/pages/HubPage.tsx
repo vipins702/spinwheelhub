@@ -90,6 +90,18 @@ const HubPage: React.FC = () => {
                             <h3 className="text-lg font-bold mb-1">✊ Rock Paper Scissors</h3>
                             <p className="text-sm text-white/80">Play against the computer. Best of 3 or best of 5.</p>
                         </Link>
+                        <Link to="/random-trivia-generator" className="group bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+                            <h3 className="text-lg font-bold mb-1">🧠 Random Trivia Generator</h3>
+                            <p className="text-sm text-white/80">Over 300 trivia questions with flip-card answers and team scores.</p>
+                        </Link>
+                        <Link to="/random-noun-generator" className="group bg-gradient-to-br from-sky-600 to-indigo-600 text-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+                            <h3 className="text-lg font-bold mb-1">🔤 Random Noun Generator</h3>
+                            <p className="text-sm text-white/80">Random nouns and adjectives by category, 1 to 20 at a time.</p>
+                        </Link>
+                        <Link to="/wheel/nfl-team" className="group bg-gradient-to-br from-emerald-700 to-teal-700 text-white rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all hover:scale-105">
+                            <h3 className="text-lg font-bold mb-1">🏈 Random NFL Team Generator</h3>
+                            <p className="text-sm text-white/80">Spin all 32 teams, or filter by conference and division.</p>
+                        </Link>
                     </div>
                 )}
 

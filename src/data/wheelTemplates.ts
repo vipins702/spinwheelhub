@@ -14,6 +14,10 @@ export interface WheelTemplate {
     about?: { heading: string; paragraphs: string[] }[]; // Unique on-page content (avoids duplicate pages). Supports [text](/path) internal links.
     faqs?: { q: string; a: string }[]; // Page-specific FAQ (replaces the generic one)
     optionGrid?: { heading: string; note: string }; // Lists every default option as server-rendered chips, so the full set is in the HTML before the wheel loads
+    // Preset subsets the visitor can switch between (e.g. NFL conferences and divisions).
+    // A set marked `list` is also rendered as grouped, server-rendered lists under the about copy.
+    filters?: { label: string; list?: { heading: string; note: string }; groups: { name: string; items: string[] }[] }[];
+    quickPick?: boolean; // Adds an instant "Quick pick" button that picks without spinning
 }
 
 export const wheelTemplates: WheelTemplate[] = [
@@ -289,7 +293,7 @@ export const wheelTemplates: WheelTemplate[] = [
             {
                 heading: 'When to flip a coin',
                 paragraphs: [
-                    'Settling who goes first in a game, who gets the front seat, or which of two movies to watch. Sports teams use a coin toss to pick ends or who kicks off.',
+                    'Settling who goes first in a game, who gets the front seat, or which of two movies to watch. Sports teams use a coin toss to pick ends or who kicks off. Picking a team for a football video game? Spin the [random NFL team generator](/wheel/nfl-team).',
                     'A useful trick: if the coin lands and you feel disappointed, you already know which option you wanted.'
                 ]
             }
@@ -520,7 +524,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 heading: 'How to play truth or dare with the wheel',
                 paragraphs: [
                     'Sit in a circle. On your turn, spin the wheel. If it lands on Truth, answer a question honestly. If it lands on Dare, do the challenge. Then pass the phone to the next person.',
-                    'Want no choice at all? Clear the wheel and add your own list of truths and dares, then spin for the exact one you have to do.'
+                    'Want no choice at all? Clear the wheel and add your own list of truths and dares, then spin for the exact one you have to do. Need a calmer round first? Play a few cards from the [random trivia generator](/random-trivia-generator).'
                 ]
             },
             {
@@ -715,7 +719,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 paragraphs: [
                     'Scattergories and "Stop the Bus": spin a letter, then race to name an animal, a country and a food that start with it.',
                     'Classrooms: teachers use the alphabet wheel for phonics warm-ups, spelling bees and "name a word that starts with…" challenges. Project it on the board and let students take turns spinning.',
-                    'Creative prompts: pick a random letter for a baby name, a band name, a drawing challenge or a story character.'
+                    'Creative prompts: pick a random letter for a baby name, a band name, a drawing challenge or a story character. For whole words, try the [random noun generator](/random-noun-generator).'
                 ]
             }
         ],
@@ -749,7 +753,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 paragraphs: [
                     'Drawing challenges: spin an animal and draw it in two minutes. Spin twice and draw a mix of both animals.',
                     'Party and family games: act out the animal for others to guess, or play "20 questions" where only the spinner knows the answer.',
-                    'Learning: teachers use the animal wheel to pick a research topic, a habitat question or a spelling word for young learners.'
+                    'Learning: teachers use the animal wheel to pick a research topic, a habitat question or a spelling word for young learners. For more nouns beyond animals, use the [random noun generator](/random-noun-generator).'
                 ]
             }
         ],
@@ -853,7 +857,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 paragraphs: [
                     'Video game challenges: spin for a random team in NBA 2K and play a game, a season or a rebuild with whatever you land on.',
                     'Fantasy and drafts: decide draft order, pick a team to follow for the season, or settle who gets which team in a friendly challenge.',
-                    'Trivia: spin a team, then name its arena, a championship year or a legendary player.'
+                    'Trivia: spin a team, then name its arena, a championship year or a legendary player. For a full quiz, the [random trivia generator](/random-trivia-generator) has a sports category with answers.'
                 ]
             }
         ],
@@ -869,33 +873,78 @@ export const wheelTemplates: WheelTemplate[] = [
         title: 'Random NFL Team',
         h1: 'Random NFL Team Generator: Spin All 32 Teams',
         seoTitle: 'NFL Spin Wheel: Random NFL Team Generator (32) | SpinWheelHub',
-        description: 'Spin the wheel to pick a random NFL team from all 32 franchises. Great for Madden challenges, fantasy football drafts, team picks and football trivia.',
-        definition: 'A Random NFL Team Generator is a spinning wheel with all 32 NFL franchises that picks one team at random, each with an equal chance.',
-        keywords: 'random nfl team generator, nfl team wheel, random nfl team, nfl team picker, madden random team',
+        description: 'Spin the wheel to pick a random NFL team from all 32 franchises, or filter by AFC, NFC or division. Great for Madden challenges, fantasy drafts and pick\'em games.',
+        definition: 'A random NFL team generator picks one of the 32 NFL teams at random, with the same chance for each. Spin the wheel or use quick pick, narrow it to the AFC, the NFC or one of the eight divisions, and turn on "Exclude after spin" so no team comes up twice.',
+        keywords: 'random nfl team generator, nfl team generator, nfl team generator wheel, nfl team wheel, random nfl team, nfl team picker, madden random team',
         category: 'Sports',
         options: ['Arizona Cardinals', 'Atlanta Falcons', 'Baltimore Ravens', 'Buffalo Bills', 'Carolina Panthers', 'Chicago Bears', 'Cincinnati Bengals', 'Cleveland Browns', 'Dallas Cowboys', 'Denver Broncos', 'Detroit Lions', 'Green Bay Packers', 'Houston Texans', 'Indianapolis Colts', 'Jacksonville Jaguars', 'Kansas City Chiefs', 'Las Vegas Raiders', 'Los Angeles Chargers', 'Los Angeles Rams', 'Miami Dolphins', 'Minnesota Vikings', 'New England Patriots', 'New Orleans Saints', 'New York Giants', 'New York Jets', 'Philadelphia Eagles', 'Pittsburgh Steelers', 'San Francisco 49ers', 'Seattle Seahawks', 'Tampa Bay Buccaneers', 'Tennessee Titans', 'Washington Commanders'],
+        quickPick: true,
+        filters: [
+            {
+                label: 'Conference',
+                groups: [
+                    { name: 'AFC', items: ['Baltimore Ravens', 'Buffalo Bills', 'Cincinnati Bengals', 'Cleveland Browns', 'Denver Broncos', 'Houston Texans', 'Indianapolis Colts', 'Jacksonville Jaguars', 'Kansas City Chiefs', 'Las Vegas Raiders', 'Los Angeles Chargers', 'Miami Dolphins', 'New England Patriots', 'New York Jets', 'Pittsburgh Steelers', 'Tennessee Titans'] },
+                    { name: 'NFC', items: ['Arizona Cardinals', 'Atlanta Falcons', 'Carolina Panthers', 'Chicago Bears', 'Dallas Cowboys', 'Detroit Lions', 'Green Bay Packers', 'Los Angeles Rams', 'Minnesota Vikings', 'New Orleans Saints', 'New York Giants', 'Philadelphia Eagles', 'San Francisco 49ers', 'Seattle Seahawks', 'Tampa Bay Buccaneers', 'Washington Commanders'] }
+                ]
+            },
+            {
+                label: 'Division',
+                list: {
+                    heading: 'All 32 NFL teams by division',
+                    note: 'The NFL has two conferences, the AFC and the NFC. Each has four divisions of four teams. Use the Division buttons above the wheel to spin just one of these groups.'
+                },
+                groups: [
+                    { name: 'AFC East', items: ['Buffalo Bills', 'Miami Dolphins', 'New England Patriots', 'New York Jets'] },
+                    { name: 'AFC North', items: ['Baltimore Ravens', 'Cincinnati Bengals', 'Cleveland Browns', 'Pittsburgh Steelers'] },
+                    { name: 'AFC South', items: ['Houston Texans', 'Indianapolis Colts', 'Jacksonville Jaguars', 'Tennessee Titans'] },
+                    { name: 'AFC West', items: ['Denver Broncos', 'Kansas City Chiefs', 'Las Vegas Raiders', 'Los Angeles Chargers'] },
+                    { name: 'NFC East', items: ['Dallas Cowboys', 'New York Giants', 'Philadelphia Eagles', 'Washington Commanders'] },
+                    { name: 'NFC North', items: ['Chicago Bears', 'Detroit Lions', 'Green Bay Packers', 'Minnesota Vikings'] },
+                    { name: 'NFC South', items: ['Atlanta Falcons', 'Carolina Panthers', 'New Orleans Saints', 'Tampa Bay Buccaneers'] },
+                    { name: 'NFC West', items: ['Arizona Cardinals', 'Los Angeles Rams', 'San Francisco 49ers', 'Seattle Seahawks'] }
+                ]
+            }
+        ],
         about: [
             {
                 heading: 'Pick a random NFL team',
                 paragraphs: [
-                    'This wheel holds all 32 NFL teams, 16 from the AFC and 16 from the NFC. Spin and the wheel lands on one team, with every franchise getting an equal slice.',
-                    'Drafting with friends? Turn on "Exclude after spin" so each team can only be picked once. Basketball fan? Try the [random NBA team generator](/wheel/nba-team).'
+                    'This wheel holds all 32 NFL teams, 16 from the American Football Conference (AFC) and 16 from the National Football Conference (NFC). Press Spin and the wheel lands on one team, with every franchise getting an equal slice. In a hurry? Press Quick pick and you get a team straight away, with no spin.',
+                    'Every result is drawn by your browser\'s random number generator. Nothing about a team\'s record, popularity or market size changes its chance, so the Jacksonville Jaguars are exactly as likely as the Dallas Cowboys.'
+                ]
+            },
+            {
+                heading: 'Spin one conference or one division',
+                paragraphs: [
+                    'Use the Conference buttons to put only the AFC or only the NFC on the wheel. Use the Division buttons to narrow it to four teams, such as the NFC North or the AFC West. Press All 32 to bring every team back.',
+                    'This is handy for a division-only Madden franchise, a pick\'em game that only covers one conference, or a quick tiebreaker between rivals. You can still add your own options in Manual Entry, or delete teams from the Options list, after picking a filter.'
                 ]
             },
             {
                 heading: 'Ways to use the NFL team wheel',
                 paragraphs: [
-                    'Madden challenges: spin for a random team and play a game, a franchise season or a rebuild with whoever you land on.',
-                    'Fantasy football: randomize draft order, assign teams for a family pick\'em, or choose which game to watch this Sunday.',
-                    'Trivia and watch parties: spin a team, then name its stadium, division or a famous player.'
+                    'Madden challenges: spin for a random team and play a game, a franchise season or a full rebuild with whoever you land on. Spin once for you and once for a friend for a random head-to-head.',
+                    'Fantasy football and drafts: randomize draft order, hand out teams for a family pick\'em or a Super Bowl squares pool, or pick which game to watch this Sunday.',
+                    'Watch parties and office pools: give every guest a random team at the start of the season and keep score of whose team goes furthest.',
+                    'Trivia: spin a team, then name its stadium, its division or a famous player. For a full quiz with answers, try the sports category in the [random trivia generator](/random-trivia-generator).'
+                ]
+            },
+            {
+                heading: 'Run a fair team draft',
+                paragraphs: [
+                    'Turn on "Exclude after spin" before the first spin. Each team leaves the wheel once it is picked, so 32 people get 32 different teams and nobody can complain about a repeat. Quick pick follows the same rule.',
+                    'With fewer people than teams, decide before you start whether everyone gets one team or whether you keep spinning until the wheel is empty. Spin in front of everyone, or share your screen on a call, so the draw is in plain view.',
+                    'Need to split your group into sides first? Use the [random team generator](/team-generator), then spin an NFL team for each side. Following other sports too? Try the [random NBA team generator](/wheel/nba-team) or the [MLB team wheel](/wheel/mlb-team).'
                 ]
             }
         ],
         faqs: [
-            { q: 'Does the wheel include all 32 NFL teams?', a: 'Yes. All 32 current NFL franchises are on the wheel, each with an equal slice.' },
-            { q: 'Can I spin only AFC or NFC teams?', a: 'Yes. Remove the teams you don\'t want from the Options list, or use Clear All and add your own list.' },
-            { q: 'How do I give each friend a different team?', a: 'Turn on "Exclude after spin". Each team is removed once it is picked.' },
-            { q: 'Can I use this for Madden random team challenges?', a: 'Yes. Spin, then play with the team you land on for a fresh challenge every time.' }
+            { q: 'Does the wheel include all 32 NFL teams?', a: 'Yes. All 32 current NFL franchises are on the wheel, each with an equal slice. The full list, sorted by division, is on this page.' },
+            { q: 'Can I spin only AFC or NFC teams?', a: 'Yes. Press AFC or NFC under the wheel to spin just that conference. Press All 32 to bring every team back.' },
+            { q: 'Can I spin just one division?', a: 'Yes. Press one of the eight Division buttons, such as AFC East or NFC West, to put only those four teams on the wheel.' },
+            { q: 'How do I give each friend a different team?', a: 'Turn on "Exclude after spin". Each team is removed once it is picked, whether you spin or use Quick pick.' },
+            { q: 'Can I use this for Madden random team challenges?', a: 'Yes. Spin, then play with the team you land on for a fresh challenge every time.' },
+            { q: 'Is this an official NFL tool?', a: 'No. It is a free fan tool and is not connected to the NFL or any team. It shows team names only, with no logos.' }
         ]
     },
 
@@ -949,7 +998,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 heading: 'How to play Pictionary with the word wheel',
                 paragraphs: [
                     '1. Split into two teams. 2. The drawer spins the wheel and looks at the word without saying it. 3. Start a 60-second timer and draw while your team guesses. No letters, numbers or talking allowed. 4. A correct guess scores a point, then the other team takes a turn.',
-                    'Tip: turn on "Exclude after spin" so the same word never comes up twice in one game.'
+                    'Tip: turn on "Exclude after spin" so the same word never comes up twice in one game. Need hundreds more words? The [random noun generator](/random-noun-generator) gives you up to 20 at a time, by category.'
                 ]
             },
             {
@@ -982,7 +1031,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 heading: 'How to play charades with the wheel',
                 paragraphs: [
                     '1. Split into teams. 2. The actor spins the wheel and keeps the prompt secret. 3. Act it out without speaking or pointing at objects while your team guesses. 4. Score a point for each correct guess within the time limit, usually 60 seconds.',
-                    'Classic signals help: hold up fingers for the number of words, tap your forearm for syllables, and make a "film camera" gesture for movie titles.'
+                    'Classic signals help: hold up fingers for the number of words, tap your forearm for syllables, and make a "film camera" gesture for movie titles. Between rounds, the [random trivia generator](/random-trivia-generator) keeps team scores for a quiz round.'
                 ]
             },
             {
@@ -1055,7 +1104,7 @@ export const wheelTemplates: WheelTemplate[] = [
             {
                 heading: 'Make the prompt harder',
                 paragraphs: [
-                    'Spin twice and put both ideas in one picture, like a frog king on a pirate ship. Or pick your colors with the [random color wheel](/wheel/random-color) before you start.',
+                    'Spin twice and put both ideas in one picture, like a frog king on a pirate ship. Or pick your colors with the [random color wheel](/wheel/random-color) before you start. For odd pairs like "grumpy cactus", use the [random noun generator](/random-noun-generator) with adjectives turned on.',
                     'For a party game where others guess your drawing, use the [Pictionary word wheel](/wheel/pictionary-words) instead.'
                 ]
             }
@@ -1083,7 +1132,7 @@ export const wheelTemplates: WheelTemplate[] = [
                 heading: 'Break the silence with one spin',
                 paragraphs: [
                     'The wheel shows a short topic. The full question appears when it stops, so there is a little suspense before anyone has to answer.',
-                    'In meetings, spin once and let everyone answer in one sentence. In class, use it as a two minute warm up.'
+                    'In meetings, spin once and let everyone answer in one sentence. In class, use it as a two minute warm up. Want questions with a right answer instead? The [random trivia generator](/random-trivia-generator) has over 300, with answers.'
                 ]
             },
             {

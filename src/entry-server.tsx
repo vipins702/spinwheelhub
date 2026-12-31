@@ -21,6 +21,7 @@ export const routes = [
   '/', '/about', '/contact', '/blog', '/hub', '/privacy', '/terms',
   '/custom-wheel-of-names', '/wheel-of-names', '/baby-name-wheel', '/class-spinner', '/calculators', ...tools.map(t => t.path), '/number-wheel', '/team-generator',
   '/secret-santa', '/secret-santa-questionnaire', '/rock-paper-scissors', '/giveaway',
+  '/random-trivia-generator', '/random-noun-generator',
   ...wheelTemplates.map(t => `/wheel/${t.id}`),
   ...blogPosts.map(p => `/blog/${p.slug}`),
   // Translated pages, kept next to their English originals

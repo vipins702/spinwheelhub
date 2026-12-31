@@ -9,6 +9,7 @@ import NotFoundPage from './NotFoundPage'
 import EmbedCode from '../components/EmbedCode'
 import HexColorBox from '../components/HexColorBox'
 import RelatedTools, { POPULAR_TOOLS } from '../components/RelatedTools'
+import { randomInt } from '../utils/random'
 
 interface WheelOption {
   id: string
@@ -51,6 +52,9 @@ const WheelPage: React.FC = () => {
   const [spinHistory, setSpinHistory] = useState<WheelOption[]>([])
   const [excludeAfterSpin, setExcludeAfterSpin] = useState(false)
   const [showManualEntry, setShowManualEntry] = useState(false)
+  // Which preset subset is on the wheel ('all' = every default option)
+  const [activeGroup, setActiveGroup] = useState('all')
+  const [quickResult, setQuickResult] = useState<WheelOption | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   // Enhanced magical colors
@@ -83,7 +87,33 @@ const WheelPage: React.FC = () => {
   useEffect(() => {
     // Load initial options for the category
     setOptions(defaultOptions())
+    setActiveGroup('all')
+    setQuickResult(null)
   }, [category, currentCategory.options])
+
+  // Puts one preset subset on the wheel, e.g. only the AFC or only the NFC North
+  const applyGroup = (name: string, items?: string[]) => {
+    const list = items ?? currentCategory.options
+    setOptions(list.map((text, index) => ({
+      id: `${name}-${index + 1}`,
+      text,
+      color: magicalColors[index % magicalColors.length],
+      detail: template?.details?.[currentCategory.options.indexOf(text)]
+    })))
+    setActiveGroup(name)
+    setSpinHistory([])
+    setLastResult(null)
+    setQuickResult(null)
+  }
+
+  // Instant result with no spin, for when you just want the answer
+  const quickPick = () => {
+    if (options.length === 0) return
+    const picked = options[randomInt(options.length)]
+    setQuickResult(picked)
+    handleSpinComplete(picked)
+    if (excludeAfterSpin) handleOptionExcluded(picked.id)
+  }
 
   // Handle manual entry input changes
 
@@ -198,6 +228,8 @@ const WheelPage: React.FC = () => {
 
   const resetToDefaults = () => {
     setOptions(defaultOptions())
+    setActiveGroup('all')
+    setQuickResult(null)
     setSpinHistory([])
     setLastResult(null)
     setManualEntries([''])
@@ -339,7 +371,7 @@ const WheelPage: React.FC = () => {
               {/* GEO / LLM Definition Snippet */}
               {currentCategory.definition && (
                 <div className="mt-2 max-w-2xl mx-auto">
-                  <p className="text-sm md:text-base text-gray-700 font-medium bg-white/60 px-4 py-1 rounded-full border border-purple-100 inline-block shadow-sm">
+                  <p className={`text-sm md:text-base text-gray-700 font-medium bg-white/60 px-4 border border-purple-100 inline-block shadow-sm ${currentCategory.definition.length > 140 ? 'py-2 rounded-2xl' : 'py-1 rounded-full'}`}>
                     {currentCategory.definition}
                   </p>
                 </div>
@@ -524,6 +556,52 @@ const WheelPage: React.FC = () => {
 
               {category === 'random-color' && <HexColorBox />}
 
+              {/* Quick pick and preset filters (e.g. NFL conference and division) */}
+              {(template?.quickPick || template?.filters) && (
+                <div className="w-full max-w-2xl bg-white rounded-xl p-3 md:p-4 shadow-lg border border-gray-100 space-y-3">
+                  {template?.quickPick && (
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <button
+                        onClick={quickPick}
+                        disabled={options.length === 0}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gray-900 text-white font-bold text-sm shadow-md disabled:opacity-50"
+                      >
+                        <Zap className="w-4 h-4" /> Quick pick (no spin)
+                      </button>
+                      <p className="text-sm text-gray-700 min-h-[1.5rem]" aria-live="polite">
+                        {quickResult && <>Quick pick: <strong className="text-gray-900">{quickResult.text}</strong></>}
+                      </p>
+                    </div>
+                  )}
+                  {template?.filters?.map(set => (
+                    <div key={set.label}>
+                      <p className="text-xs font-bold uppercase tracking-wide text-gray-500 mb-1.5">{set.label}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {set === template.filters![0] && (
+                          <button
+                            onClick={() => applyGroup('all')}
+                            aria-pressed={activeGroup === 'all'}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${activeGroup === 'all' ? 'border-purple-500 bg-purple-50 text-purple-800' : 'border-gray-200 text-gray-600 hover:border-purple-300'}`}
+                          >
+                            All {currentCategory.options.length}
+                          </button>
+                        )}
+                        {set.groups.map(group => (
+                          <button
+                            key={group.name}
+                            onClick={() => applyGroup(group.name, group.items)}
+                            aria-pressed={activeGroup === group.name}
+                            className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${activeGroup === group.name ? 'border-purple-500 bg-purple-50 text-purple-800' : 'border-gray-200 text-gray-600 hover:border-purple-300'}`}
+                          >
+                            {group.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Result now shows in interactive popup instead of here */}
             </div>
 
@@ -616,6 +694,26 @@ const WheelPage: React.FC = () => {
             </div>
           </section>
         )}
+
+        {/* Grouped option lists as real HTML (e.g. all 32 NFL teams by division) */}
+        {template?.filters?.filter(set => set.list).map(set => (
+          <section key={set.label} className="py-12 px-4 bg-white border-t border-purple-100" aria-labelledby={`list-${set.label}`}>
+            <div className="max-w-4xl mx-auto">
+              <h2 id={`list-${set.label}`} className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{set.list!.heading}</h2>
+              <p className="text-gray-700 leading-relaxed mb-6">{set.list!.note}</p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {set.groups.map(group => (
+                  <div key={group.name} className="rounded-xl border border-purple-100 bg-purple-50/50 p-4">
+                    <h3 className="font-bold text-gray-900 mb-2">{group.name}</h3>
+                    <ul className="space-y-1 text-sm text-gray-700">
+                      {group.items.map(item => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
 
         {/* Full option list as real HTML (e.g. A to Z on the letter wheel), so crawlers
             and readers see every option without running the wheel */}

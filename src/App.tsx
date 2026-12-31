@@ -23,6 +23,8 @@ import SecretSantaQuestionnairePage from './pages/SecretSantaQuestionnairePage'
 import RockPaperScissorsPage from './pages/RockPaperScissorsPage'
 import EmbedWheelPage from './pages/EmbedWheelPage'
 import GiveawayPage from './pages/GiveawayPage'
+import TriviaGeneratorPage from './pages/TriviaGeneratorPage'
+import NounGeneratorPage from './pages/NounGeneratorPage'
 import HubPage from './pages/HubPage'
 import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
@@ -59,6 +61,8 @@ function SiteRoutes() {
         <Route path="/secret-santa-questionnaire" element={<SecretSantaQuestionnairePage />} />
         <Route path="/rock-paper-scissors" element={<RockPaperScissorsPage />} />
         <Route path="/giveaway" element={<GiveawayPage />} />
+        <Route path="/random-trivia-generator" element={<TriviaGeneratorPage />} />
+        <Route path="/random-noun-generator" element={<NounGeneratorPage />} />
         <Route path="/giveaway/:id" element={<GiveawayPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />

@@ -57,6 +57,8 @@ const links = [
     { url: '/secret-santa-questionnaire', changefreq: 'weekly', priority: 0.8 },
     { url: '/rock-paper-scissors', changefreq: 'weekly', priority: 0.8 },
     { url: '/giveaway', changefreq: 'weekly', priority: 0.9 },
+    { url: '/random-trivia-generator', changefreq: 'weekly', priority: 0.9 },
+    { url: '/random-noun-generator', changefreq: 'weekly', priority: 0.9 },
     { url: '/hub', changefreq: 'daily', priority: 0.9 },
     { url: '/privacy', changefreq: 'yearly', priority: 0.3 },
     { url: '/terms', changefreq: 'yearly', priority: 0.3 },
