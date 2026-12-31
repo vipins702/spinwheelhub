@@ -414,3 +414,68 @@ See **`LOCALIZATION.md`** for the language strategy and **`PROMPT-REVIEW.md`** f
 2. **GA4 double counting.** Vercel Analytics is *also* loaded in `main.tsx` alongside GA4. Two pageview sources. Decide which one you trust and disable the other in the Vercel dashboard or remove the component.
 3. **`sameAs`** — add your real social profile URLs; I did not invent any.
 4. **Spanish content sign-off.** I wrote the translation; a native speaker should read it before it becomes your Spanish landing page.
+
+---
+
+## 11. Round 3 — `/team-generator` rebuilt, theme unified, internal links
+
+The page with the most untapped demand (268 impressions, 0 clicks, position 53.9) got the deep
+treatment instead of a shallow pass across all 87 URLs.
+
+| File | Change |
+|---|---|
+| `src/data/teamGeneratorContent.ts` | **New** — 1,467 words of body copy in 8 sections + 11 FAQs (1,944 words total) |
+| `src/components/RichText.tsx` | **New** — shared `[link](/path)` + `**bold**` renderer for page copy |
+| `src/components/DealDiagram.tsx` | **New** — HTML/CSS diagram of the round-robin deal |
+| `src/components/RelatedTools.tsx` | **New** — contextual internal-link block; exports `POPULAR_TOOLS` and `TEAM_RELATED` |
+| `src/pages/TeamGeneratorPage.tsx` | New copy, diagram, team-size table, BreadcrumbList, per-page OG image |
+| `src/pages/WheelPage.tsx` | FAQ slab restyled to light (36 pages); `RelatedTools` added |
+| `public/og-team-generator.png` | **New** — per-page social card |
+
+### Content
+
+The old body copy was ~450 words of generic description. The new copy answers what people actually
+arrive with, and takes a position where that is more useful than hedging:
+
+- **How the split works** — Fisher–Yates, round-robin dealing, and why sorting first then chunking
+  gives you all the A-to-F surnames on one team.
+- **How many teams** — 3–5 for discussion, 2–3 for practical work, 4 for icebreakers, sport-specific
+  for sport. Plus a reference table.
+- **What random cannot do** — skilled sides, seeding, and why you should decide the reroll rule
+  *before* the first draw.
+
+That last section is the differentiator. Every competitor claims the draw is perfectly fair; none of
+them tells you that fairness of *count* is not fairness of *ability*, or that rerolling in front of
+people reads as cheating.
+
+### Internal linking
+
+Every one of the 36 wheel pages now links to the six pages that carry the site — `/wheel-of-names`,
+`/team-generator`, `/class-spinner`, `/custom-wheel-of-names`, `/secret-santa`, `/giveaway` — with a
+one-line explanation of what each is for. Verified on `/wheel/yes-no`: all six present.
+
+Contextual in-copy links were added too (`/class-spinner` from the classroom section, etc.) rather
+than a keyword wall at the bottom.
+
+### Theme
+
+The FAQ block at the bottom of all 36 wheel pages was `bg-obsidian-800/50` + `glass-card` +
+`text-neon-blue` — a dark slab interrupting a light page, on the most useful text on those pages.
+Now light, matching the page. Header and footer stay dark as brand chrome.
+
+### Verified
+
+- `npm run build` → **88 pages prerendered**, 404 intact.
+- `/team-generator`: 10 `<h2>`, 2,524 visible words, `og:image` = per-page card, schema now emits
+  `WebApplication` + `BreadcrumbList` + `FAQPage`.
+- `/wheel/yes-no`: zero `glass-card` / `text-neon-blue` / `bg-obsidian-800` left; six new internal
+  links present.
+- `npx tsc --noEmit` → **31 errors, unchanged from baseline**.
+
+### Still open
+
+1. The zero-impression days — still the top item, and still needs your GSC access.
+2. The diagram could not be rasterised in this environment (no cairo/rsvg), so it was built in
+   HTML/CSS rather than SVG specifically so it cannot overflow. Worth a look on a phone.
+3. Other 34 wheel pages still have their original short copy. The new `teamGeneratorContent` +
+   `RichText` + `RelatedTools` pattern is the template for fixing them.

@@ -8,6 +8,10 @@ import NameListInput from '../components/NameListInput'
 import TeamWheel from '../components/TeamWheel'
 import { csvCell, downloadFile } from '../utils/names'
 import { randomInt, shuffle } from '../utils/random'
+import RichText from '../components/RichText'
+import DealDiagram from '../components/DealDiagram'
+import RelatedTools, { TEAM_RELATED } from '../components/RelatedTools'
+import { teamGeneratorSections, teamGeneratorFaqs } from '../data/teamGeneratorContent'
 
 const teamColors = [
     '#FF3B30', '#007AFF', '#34C759', '#FF9500', '#AF52DE', '#FF2D92',
@@ -25,17 +29,6 @@ const makeTeams = (names: string[], teamCount: number): string[][] => {
     return teams
 }
 
-const faqs = [
-    { q: 'How does the random team generator work?', a: 'Enter one name per line, choose how many teams you want (or how many people per team), and click Generate Teams. The names are shuffled with the Fisher–Yates method and dealt out evenly, so every arrangement is equally likely.' },
-    { q: 'Can it make random team names too?', a: 'Yes. Tick "Give teams fun names" and each team gets a random name such as Rocket Pandas or Waffle Warriors. Shuffle again for a new set.' },
-    { q: 'Can I spin a wheel to pick the teams?', a: 'Yes. Press "Spin the wheel instead". Each spin draws one name and drops it into the next team, so everyone can watch. It works well on a projector or a shared screen.' },
-    { q: 'Are the teams balanced?', a: 'Team sizes are balanced: no team will ever have more than one person more than another. Skill is not taken into account, because the split is completely random.' },
-    { q: 'What is the difference between a random team generator and a random group generator?', a: 'They are the same tool. Teachers usually call them groups and coaches call them teams. Split a class into study groups or a party into game teams in exactly the same way.' },
-    { q: 'Can I pick a captain or leader for each team?', a: 'Yes. Tick "Pick a random captain" and one person in each team is chosen at random and marked with a crown.' },
-    { q: 'Is there a limit on the number of names?', a: 'No hard limit. You can split a few names or a few hundred, into as many teams as you have people.' },
-    { q: 'Is my list of names saved or sent anywhere?', a: 'Your list is never uploaded. Teams are made in your browser, and the list is remembered only in this browser so it is still there next time. Press Clear to remove it.' },
-    { q: 'Can I import a class list?', a: 'Yes. Press Import and choose a .txt file with one name per line, or a .csv file exported from a spreadsheet. A .csv uses its first column. You can also paste names separated by commas and press Tidy.' }
-]
 
 const TeamGeneratorPage: React.FC = () => {
     const [input, setInput] = useState(sampleNames.join('\n'))
@@ -143,9 +136,10 @@ const TeamGeneratorPage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50">
             <SEOHead
-                title="Random Team Generator with Spin Wheel and Team Names"
-                description="Free random team generator. Paste your names, shuffle them into fair teams or groups, spin a wheel to draw them, and give each team a fun name."
-                keywords="random team generator, team randomizer, spin wheel team generator, random team name generator, random group generator, split into teams"
+                title="Random Team Generator — Split Into Fair Random Teams | SpinWheelHub"
+                description="Free random team generator: paste your names and split them into balanced teams or groups instantly. Pick captains, add fun team names, or spin a wheel to draw them. No sign-up."
+                keywords="random team generator, team generator, team randomizer, random group generator, spin wheel team generator, random team name generator, split into teams, team shuffle"
+                image="https://spinwheelhub.org/og-team-generator.png"
                 schema={[
                     {
                         "@context": "https://schema.org",
@@ -159,8 +153,17 @@ const TeamGeneratorPage: React.FC = () => {
                     },
                     {
                         "@context": "https://schema.org",
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://spinwheelhub.org/" },
+                            { "@type": "ListItem", "position": 2, "name": "All Wheels", "item": "https://spinwheelhub.org/hub" },
+                            { "@type": "ListItem", "position": 3, "name": "Random Team Generator", "item": "https://spinwheelhub.org/team-generator" }
+                        ]
+                    },
+                    {
+                        "@context": "https://schema.org",
                         "@type": "FAQPage",
-                        "mainEntity": faqs.map(faq => (
+                        "mainEntity": teamGeneratorFaqs.map(faq => (
                             { "@type": "Question", "name": faq.q, "acceptedAnswer": { "@type": "Answer", "text": faq.a } }
                         ))
                     }
@@ -346,62 +349,70 @@ const TeamGeneratorPage: React.FC = () => {
                     </div>
                 </div>
 
-                {/* SEO content */}
-                <div className="mt-16 max-w-3xl mx-auto space-y-10">
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">How to use the random team generator</h2>
-                        <div className="space-y-4 text-gray-700 leading-relaxed">
-                            <p>1. Paste or type your names, one per line, or press Import to load a .txt or .csv file. 2. Choose whether to split by <strong>number of teams</strong> or by <strong>people per team</strong>. 3. Click Generate Teams. Not happy? Click Shuffle Again for a completely new split.</p>
-                            <p>Names are shuffled using the Fisher–Yates method with your browser's secure random number generator, then dealt out one at a time like cards. That keeps every team the same size, give or take one person, and makes every possible split equally likely.</p>
-                        </div>
-                    </section>
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Spin wheel team generator</h2>
-                        <div className="space-y-4 text-gray-700 leading-relaxed">
-                            <p>Sometimes the split is more fun when people can watch it happen. Press "Spin the wheel instead" and each spin draws one name into the next team. Put it on the projector and let a different person spin each time.</p>
-                        </div>
-                    </section>
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Random team names</h2>
-                        <div className="space-y-4 text-gray-700 leading-relaxed">
-                            <p>"Team 1" and "Team 2" get old fast. Tick "Give teams fun names" to randomize team names along with the players, so you get sides like Thunder Ducks against Taco Titans. All the names are safe for school and work.</p>
-                        </div>
-                    </section>
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">A random group generator for classrooms</h2>
-                        <div className="space-y-4 text-gray-700 leading-relaxed">
-                            <p>Teachers use the random group generator to make study groups, lab partners and project teams. It's quick, and nobody gets picked last. Paste your class list once and reshuffle every lesson.</p>
-                            <p>Need pairs? Choose "People per team" and enter 2. Odd number of students? The generator makes one group of three so nobody works alone.</p>
-                        </div>
-                    </section>
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Fair teams for sports, games and work</h2>
-                        <div className="space-y-4 text-gray-700 leading-relaxed">
-                            <p>Picking teams for pickup basketball, five-a-side football, trivia night or a game of paintball? A random split is the quickest way to avoid arguments. Tick "Pick a random captain" to choose a leader for each side too.</p>
-                            <p>At work, use it for breakout rooms, hackathon teams, workshop tables and icebreaker activities.</p>
-                        </div>
-                    </section>
-                    <section>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Pick one person instead?</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            To choose a single winner or volunteer, use the <Link to="/wheel-of-names" className="text-purple-600 font-semibold hover:underline">random name picker</Link>.
-                            For a quick decision, try the <Link to="/wheel/yes-no" className="text-purple-600 font-semibold hover:underline">yes or no wheel</Link>.
-                        </p>
-                    </section>
-                </div>
+                {/* Body copy. Written for someone splitting a group right now. */}
+                <article className="mt-16 max-w-3xl mx-auto">
+                    {teamGeneratorSections.map((section, i) => (
+                        <section key={section.heading} className="mb-10">
+                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{section.heading}</h2>
+                            <div className="space-y-4 text-gray-700 leading-relaxed">
+                                {section.paragraphs.map((para, j) => (
+                                    <p key={j}><RichText text={para} /></p>
+                                ))}
+                            </div>
+
+                            {/* The deal, drawn once, directly under the explanation it belongs to */}
+                            {i === 0 && <DealDiagram />}
+
+                            {/* Cheat sheet: the one question the tool cannot answer for you */}
+                            {i === 1 && (
+                                <div className="mt-6 overflow-x-auto">
+                                    <table className="w-full text-sm border-collapse">
+                                        <caption className="sr-only">Recommended number of people per team for common situations</caption>
+                                        <thead>
+                                            <tr className="bg-purple-50 text-left text-gray-900">
+                                                <th scope="col" className="p-3 font-semibold rounded-tl-lg">Situation</th>
+                                                <th scope="col" className="p-3 font-semibold">People per group</th>
+                                                <th scope="col" className="p-3 font-semibold rounded-tr-lg">Real example</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="text-gray-700">
+                                            {[
+                                                ['Class discussion', '3–5', '30 students → 6 tables of 5'],
+                                                ['Pairs work', '2', '24 students → 12 pairs'],
+                                                ['Lab or practical', '2–3', 'limited equipment, one job each'],
+                                                ['Icebreaker or workshop', '4', '16 people → 4 tables'],
+                                                ['Five-a-side football', '5', '17 players → 3 teams + 2 subs'],
+                                                                                            ].map(([situation, size, example], row) => (
+                                                <tr key={situation} className={row % 2 ? 'bg-gray-50' : 'bg-white'}>
+                                                    <td className="p-3 border-t border-gray-100 font-medium text-gray-900">{situation}</td>
+                                                    <td className="p-3 border-t border-gray-100">{size}</td>
+                                                    <td className="p-3 border-t border-gray-100">{example}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </section>
+                    ))}
+                </article>
 
                 {/* FAQ */}
-                <section className="mt-16 max-w-3xl mx-auto">
-                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <section className="mt-4 max-w-3xl mx-auto">
+                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Frequently asked questions</h2>
                     <div className="space-y-4">
-                        {faqs.map((faq, i) => (
-                            <div key={i} className="bg-white p-5 rounded-xl shadow-md">
+                        {teamGeneratorFaqs.map((faq, i) => (
+                            <div key={i} className="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
                                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{faq.q}</h3>
-                                <p className="text-gray-700">{faq.a}</p>
+                                <p className="text-gray-700 leading-relaxed">{faq.a}</p>
                             </div>
                         ))}
                     </div>
                 </section>
+
+                <div className="max-w-3xl mx-auto">
+                    <RelatedTools tools={TEAM_RELATED} />
+                </div>
             </div>
         </div>
     )
