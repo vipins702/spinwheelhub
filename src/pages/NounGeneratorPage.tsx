@@ -254,7 +254,7 @@ const NounGeneratorPage: React.FC = () => {
                         {words.length === 0 ? (
                             <div className="bg-white/70 rounded-xl border-2 border-dashed border-purple-200 p-10 text-center text-gray-500 min-h-[240px] flex flex-col items-center justify-center">
                                 <Type className="w-10 h-10 mx-auto mb-3 text-purple-300" />
-                                Your random {label} will appear here. Choose your options and press <strong>Generate</strong>.
+                                <p>Your random {label} will appear here. Choose your options and press <strong>Generate</strong>.</p>
                             </div>
                         ) : (
                             <>
