@@ -54,7 +54,7 @@
         {
             "source": "/wheel/nfl-team",
             "destination": "/random-nfl-team-generator",
-            "permanent": true
+            "statusCode": 301
         }
     ],
     "rewrites": [
