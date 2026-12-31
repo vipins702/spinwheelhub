@@ -6,6 +6,7 @@ import NameListInput from '../components/NameListInput'
 import SpinningWheel from '../components/SpinningWheel'
 import PageGuide from '../components/PageGuide'
 import { randomInt } from '../utils/random'
+import { EN_NAME_PICKER, type NamePickerLabels } from '../i18n/labels'
 
 const sampleNames = ['Ava', 'Ben', 'Chloe', 'Diego', 'Emma', 'Finn', 'Grace', 'Hiro', 'Isla', 'Jack']
 
@@ -57,6 +58,9 @@ export interface NamePickerContent {
     intro: string
     storageKey: string
     schemaName: string
+    /** Copy for the tool chrome; omitted on English pages, which use the defaults */
+    ui?: Partial<NamePickerLabels>
+    list?: Partial<NamePickerLabels['list']>
     sections: { heading: string, paragraphs: string[] }[]
     faqs: { q: string, a: string }[]
 }
@@ -75,6 +79,13 @@ const namePicker: NamePickerContent = {
 }
 
 const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = namePicker }) => {
+    const ui = content.ui
+    const t = {
+        ...EN_NAME_PICKER,
+        ...ui,
+        list: { ...EN_NAME_PICKER.list, ...ui?.list },
+        wheel: { ...EN_NAME_PICKER.wheel, ...ui?.wheel },
+    }
     const [input, setInput] = useState(sampleNames.join('\n'))
     const [removeAfter, setRemoveAfter] = useState(true)
     const [removed, setRemoved] = useState<string[]>([])
@@ -139,7 +150,7 @@ const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = n
 
             <div className="max-w-6xl mx-auto px-4 py-6">
                 <Link to="/hub" className="inline-flex items-center gap-2 text-purple-600 hover:text-purple-800 font-medium mb-4">
-                    <ArrowLeft className="w-4 h-4" /> All Wheels
+                    <ArrowLeft className="w-4 h-4" /> {t.allWheels}
                 </Link>
 
                 <div className="text-center mb-6">
@@ -153,7 +164,8 @@ const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = n
                     <div className="bg-white rounded-xl p-4 shadow-lg border border-gray-100 space-y-4 order-2 lg:order-1">
                         <NameListInput
                             id="names"
-                            label="Names (one per line)"
+                            label={t.namesLabel}
+                            labels={t.list}
                             value={input}
                             onChange={setInput}
                             storageKey={content.storageKey}
@@ -162,29 +174,29 @@ const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = n
 
                         <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
                             <input type="checkbox" checked={removeAfter} onChange={e => setRemoveAfter(e.target.checked)} className="w-4 h-4 accent-purple-600" />
-                            Remove names after they are picked
+                            {t.removeAfter}
                         </label>
 
                         {removed.length > 0 && (
                             <button onClick={() => setRemoved([])} className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-purple-200 text-purple-700 text-sm font-semibold hover:border-purple-500">
-                                <RotateCcw className="w-4 h-4" /> Put everyone back ({removed.length} picked)
+                                <RotateCcw className="w-4 h-4" /> {t.putBack} ({removed.length})
                             </button>
                         )}
 
                         <button onClick={pickNow} disabled={options.length === 0} className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-gray-900 text-white text-sm font-bold disabled:opacity-50">
-                            <Shuffle className="w-4 h-4" /> Pick without spinning
+                            <Shuffle className="w-4 h-4" /> {t.pick}
                         </button>
                         {quickPick && <p className="text-center text-lg font-bold text-purple-700" aria-live="polite">{quickPick}</p>}
 
                         {winners.length > 0 && (
                             <div>
                                 <div className="flex items-center justify-between mb-2">
-                                    <h2 className="text-sm font-bold text-gray-900 flex items-center gap-1"><Trophy className="w-4 h-4 text-yellow-500" /> Picked so far</h2>
+                                    <h2 className="text-sm font-bold text-gray-900 flex items-center gap-1"><Trophy className="w-4 h-4 text-yellow-500" /> {t.pickedSoFar}</h2>
                                     <div className="flex gap-3 text-xs font-semibold">
                                         <button onClick={copyWinners} className="inline-flex items-center gap-1 text-purple-700 hover:underline">
-                                            {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />} {copied ? 'Copied' : 'Copy'}
+                                            {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />} {copied ? t.copied : t.copy}
                                         </button>
-                                        <button onClick={() => { setWinners([]); setQuickPick('') }} className="text-gray-500 hover:underline">Clear</button>
+                                        <button onClick={() => { setWinners([]); setQuickPick('') }} className="text-gray-500 hover:underline">{t.clear}</button>
                                     </div>
                                 </div>
                                 <ol className="space-y-1 max-h-48 overflow-y-auto">
@@ -207,13 +219,14 @@ const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = n
                                 excludeAfterSpin={removeAfter}
                                 onSpinComplete={o => addWinner(o.text)}
                                 onOptionExcluded={id => setRemoved(r => r.includes(id) ? r : [...r, id])}
+                                labels={t.wheel}
                             />
                         ) : (
                             <div className="py-20 text-center text-gray-600">
-                                <p className="font-semibold">{names.length ? 'Everyone has been picked.' : 'Add some names to start.'}</p>
+                                <p className="font-semibold">{names.length ? t.allPicked : t.addNames}</p>
                                 {names.length > 0 && (
                                     <button onClick={() => setRemoved([])} className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-purple-600 text-white font-bold">
-                                        <RotateCcw className="w-4 h-4" /> Put everyone back
+                                        <RotateCcw className="w-4 h-4" /> {t.putBack}
                                     </button>
                                 )}
                             </div>
@@ -222,9 +235,9 @@ const NamePickerPage: React.FC<{ content?: NamePickerContent }> = ({ content = n
                 </div>
 
                 <div className="mt-16 max-w-3xl mx-auto">
-                    <PageGuide sections={content.sections} faqs={content.faqs} />
+                    <PageGuide sections={content.sections} faqs={content.faqs} faqHeading={t.faqHeading} />
                     <p className="mt-8 text-sm text-gray-600 text-center">
-                        Looking for baby names? Try the <Link to="/baby-name-wheel" className="text-purple-600 font-semibold hover:underline">baby name wheel</Link>.
+                        {t.babyPrompt} <Link to="/baby-name-wheel" className="text-purple-600 font-semibold hover:underline">{t.babyLink}</Link>.
                     </p>
                 </div>
             </div>

@@ -4,6 +4,9 @@ import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import SupportButton from './SupportButton'
 import { Home, Shuffle, Info, Mail, Grid, BookOpen, Calculator } from 'lucide-react'
 import CalculatorMenu from './CalculatorMenu'
+import { LanguageSwitcher, LocaleSuggestion } from './LanguagePicker'
+import { splitLocale } from '../i18n/paths'
+import { DEFAULT_LOCALE } from '../i18n/config'
 import { tools } from '../data/tools'
 import { useEffect, useLayoutEffect, useState } from 'react'
 
@@ -32,6 +35,14 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     }
   }, [mobileMenuOpen])
 
+  const { locale } = splitLocale(location.pathname)
+
+  // Nav labels for the languages we publish. Anything missing falls back to English.
+  const navCopy: Record<string, Record<string, string>> = {
+    es: { Home: 'Inicio', 'All Wheels': 'Todas las ruletas', Calculators: 'Calculadoras', Blog: 'Blog', About: 'Acerca de', Contact: 'Contacto' },
+  }
+  const label = (name: string) => (locale === DEFAULT_LOCALE ? name : navCopy[locale]?.[name] ?? name)
+
   const navigation = [
     { name: 'Home', href: '/', icon: Home },
     { name: 'All Wheels', href: '/hub', icon: Grid },
@@ -43,6 +54,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <LocaleSuggestion />
+
       {/* Header */}
       <header className="bg-obsidian-900/80 backdrop-blur-md border-b border-white/5 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,10 +87,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                       }`}
                   >
                     <Icon className="hidden xl:block h-4 w-4" />
-                    <span>{item.name}</span>
+                    <span>{label(item.name)}</span>
                   </Link>
                 )
               })}
+              <LanguageSwitcher className="ml-1" />
               <SupportButton place="header" variant="pill" />
             </nav>
 
@@ -111,7 +125,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 className="uppercase font-black leading-none text-5xl sm:text-8xl hover:text-[#d4a017] aria-[current=page]:text-[#d4a017]"
                 style={{ fontFamily: 'Archivo, system-ui, sans-serif', fontStretch: '62%' }}
               >
-                {item.name}
+                {label(item.name)}
               </Link>
             ))}
             <SupportButton place="menu" variant="pill" className="self-start mt-6" />

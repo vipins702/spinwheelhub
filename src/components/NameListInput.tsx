@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Download, Trash2, Upload, Wand2 } from 'lucide-react'
 import { downloadFile, namesFromFile, tidyNames } from '../utils/names'
 import { trackEvent } from '../utils/track'
+import { EN_NAME_LIST, type NameListLabels } from '../i18n/labels'
 
 interface NameListInputProps {
     id: string
@@ -11,6 +12,8 @@ interface NameListInputProps {
     storageKey: string
     exportName: string
     rows?: number
+    /** Override the button and hint copy for a localised page */
+    labels?: Partial<NameListLabels>
 }
 
 const MAX_FILE_BYTES = 1024 * 1024
@@ -24,7 +27,8 @@ const save = (key: string, value: string) => {
 }
 
 // Shared list box: type or paste, import a file, tidy, save, and remember the list in this browser
-const NameListInput: React.FC<NameListInputProps> = ({ id, label, value, onChange, storageKey, exportName, rows = 10 }) => {
+const NameListInput: React.FC<NameListInputProps> = ({ id, label, value, onChange, storageKey, exportName, rows = 10, labels }) => {
+    const t = { ...EN_NAME_LIST, ...labels }
     const fileRef = useRef<HTMLInputElement>(null)
     const [message, setMessage] = useState('')
     const count = value.split('\n').filter(line => line.trim()).length
@@ -85,23 +89,23 @@ const NameListInput: React.FC<NameListInputProps> = ({ id, label, value, onChang
                 placeholder={'Alex\nJordan\nSam'}
                 className="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none text-sm text-gray-900 bg-white"
             />
-            <input ref={fileRef} type="file" accept=".txt,.csv,text/plain,text/csv" onChange={importFile} className="hidden" aria-label="Import names from a file" />
+            <input ref={fileRef} type="file" accept=".txt,.csv,text/plain,text/csv" onChange={importFile} className="hidden" aria-label={t.importAria} />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
                 <button type="button" onClick={() => fileRef.current?.click()} className={buttonClass}>
-                    <Upload className="w-3.5 h-3.5" /> Import
+                    <Upload className="w-3.5 h-3.5" /> {t.import}
                 </button>
-                <button type="button" onClick={tidy} disabled={count === 0} title="Split names on commas and remove duplicates" className={buttonClass}>
-                    <Wand2 className="w-3.5 h-3.5" /> Tidy
+                <button type="button" onClick={tidy} disabled={count === 0} title={t.tidyTitle} className={buttonClass}>
+                    <Wand2 className="w-3.5 h-3.5" /> {t.tidy}
                 </button>
                 <button type="button" onClick={() => downloadFile(exportName, value)} disabled={count === 0} className={buttonClass}>
-                    <Download className="w-3.5 h-3.5" /> Save
+                    <Download className="w-3.5 h-3.5" /> {t.save}
                 </button>
-                <button type="button" onClick={() => update('', 'List cleared.')} disabled={value === ''} className={buttonClass}>
-                    <Trash2 className="w-3.5 h-3.5" /> Clear
+                <button type="button" onClick={() => update('', t.cleared)} disabled={value === ''} className={buttonClass}>
+                    <Trash2 className="w-3.5 h-3.5" /> {t.clear}
                 </button>
             </div>
             <p className="text-[11px] text-gray-500 mt-2" aria-live="polite">
-                {message || 'Import a .txt or .csv file, or paste names separated by commas and press Tidy. Your list stays in this browser.'}
+                {message || t.hint}
             </p>
         </div>
     )

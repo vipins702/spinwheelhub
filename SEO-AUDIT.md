@@ -370,3 +370,47 @@ don't expect a rich result from the markup.
 
 Verified with a full `npm run build`: 87 pages prerendered, `/wheel-of-names` renders the new
 title/H1/description, `/wheel/*` renders the breadcrumb, sitemap has 87 `lastmod` entries.
+
+---
+
+## 10. Round 2 — localisation, analytics and verification
+
+See **`LOCALIZATION.md`** for the language strategy and **`PROMPT-REVIEW.md`** for the brief review.
+
+### Fixed this round
+
+| File | Change |
+|---|---|
+| `src/i18n/config.ts` | **New** — locale registry (en, es) with `htmlLang`, `ogLocale`, `hreflang` |
+| `src/i18n/paths.ts` | **New** — `hreflang` alternates, locale prefix parsing, `x-default` |
+| `src/i18n/translations.json` | **New** — which pages exist in which language (shared with the sitemap script) |
+| `src/i18n/labels.ts` | **New** — English copy for shared tool chrome + label interfaces |
+| `src/i18n/content/namePickerEs.ts` | **New** — full Spanish `/es/wheel-of-names` |
+| `src/i18n/useLocale.ts` | **New** — derives locale from the URL, identical in prerender and browser |
+| `src/components/LanguagePicker.tsx` | **New** — language switcher + non-redirecting suggestion banner |
+| `src/components/RouteAnalytics.tsx` | **New** — sends a GA4 `page_view` on every SPA route change |
+| `src/components/SEOHead.tsx` | `hreflang` alternates, `og:locale` + alternates, `<html lang>` |
+| `src/entry-server.tsx` | Prerenders translated routes; emits `<html>` attributes; lowercases `hreflang` |
+| `scripts/prerender.js` | Writes each page's `<html lang>` |
+| `scripts/generate-sitemap.js` | `xhtml:link` alternates + `x-default` for translated pages |
+| `index.html` | GA4 `send_page_view: false` so the SPA tracker owns pageviews (no double counting) |
+| `src/components/Layout.tsx` | Language switcher, suggestion banner, localised nav labels |
+| `src/components/SpinningWheel.tsx` | Optional `labels` prop (27 strings); options keep English values so sound selection still works |
+| `src/components/NameListInput.tsx`, `PageGuide.tsx`, `src/pages/NamePickerPage.tsx` | Optional label props, English defaults unchanged |
+| `src/App.tsx` | `/es/wheel-of-names` route |
+
+### Verified
+
+- `npm run build` → **88 pages prerendered** (87 English + 1 Spanish), 404.html intact.
+- `/es/wheel-of-names`: `<html lang="es">`, self-canonical, `hreflang` en/es/x-default, `og:locale es_ES`, Spanish content **and** Spanish tool chrome.
+- `/wheel-of-names`: reciprocal `hreflang`, unchanged English content.
+- `/team-generator`: **zero** hreflang tags (correct — no translation exists).
+- Sitemap: 88 `<loc>`, 6 `xhtml:link` alternates including `x-default`.
+- `npx tsc -p tsconfig.app.json --noEmit` → **31 errors, byte-identical to the pre-change baseline.** No new type errors. (Those 31 are pre-existing unused-import warnings; `npm run build` does not typecheck.)
+
+### Still needs your verification (I cannot do these from the repo)
+
+1. **The zero-impression days.** GSC → Indexing → Pages, Settings → Crawl stats, host logs. This is still the highest-priority open item.
+2. **GA4 double counting.** Vercel Analytics is *also* loaded in `main.tsx` alongside GA4. Two pageview sources. Decide which one you trust and disable the other in the Vercel dashboard or remove the component.
+3. **`sameAs`** — add your real social profile URLs; I did not invent any.
+4. **Spanish content sign-off.** I wrote the translation; a native speaker should read it before it becomes your Spanish landing page.

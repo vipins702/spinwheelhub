@@ -21,6 +21,14 @@ const __dirname = dirname(__filename);
 
 const BASE_URL = 'https://spinwheelhub.org';
 
+// Which pages exist in which language. Same file the app reads, so the sitemap can
+// never advertise a translation the site does not serve.
+const TRANSLATIONS = JSON.parse(
+    readFileSync(resolve(__dirname, '../src/i18n/translations.json'), 'utf8')
+);
+
+const HREFLANG = { en: 'en', es: 'es' };
+
 // Google uses <lastmod> to decide what to re-crawl and ignores changefreq/priority.
 // The commit date is an honest answer to "when did this content last change?" and it does not
 // stamp every URL as "changed today" on every deploy, which Google learns to distrust.
@@ -81,14 +89,33 @@ blogPosts.forEach(slug => {
 });
 
 async function generateSitemap() {
-    // Plain URL list: leave out the news, video, image and hreflang namespaces we never use
-    const sitemap = new SitemapStream({ hostname: BASE_URL, xmlns: { news: false, xhtml: false, image: false, video: false } });
+    // xhtml is required for the hreflang alternates below; the other namespaces stay off
+    const sitemap = new SitemapStream({ hostname: BASE_URL, xmlns: { news: false, xhtml: true, image: false, video: false } });
     const path = resolve(__dirname, '../public/sitemap.xml');
     const writeStream = createWriteStream(path);
 
     sitemap.pipe(writeStream);
 
-    links.forEach(link => sitemap.write({ lastmod: lastMod, ...link }));
+    for (const link of links) {
+        const byLocale = TRANSLATIONS[link.url];
+
+        // A translated page is its own canonical URL and carries the full alternate set
+        const alternates = byLocale
+            ? Object.entries({ en: link.url, ...byLocale })
+                .filter(([, path]) => Boolean(path))
+                .map(([code, path]) => ({ lang: HREFLANG[code] || code, url: `${BASE_URL}${path}` }))
+            : [];
+
+        // x-default tells Google which version to serve when no language matches
+        if (alternates.length) alternates.push({ lang: 'x-default', url: `${BASE_URL}${link.url}` });
+
+        sitemap.write({ lastmod: lastMod, ...link, links: alternates.length ? alternates : undefined });
+
+        // One entry per translation, each listing the same alternate set
+        for (const path of Object.values(byLocale || {}).filter(Boolean)) {
+            sitemap.write({ url: path, changefreq: link.changefreq, priority: link.priority, lastmod: lastMod, links: alternates });
+        }
+    }
     sitemap.end();
 
     await streamToPromise(sitemap);
